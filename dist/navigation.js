@@ -16,7 +16,7 @@ function enterPane(mode){
  clearRoute()
  if(mode!=='connections')routeFilter=-1
  if(mode==='intro')trail.length=0
- else if(pendingPane&&(mode!==kind||['archive','story','factory','maker'].includes(mode))){
+ else if(pendingPane&&(mode!==kind||['archive','story','factory','maker','nation'].includes(mode))){
  trail.push(pendingPane)
  if(trail.length>32)trail.shift()
  }
@@ -51,7 +51,7 @@ document.addEventListener('touchend',e=>{
 const groups=[
  ['Trade','#ffc45e',[]],['Partnerships','#51f4d2',[9,4]],['Ownership','#ff87ac',[3,3]],
  ['Production','#c6a0ff',[11,3,2,3]],['People & ideas','#70c5ff',[5,3]]]
-const category=[0,1,3,2,3,4,1,1,0,3,3,3,1,2,2,4,4,2,1,4,4,3]
+const category=[0,1,3,2,3,4,1,1,0,3,3,3,1,2,2,4,4,2,1,4,4,3,4,3,1]
 function swatch(g){
  const [name,color,dash]=groups[g]
  return '<svg width="26" height="12" viewBox="0 0 26 12" aria-hidden="true"><path d="M1 9 Q13 -2 25 9" stroke="'+color+'" fill="none" stroke-width="2.5" stroke-dasharray="'+(dash.join(' ')||'none')+'"/></svg>'+name

@@ -3,3 +3,1561 @@ const catalog=[["A Automobile Company","United States",[[1910,1913]],"https://en
 const shares=[{"year":2000,"market":"Global","metric":"Approximate automaker shares read from a chart, using the original group definitions","source":"UN ECLAC · Figure II.15","url":"https://repositorio.cepal.org/server/api/core/bitstreams/e54b7a41-d0f2-4b96-a32a-b0706ec47b12/content#page=73","rows":[["General Motors",13.9],["Ford",12.5],["Toyota",10.2],["Volkswagen",8.8],["Renault-Nissan",8.7],["DaimlerChrysler",7.7],["Honda",4.3],["Hyundai-Kia",4.3]]},{"year":2001,"market":"Global","metric":"Approximate automaker shares read from a chart, using the original group definitions","source":"UN ECLAC · Figure II.15","url":"https://repositorio.cepal.org/server/api/core/bitstreams/e54b7a41-d0f2-4b96-a32a-b0706ec47b12/content#page=73","rows":[["General Motors",13.4],["Ford",11.9],["Toyota",10.8],["Volkswagen",9.1],["Renault-Nissan",8.7],["DaimlerChrysler",8.6],["Honda",4.7],["Hyundai-Kia",4.4]]},{"year":2002,"market":"Global","metric":"Approximate automaker shares read from a chart, using the original group definitions","source":"UN ECLAC · Figure II.15","url":"https://repositorio.cepal.org/server/api/core/bitstreams/e54b7a41-d0f2-4b96-a32a-b0706ec47b12/content#page=73","rows":[["General Motors",14.1],["Ford",11.4],["Toyota",11.3],["Renault-Nissan",8.6],["Volkswagen",8.3],["DaimlerChrysler",8],["Honda",5.1],["Hyundai-Kia",4.4]]},{"year":2003,"market":"Global","metric":"Approximate automaker shares read from a chart, using the original group definitions","source":"UN ECLAC · Figure II.15","url":"https://repositorio.cepal.org/server/api/core/bitstreams/e54b7a41-d0f2-4b96-a32a-b0706ec47b12/content#page=73","rows":[["General Motors",13.5],["Ford",10.8],["Toyota",10.3],["Renault-Nissan",8.8],["Volkswagen",8.5],["DaimlerChrysler",7.2],["Honda",4.8],["Hyundai-Kia",4.4]]},{"year":2004,"market":"Global","metric":"Approximate automaker shares read from a chart, using the original group definitions","source":"UN ECLAC · Figure II.15","url":"https://repositorio.cepal.org/server/api/core/bitstreams/e54b7a41-d0f2-4b96-a32a-b0706ec47b12/content#page=73","rows":[["General Motors",12.5],["Toyota",10.6],["Ford",10.5],["Renault-Nissan",8.8],["Volkswagen",7.9],["DaimlerChrysler",6.9],["Honda",5],["Hyundai-Kia",4.2]]},{"year":2005,"market":"Global","metric":"Approximate automaker shares read from a chart, using the original group definitions","source":"UN ECLAC · Figure II.15","url":"https://repositorio.cepal.org/server/api/core/bitstreams/e54b7a41-d0f2-4b96-a32a-b0706ec47b12/content#page=73","rows":[["General Motors",13.7],["Toyota",11.1],["Ford",10],["Renault-Nissan",9.2],["Volkswagen",7.9],["DaimlerChrysler",6.4],["Honda",5.2],["Hyundai-Kia",4.6]]},{"year":2006,"market":"Global","metric":"Approximate automaker shares read from a chart, using the original group definitions","source":"UN ECLAC · Figure II.15","url":"https://repositorio.cepal.org/server/api/core/bitstreams/e54b7a41-d0f2-4b96-a32a-b0706ec47b12/content#page=73","rows":[["General Motors",13],["Toyota",11.6],["Ford",9.6],["Renault-Nissan",8.5],["Volkswagen",8.3],["Hyundai-Kia",7.3],["DaimlerChrysler",6.7],["Honda",5.3]]},{"year":2007,"market":"Global","metric":"Approximate automaker shares read from a chart, using the original group definitions","source":"UN ECLAC · Figure II.15","url":"https://repositorio.cepal.org/server/api/core/bitstreams/e54b7a41-d0f2-4b96-a32a-b0706ec47b12/content#page=73","rows":[["General Motors",12.8],["Toyota",11.7],["Ford",8.7],["Volkswagen",8.5],["Renault-Nissan",8.4],["Hyundai-Kia",7.3],["DaimlerChrysler",6.6],["Honda",5.3]]},{"year":2008,"market":"Global","metric":"Approximate automaker shares read from a chart, using the original group definitions","source":"UN ECLAC · Figure II.15","url":"https://repositorio.cepal.org/server/api/core/bitstreams/e54b7a41-d0f2-4b96-a32a-b0706ec47b12/content#page=73","rows":[["Toyota",13.1],["General Motors",11.8],["Volkswagen",9.1],["Renault-Nissan",8.2],["Hyundai-Kia",7.8],["Ford",7.7],["DaimlerChrysler",6.3],["Honda",5.5]]},{"year":2009,"market":"Global","metric":"Approximate automaker shares read from a chart, using the original group definitions","source":"UN ECLAC · Figure II.15","url":"https://repositorio.cepal.org/server/api/core/bitstreams/e54b7a41-d0f2-4b96-a32a-b0706ec47b12/content#page=73","rows":[["Toyota",11.9],["Volkswagen",10.4],["General Motors",10.3],["Renault-Nissan",8.5],["Ford",8],["Hyundai-Kia",8],["DaimlerChrysler",6.2],["Honda",5.8]]},{"year":2010,"market":"Global","metric":"Production share by group, not retail sales","source":"OICA · manufacturer rankings","url":"https://www.oica.net/wp-content/uploads/ranking-2010.pdf#page=1","rows":[["Toyota",11.01],["General Motors",10.9],["Volkswagen",9.44],["Hyundai",7.42],["Ford",6.42],["Nissan",5.12],["Honda",4.69],["PSA",4.64],["Suzuki",3.72],["Renault",3.49],["Fiat",3.1],["DAIMLER AG",2.5],["CHRYSLER",2.03],["BMW",1.91],["Mazda",1.68],["Mitsubishi",1.51],["CHANA AUTOMOBILE (*)",1.42],["TATA",1.3],["FAW (*)",1.15],["GEELY",1.03],["CHERY",0.89],["FUJI",0.84],["DONGFENG MOTOR (*)",0.84],["BEIJING AUTOMOTIVE (*)",0.79],["AVTOVAZ",0.7],["BYD",0.67],["ISUZU",0.63],["ANHUI JAC AUTOMOTIVE",0.57],["BRILLIANCE",0.56],["GREAT WALL",0.51],["SAIC (*)",0.45],["MAHINDRA",0.38],["HAFEI MOTOR",0.28],["VOLVO",0.25],["JIANGXI CHANGHE",0.25],["JIANGXI JIANGLING AUTOMOTIVE",0.22],["PROTON",0.22],["HUNAN JIANGNAN AUTOMOBILE",0.17],["M.A.N.",0.16],["CHONGQING LIFAN",0.16],["FUJIAN MOTOR",0.16],["KUOZUI",0.16],["SHANDONG KAIMA",0.14],["PORSCHE",0.12],["CHEN ZHOU GONOW NANYAN CHIFENG MOTOR VEHICLE",0.12],["ZIYANG NANJUN MOTOR",0.11],["RONGCHENG HUATAI MOTOR",0.1]]},{"year":2011,"market":"Global","metric":"Production share by group, not retail sales","source":"OICA · manufacturer rankings","url":"https://www.oica.net/wp-content/uploads/ranking.pdf#page=1","rows":[["Volkswagen",10.84],["Toyota",10.24],["Hyundai",8.42],["General Motors",8.32],["Ford",6.54],["Nissan",5.89],["PSA",4.56],["Honda",3.7],["Renault",3.59],["Suzuki",3.47],["Fiat",2.97],["DAIMLER AG",2.72],["CHRYSLER",2.54],["BMW",2.21],["SAIC",1.88],["TATA",1.52],["CHANGAN",1.48],["Mazda",1.48],["Mitsubishi",1.45],["DONGFENG MOTOR",1.41],["GEELY",1.14],["FAW",1.12],["SAIPA",0.94],["BAIC",0.88],["CHERY",0.81],["FUJI",0.74],["AVTOVAZ",0.72],["MAHINDRA",0.64],["GREAT WALL",0.62],["JAC",0.62],["ISUZU",0.61],["BRILLIANCE",0.58],["BYD",0.57],["GAZ",0.33],["VOLVO",0.32],["IRAN KHODRO",0.3],["CHONGQING LIFAN  MOTOR CO.",0.26],["PROTON",0.22],["CHINA NATIONAL HEAVY DUTY TRUCK",0.19],["HUNAN JIANGNAN AUTOMOBILE MANUFACTURING CO.",0.18],["PORSCHE",0.16],["PACCAR",0.15],["SHANNXI",0.14],["ASHOK LEYLAND",0.12],["GUANGZHOU AUTO INDUSTRY",0.12],["NAVISTAR",0.11],["M.A.N.",0.11],["SOUTH EAST (FUJIAN)",0.1],["SICHUAN NANJUN",0.09],["XIAMEN KING LONG",0.09]]},{"year":2012,"market":"Global","metric":"Selected groups’ production relative to 84.1M world output. Reporting may overlap, not retail sales.","source":"OICA · manufacturer rankings","url":"https://www.oica.net/wp-content/uploads/2013/03/ranking-2012.pdf#page=1","rows":[["Toyota",12.01],["General Motors",11.04],["Volkswagen",11],["Hyundai",8.47],["Ford",6.65],["Nissan",5.81],["Honda",4.89],["PSA",3.46],["Suzuki",3.44],["Renault",3.18],["CHRYSLER",2.82],["DAIMLER AG",2.61],["Fiat",2.53],["BMW",2.46],["SAIC",2.12],["TATA",1.48],["Mazda",1.41],["DONGFENG MOTOR",1.35],["Mitsubishi",1.32],["CHANGAN",1.26]]},{"year":2013,"market":"Global","metric":"Production share by group, not retail sales","source":"OICA · manufacturer rankings","url":"https://oica.net/wp-content/uploads/ranking-2013.pdf#page=1","rows":[["Toyota",11.87],["General Motors",11.07],["Volkswagen",10.79],["Hyundai",8.32],["Ford",6.99],["Nissan",5.69],["Fiat",5.38],["Honda",4.94],["Suzuki",3.27],["PSA",3.26],["Renault",3.11],["BMW",2.31],["SAIC",2.29],["DAIMLER AG",2.05],["Mazda",1.45],["DONGFENG MOTOR",1.42],["Mitsubishi",1.41],["CHANGAN",1.28],["TATA",1.22],["GEELY",1.12],["BAIC",1.06],["FUJI",0.93],["GREAT WALL",0.87],["FAW",0.83],["MAHINDRA",0.67],["BRILLIANCE",0.67],["ISUZU",0.61],["JAC",0.6],["BYD",0.59],["AVTOVAZ",0.58],["CHERY",0.55],["CHONGQING LIFAN MOTOR CO.",0.28],["GUANGZHOU AUTO INDUSTRY",0.18],["CHINA NATIONAL HEAVY DUTY TRUCK",0.18],["PROTON",0.16],["PACCAR",0.16],["HUNAN JIANGNAN AUTOMOBILE MANUFACTURING CO.",0.15],["GAZ",0.15],["SHANNXI",0.12],["SOUTH EAST (FUJIAN)",0.11],["ASHOK LEYLAND",0.11],["XIAMEN KING LONG",0.1],["NAVISTAR",0.09],["GUIHANG YOUNGMAN LOTUS",0.08],["TANGJUN OU LING",0.08],["HEBEI ZHONGXING",0.07],["UAZ",0.07],["HAIMA AUTOMOBILE",0.07],["ZHENGZHOU YUTONG",0.07],["SICHUAN HYUNDAI",0.05]]},{"year":2014,"market":"Global","metric":"Production share by group, not retail sales","source":"UN Statistics · OICA","url":"https://unstats.un.org/unsd/trade/events/2016/newyork-egm/presentations/Sturgeon%20-%20UN_ExpertGroupMeetingWedJan27AM2016.pdf#page=9","rows":[["Toyota",11.5],["Volkswagen",10.9],["General Motors",10.6],["Hyundai",8.8],["Ford",6.6],["Nissan",5.6],["Fiat",5.4],["Honda",5],["Suzuki",3.3],["Peugeot",3.2],["Renault",3],["BMW",2.4],["SAIC",2.3],["Daimler",2.2],["Changan",1.6],["Mazda",1.5],["Dongfeng",1.4],["Mitsubishi",1.4],["BAIC",1.2],["Tata",1],["Geely",1],["Fuji",1],["Great Wall",0.8],["First Auto Works",0.7],["Iran Khodro",0.6],["Mahindra",0.6],["Isuzu",0.6],["Brilliance",0.6],["Chery",0.5],["JAC",0.5]]},{"year":2015,"market":"Global","metric":"Production share by group, not retail sales","source":"OICA · manufacturer rankings","url":"https://www.oica.net/wp-content/uploads/ranking2015.pdf#page=1","rows":[["Toyota",11.19],["Volkswagen",10.96],["Hyundai",8.87],["General Motors",8.31],["Ford",7.1],["Nissan",5.74],["Fiat",5.4],["Honda",5.04],["Suzuki",3.37],["Renault",3.37],["PSA",3.31],["BMW",2.53],["SAIC",2.51],["DAIMLER AG",2.37],["Mazda",1.71],["CHANGAN",1.71],["Mitsubishi",1.35],["DONGFENG MOTOR",1.34],["BAIC",1.3],["TATA",1.12],["GEELY",1.11],["FUJI",1.04],["GREAT WALL",0.97],["ISUZU",0.74],["ANHUI JAC AUTOMOTIVE",0.65],["BRILLIANCE",0.62],["CHERY",0.58],["IRAN KHODRO",0.57],["FAW",0.55],["BYD",0.5],["MAHINDRA",0.47],["SAIPA",0.41],["AVTOVAZ",0.34],["HUNAN JIANGNAN",0.25],["GUANGZHOU AUTO INDUSTRY",0.22],["PACCAR",0.17],["CHINA NATIONAL HEAVY DUTY TRUCK",0.17],["ASHOK LEYLAND",0.15],["HAIMA CARS",0.12],["PROTON",0.11],["XIAMEN KING LONG",0.1],["GAZ",0.09],["SOUTH EAST (FUJIAN)",0.08],["ZHENGZHOU YUTONG",0.08],["RONGCHENG HUATAI",0.07],["NAVISTAR",0.07],["SOLLERS",0.06],["EICHER",0.05],["CHENGDU DAYUN",0.04],["HEBEI ZHONGXING",0.04]]},{"year":2016,"market":"Global","metric":"Sales by group or alliance","source":"Focus2Move via iTop","url":"https://itop.desigusxpro.com/en/reyting-krupneyshih-avtoproizvoditeley-mira-itogi-2017-goda/","rows":[["Volkswagen Group",10.9],["Toyota",10.9],["Renault Nissan Alliance",10.3],["Hyundai-Kia",8.6],["General Motors",7.4],["Ford",6.9],["Honda",5.4],["FCA",5.2],["PSA",4.6],["Suzuki",3.1],["Mercedes Benz",2.7],["BMW",2.6],["SAIC Motor",1.9],["Mazda",1.7],["Geely Group",1.5],["ChangAn",1.5],["BAIC",1.3],["Great wall motors",1.2],["Dongfeng Motor",1.1],["Fuji Heavy Industries",1.1],["GM-SAIC-Wuling",0.8],["Tata",0.8],["Chery Automobile",0.7],["Jac Motors",0.6],["GAC Group",0.4]]},{"year":2017,"market":"Global","metric":"Sales by group or alliance","source":"Focus2Move via iTop","url":"https://itop.desigusxpro.com/en/reyting-krupneyshih-avtoproizvoditeley-mira-itogi-2017-goda/","rows":[["Volkswagen Group",11],["Toyota",10.8],["Renault Nissan Alliance",10.7],["Hyundai-Kia",7.7],["General Motors",7.3],["Ford",6.6],["Honda",5.7],["FCA",5.1],["PSA",4.4],["Suzuki",3.3],["Mercedes Benz",2.8],["BMW",2.6],["Geely Group",2],["SAIC Motor",1.9],["Mazda",1.7],["ChangAn",1.5],["Dongfeng Motor",1.2],["BAIC",1.1],["Fuji Heavy Industries",1.1],["GM-SAIC-Wuling",1.1],["Great wall motors",1.1],["Tata",0.9],["Chery Automobile",0.7],["GAC Group",0.5],["Jac Motors",0.5]]},{"year":2018,"market":"Global","metric":"Sales share by brand","source":"Focus2Move","url":"https://www.focus2move.com/world-cars-brand-ranking-2018/","rows":[["Toyota",9.7],["Volkswagen",7.4],["Ford",5.8],["Nissan",5.4],["Honda",5.3],["Hyundai",5],["Chevrolet",4.7],["Kia",3.2],["Mercedes",2.7],["Renault",2.5],["BMW",2.4],["Audi",2.1],["Maruti",2],["Peugeot",1.9],["Jeep",1.8],["Mazda",1.8],["Geely",1.6],["Buick",1.5],["Skoda",1.4],["Fiat",1.4],["Changan",1.3],["Mitsubishi",1.3],["Wuling",1.3],["Subaru",1.2],["Suzuki",1.1],["Opel",1],["Baojun",1],["Citroen",0.9],["Dongfeng",0.9],["Haval",0.9],["Ram",0.8],["Lexus",0.8],["GMC",0.8],["Volvo",0.7],["Dacia",0.7],["Dodge",0.6],["Chery",0.6],["Trumpchi",0.6],["Seat",0.6],["Roewe",0.5],["Baic",0.5],["BYD",0.5],["Land Rover",0.5],["JAC",0.5],["Cadillac",0.5],["Lada",0.4],["Mini",0.4],["Foton",0.4],["Saipa",0.4],["Isuzu",0.4]]},{"year":2019,"market":"Global","metric":"Sales share by brand · selected leaders","source":"Focus2Move","url":"https://www.focus2move.com/global-auto-market-the-ranking-by-brand-in-the-2019/","rows":[["Toyota",10.2],["Volkswagen",7.6],["Ford",5.6],["Honda",5.5]]},{"year":2020,"market":"Global","metric":"Estimated brand sales shares from reported units and Toyota’s rounded share. Coverage varies by year.","source":"Focus2Move","url":"https://www.focus2move.com/world-brand-cars-rating/","rows":[["Toyota",8.5],["Volkswagen",7.8],["Hyundai",5.3],["Ford",5.1],["Honda",4.8],["Nissan",4.2],["Chevrolet",3.9],["Kia",3.3],["Mercedes-Benz",3.1],["BMW",2.6]]},{"year":2021,"market":"Global","metric":"Estimated brand sales shares from reported units and Toyota’s rounded share. Coverage varies by year.","source":"Focus2Move","url":"https://www.focus2move.com/world-cars-brand-ranking-2021/","rows":[["Toyota",10.5],["Volkswagen",6.4],["Honda",5.2],["Ford",4.9],["Hyundai",4.6],["Nissan",4.5],["Kia",3.5],["Chevrolet",3.1],["Mercedes-Benz",2.9],["BMW",2.7]]},{"year":2022,"market":"Global","metric":"Estimated brand sales shares from reported units and Toyota’s rounded share. Coverage varies by year.","source":"Focus2Move","url":"https://www.focus2move.com/world-cars-brand-ranking-2022/","rows":[["Toyota",11.5],["Volkswagen",6.7],["Honda",5.4],["Hyundai",5.2],["Kia",4.2],["Nissan",4],["BMW",3.1],["Mercedes-Benz",2.9],["Chevrolet",2.8],["Ford",2.8]]},{"year":2023,"market":"Global","metric":"Estimated brand sales shares from reported units and VW’s rounded share. Coverage varies by year.","source":"Focus2Move","url":"https://www.focus2move.com/world-cars-brand-ranking-2023/","rows":[["Toyota",10.7],["Volkswagen",6],["Honda",4.6],["Hyundai",4.5],["Ford",4.4],["Nissan",3.9],["Chevrolet",3.9],["Kia",3.5],["BYD",3.1],["Mercedes-Benz",2.6]]},{"year":2024,"market":"Global","metric":"Estimated brand sales shares from reported units and VW’s rounded share. Coverage varies by year.","source":"Focus2Move","url":"https://www.focus2move.com/world-cars-brand-ranking-2024/","rows":[["Toyota",10.7],["Volkswagen",5.8],["BYD",4.5],["Honda",4.4],["Ford",4.3],["Hyundai",4.3],["Nissan",3.7],["Chevrolet",3.6],["Kia",3.4],["Mercedes-Benz",2.6]]},{"year":2025,"market":"Global","metric":"Sales share by brand · selected leaders","source":"Focus2Move","url":"https://www.focus2move.com/world-cars-brand-ranking-2025/","rows":[["Toyota",10.6],["Volkswagen",5.5],["Ford",4.4]]},{"year":1911,"market":"United States","metric":"Manufacturer share of motor vehicle production","source":"FTC · 1939 report, Table 7","url":"https://www.ftc.gov/system/files/documents/reports/report-mobile-vehicle-industry/390605motorvehicleindustry.pdf#page=49","rows":[["Ford",19.24],["General Motors",17.02]]},{"year":1913,"market":"United States","metric":"Manufacturer share of motor vehicle production","source":"FTC · 1939 report, Table 7","url":"https://www.ftc.gov/system/files/documents/reports/report-mobile-vehicle-industry/390605motorvehicleindustry.pdf#page=49","rows":[["Ford",37.69],["General Motors",11.81]]},{"year":1915,"market":"United States","metric":"Manufacturer share of motor vehicle production","source":"FTC · 1939 report, Table 7","url":"https://www.ftc.gov/system/files/documents/reports/report-mobile-vehicle-industry/390605motorvehicleindustry.pdf#page=49","rows":[["Ford",36.62],["General Motors",10.56]]},{"year":1917,"market":"United States","metric":"Manufacturer share of motor vehicle production","source":"FTC · 1939 report, Table 7","url":"https://www.ftc.gov/system/files/documents/reports/report-mobile-vehicle-industry/390605motorvehicleindustry.pdf#page=49","rows":[["Ford",42.85],["General Motors",10.83]]},{"year":1919,"market":"United States","metric":"Manufacturer share of motor vehicle production","source":"FTC · 1939 report, Table 7","url":"https://www.ftc.gov/system/files/documents/reports/report-mobile-vehicle-industry/390605motorvehicleindustry.pdf#page=49","rows":[["Ford",40.48],["General Motors",18.75]]},{"year":1921,"market":"United States","metric":"Manufacturer share of motor vehicle production","source":"FTC · 1939 report, Table 7","url":"https://www.ftc.gov/system/files/documents/reports/report-mobile-vehicle-industry/390605motorvehicleindustry.pdf#page=49","rows":[["Ford",55.45],["General Motors",11.79]]},{"year":1923,"market":"United States","metric":"Manufacturer share of motor vehicle sales","source":"FTC · 1939 report, Table 7","url":"https://www.ftc.gov/system/files/documents/reports/report-mobile-vehicle-industry/390605motorvehicleindustry.pdf#page=49","rows":[["Ford",47.53],["General Motors",18.71]]},{"year":1925,"market":"United States","metric":"Manufacturer share of motor vehicle sales","source":"FTC · 1939 report, Table 7","url":"https://www.ftc.gov/system/files/documents/reports/report-mobile-vehicle-industry/390605motorvehicleindustry.pdf#page=49","rows":[["Ford",41.52],["General Motors",18.54],["Chrysler",3.16]]},{"year":1927,"market":"United States","metric":"Manufacturer share of motor vehicle sales","source":"FTC · 1939 report, Table 7","url":"https://www.ftc.gov/system/files/documents/reports/report-mobile-vehicle-industry/390605motorvehicleindustry.pdf#page=49","rows":[["General Motors",43.3],["Ford",10.58],["Chrysler",5.37]]},{"year":1929,"market":"United States","metric":"Manufacturer share of motor vehicle sales","source":"FTC · 1939 report, Table 7","url":"https://www.ftc.gov/system/files/documents/reports/report-mobile-vehicle-industry/390605motorvehicleindustry.pdf#page=49","rows":[["General Motors",33.59],["Ford",32.05],["Chrysler",7.88]]},{"year":1931,"market":"United States","metric":"Manufacturer share of motor vehicle sales","source":"FTC · 1939 report, Table 7","url":"https://www.ftc.gov/system/files/documents/reports/report-mobile-vehicle-industry/390605motorvehicleindustry.pdf#page=49","rows":[["General Motors",41.75],["Ford",26.22],["Chrysler",10.96]]},{"year":1933,"market":"United States","metric":"Manufacturer share of motor vehicle sales","source":"FTC · 1939 report, Table 7","url":"https://www.ftc.gov/system/files/documents/reports/report-mobile-vehicle-industry/390605motorvehicleindustry.pdf#page=49","rows":[["General Motors",40.67],["Chrysler",22.82],["Ford",20.47]]},{"year":1935,"market":"United States","metric":"Manufacturer share of motor vehicle sales","source":"FTC · 1939 report, Table 7","url":"https://www.ftc.gov/system/files/documents/reports/report-mobile-vehicle-industry/390605motorvehicleindustry.pdf#page=49","rows":[["General Motors",38.12],["Ford",28.47],["Chrysler",20.79]]},{"year":1937,"market":"United States","metric":"Manufacturer share of motor vehicle sales","source":"FTC · 1939 report, Table 7","url":"https://www.ftc.gov/system/files/documents/reports/report-mobile-vehicle-industry/390605motorvehicleindustry.pdf#page=49","rows":[["General Motors",39.67],["Chrysler",23.16],["Ford",21.93]]},{"year":1961,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",45.7],["Ford",29.3],["Chrysler",10.4]]},{"year":1962,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",50.7],["Ford",26.8],["Chrysler",9.6]]},{"year":1963,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",49.7],["Ford",25.8],["Chrysler",12.1]]},{"year":1964,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",48.1],["Ford",26.6],["Chrysler",13.3]]},{"year":1965,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",49.6],["Ford",26.8],["Chrysler",14.3],["Toyota",0.1]]},{"year":1966,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",47.5],["Ford",27.4],["Chrysler",14.7],["Toyota",0.2]]},{"year":1967,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",48.9],["Ford",23.9],["Chrysler",15.2],["Toyota",0.4]]},{"year":1968,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",46],["Ford",26],["Chrysler",15.2],["Toyota",0.6]]},{"year":1969,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",45.8],["Ford",26.3],["Chrysler",14.1],["Toyota",1.1]]},{"year":1970,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",38.9],["Ford",28.3],["Chrysler",14.9],["Toyota",2]]},{"year":1971,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",44.3],["Ford",25.5],["Chrysler",13.1],["Toyota",2.5],["Honda",0.1]]},{"year":1972,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",42.9],["Ford",26.8],["Chrysler",13.9],["Toyota",2.3],["Honda",0.2]]},{"year":1973,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",43.6],["Ford",26.4],["Chrysler",13.5],["Toyota",2.3],["Honda",0.3]]},{"year":1974,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",41.2],["Ford",27.4],["Chrysler",14.2],["Toyota",2.3],["Honda",0.4]]},{"year":1975,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",43.1],["Ford",25.4],["Chrysler",12.9],["Toyota",3],["Honda",0.9]]},{"year":1976,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",46.5],["Ford",24.6],["Chrysler",14.4],["Toyota",3],["Honda",1.1]]},{"year":1977,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",44.8],["Ford",25.8],["Chrysler",13],["Toyota",3.9],["Honda",1.5]]},{"year":1978,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",45.9],["Ford",26.1],["Chrysler",12.3],["Toyota",3.5],["Honda",1.8]]},{"year":1979,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",44.7],["Ford",23.8],["Chrysler",11.1],["Toyota",4.5],["Honda",2.5]]},{"year":1980,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",44.2],["Ford",20.5],["Chrysler",9.1],["Toyota",6.2],["Honda",3.3]]},{"year":1981,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",42.9],["Ford",19.8],["Chrysler",9.5],["Toyota",6.6],["Honda",3.4]]},{"year":1982,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",43.2],["Ford",20.3],["Chrysler",9.9],["Toyota",6.4],["Honda",3.5]]},{"year":1983,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",43.1],["Ford",20.8],["Chrysler",9.9],["Toyota",5.9],["Honda",3.3]]},{"year":1984,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",41.7],["Ford",21.7],["Chrysler",11.1],["Toyota",5.7],["Honda",3.5]]},{"year":1985,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",40.4],["Ford",21.3],["Chrysler",11.8],["Toyota",6],["Honda",3.5]]},{"year":1986,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",38.5],["Ford",21.2],["Chrysler",11.7],["Toyota",6.3],["Honda",4.3]]},{"year":1987,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",34.7],["Ford",23.1],["Chrysler",12.3],["Toyota",6.2],["Honda",4.9]]},{"year":1988,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",35.2],["Ford",24.2],["Chrysler",14],["Toyota",6],["Honda",4.9]]},{"year":1989,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",34.7],["Ford",24.5],["Chrysler",13.5],["Toyota",6.5],["Honda",5.3]]},{"year":1990,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",35.2],["Ford",23.8],["Chrysler",12],["Toyota",7.6],["Honda",6]]},{"year":1991,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",34.6],["Ford",23.2],["Chrysler",12],["Toyota",8.2],["Honda",6.4]]},{"year":1992,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",33.7],["Ford",24.7],["Chrysler",13.1],["Toyota",7.9],["Honda",5.9]]},{"year":1993,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",33.1],["Ford",25.4],["Chrysler",14.4],["Toyota",7.3],["Honda",5.1]]},{"year":1994,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",32.7],["Ford",25.1],["Chrysler",14.3],["Toyota",7.1],["Honda",5.1]]},{"year":1995,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",32.2],["Ford",25.5],["Chrysler",14.3],["Toyota",7.2],["Honda",5.3]]},{"year":1996,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",30.8],["Ford",25.2],["Chrysler",15.9],["Toyota",7.5],["Honda",5.5]]},{"year":1997,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",30.6],["Ford",24.9],["Chrysler",14.9],["Toyota",7.9],["Honda",6.1]]},{"year":1998,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",28.7],["Ford",24.4],["Chrysler",15.7],["Toyota",8.5],["Honda",6.3]]},{"year":1999,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",28.8],["Ford",23.2],["Chrysler",15.2],["Toyota",8.5],["Honda",6.2]]},{"year":2000,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",28],["Ford",22.6],["Chrysler",14.2],["Toyota",9.1],["Honda",6.5]]},{"year":2001,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",28],["Ford",21.6],["Chrysler",13],["Toyota",10],["Honda",6.9]]},{"year":2002,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",28.3],["Ford",19.9],["Chrysler",12.9],["Toyota",10.3],["Honda",7.3]]},{"year":2003,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",27.7],["Ford",19.2],["Chrysler",12.5],["Toyota",11],["Honda",8]]},{"year":2004,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",26.9],["Ford",18],["Chrysler",12.8],["Toyota",11.9],["Honda",8.1]]},{"year":2005,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",25.6],["Ford",17],["Chrysler",13.2],["Toyota",13],["Honda",8.4]]},{"year":2006,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",23.9],["Ford",16],["Toyota",15],["Chrysler",12.6],["Honda",8.9]]},{"year":2007,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",23.2],["Toyota",16],["Ford",14.6],["Chrysler",12.6],["Honda",9.4]]},{"year":2008,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",21.9],["Toyota",16.5],["Ford",14.2],["Chrysler",10.8],["Honda",10.6]]},{"year":2009,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",19.6],["Toyota",16.7],["Ford",15.3],["Honda",10.9],["Chrysler",8.8]]},{"year":2010,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",18.8],["Ford",16.4],["Toyota",15],["Honda",10.5],["Chrysler",9.2]]},{"year":2011,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",19.2],["Ford",16.5],["Toyota",12.7],["Chrysler",10.5],["Honda",8.8]]},{"year":2012,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",17.6],["Ford",15.2],["Toyota",14.1],["Chrysler",11.2],["Honda",9.6]]},{"year":2013,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",17.5],["Ford",15.7],["Toyota",14.1],["Chrysler",11.3],["Honda",9.6]]},{"year":2014,"market":"United States","metric":"Selected automakers by U.S. sales share","source":"Economic Policy Institute · WardsAuto","url":"https://www.epi.org/publication/the-decline-and-resurgence-of-the-u-s-auto-industry/","rows":[["General Motors",17.4],["Ford",14.7],["Toyota",14.2],["Chrysler",12.4],["Honda",9.2]]}];
 const historyNotes={"0":{"events":[[1908,"The first Model Ts emerged from Piquette Avenue."],[1910,"Model T assembly shifted to Highland Park in January."]],"links":[["Detroit Historical Society","https://www.detroithistorical.org/learn/online-research/encyclopedia-of-detroit/ford-piquette-avenue-plant"]]},"1":{"events":[[1903,"Packard began its Detroit chapter."],[1905,"Building 10 used reinforced concrete to allow wider windows and open work floors."],[1954,"Complete car assembly left East Grand Boulevard."]],"links":[["Historic Detroit","https://www.historicdetroit.org/buildings/packard-plant"]]},"2":{"events":[[1918,"Construction began on Albert Kahn’s buildings."],[1928,"More than 90 miles of railway linked a complex of 93 buildings."]],"links":[["Detroit Historical Society","https://www.detroithistorical.org/learn/online-research/encyclopedia-of-detroit/ford-rouge-complex"]]},"3":{"events":[[1947,"GM opened Flint as a car plant."],[1975,"The workforce numbered about 7,500 people."]],"links":[["Chicago Sun-Times","https://chicago.suntimes.com/news/2009/9/17/18588644/walking-through-a-legacy-flint-gm-plant"],["worktruckonline.com · further reading","https://www.worktruckonline.com/news/flint-assembly-celebrates-lucky-13-million-vehicles"]]},"4":{"events":[[1986,"GM opened its Indiana truck operation."],[2026,"An employee purchased the eleven-millionth vehicle, a black Silverado High Country."]],"links":[["Assembly Magazine","https://www.assemblymag.com/articles/100038-gm-assembly-plant-produces-11-millionth-vehicle"]]},"5":{"events":[[1962,"GM opened the original factory."],[1984,"Toyota and GM launched NUMMI."],[2010,"Production ended after nearly eight million vehicles."]],"links":[["Toyota archives","https://global.toyota/en/detail/337166"]]},"6":{"events":[[2020,"Tesla announced the project in July."],[2021,"Production started in December."],[2022,"December output reached 3,000 vehicles a week."]],"links":[["Tesla investor presentation","https://www.votetesla.com/wp-content/uploads/2024/05/Tesla-Investor-Presentation-May-2024.pdf#page=10"]]},"7":{"events":[[1994,"Workers signed the first South Carolina BMW 318i."],[1995,"The Z3 roadster joined the line."]],"links":[["BMW factory archive","https://www.bmwgroup-werke.com/spartanburg/en/history.html"]]},"8":{"events":[[1986,"Toyota broke ground in May."],[1988,"Workers finished the first Camry two years later."],[2014,"The plant marked ten million vehicles."]],"links":[["Toyota Kentucky","https://pressroom.toyota.com/facility/toyota-motor-manufacturing-kentucky/"],["pressroom.toyota.com · further reading","https://pressroom.toyota.com/toyota-car-kentucky-plant/"]]},"9":{"events":[[1983,"A white 720 pickup became the first US-built Nissan on June 16."],[1997,"A Decherd engine plant expanded Nissan’s Tennessee network."]],"links":[["Nissan archives","https://global.nissannews.com/en/releases/40-years-of-people-product-and-purpose?origin=channel-2687839b8388dd06702e473cc7000d53"]]},"10":{"events":[[2011,"Passat assembly gave Volkswagen a US production base again."],[2022,"ID.4 became its first electric model assembled in America."]],"links":[["Volkswagen newsroom","https://www.volkswagen-newsroom.com/en/volkswagen-group-of-america-chattanooga-4071"]]},"11":{"events":[[1982,"Accord production began November 1."],[2007,"The plant marked a quarter century with another generation of Accord."]],"links":[["Honda archives","https://hondanews.com/en-US/honda-automobiles/releases/release-f7523bee064c7a4a3056f3004c34be69-history-of-the-honda-accord-1976-through-2008"],["hondanews.com · further reading","https://hondanews.com/en-US/releases/release-4a1b74211ee992e8cc546d004c34be69-hondas-marysville-auto-plant-at-25-years-historic-yet-new"]]},"12":{"events":[[1989,"Workers completed 4,087 vehicles."],[1990,"Annual production jumped to 66,908."],[1991,"Output reached 116,297 vehicles."]],"links":[["Subaru production ledger","https://www.subaru-sia.com/production-volume"]]},"13":{"events":[[1993,"Mercedes picked Alabama in September."],[1997,"M-Class production began in January."],[2022,"Workers added the electric EQS SUV."]],"links":[["Mercedes-Benz US International","https://mbusi.com/about/mbusi-corporate-info/"],["media.mbusa.com · further reading","https://media.mbusa.com/news/start-of-production-for-the-new-eqs-suv-at-mercedes-benz-in-alabama"]]},"14":{"events":[[2005,"Hyundai started Alabama production with the Sonata."],[2025,"By May, workers had built 6.27 million vehicles."]],"links":[["Hyundai anniversary report","https://www.hmmausa.com/hyundai-motor-manufacturing-alabama-celebrates-20-year-production-anniversary/"]]},"15":{"events":[[2003,"Toyota announced its Texas truck plant."],[2006,"Production began in November."],[2013,"The millionth truck rolled out in October."]],"links":[["Texas governor’s report","https://gov.texas.gov/uploads/files/business/txauto-report.pdf#page=15"]]},"16":{"events":[[2011,"Ford committed $1.1 billion to modernize Claycomo."],[2014,"Transit van production began alongside an established truck line."]],"links":[["Ford plant fact sheet","https://media.ford.com/content/dam/fordmedia/North%20America/US/2014/04/30/KCAP_FactSheet.pdf#page=1"],["ccjdigital.com · further reading","https://www.ccjdigital.com/trucks/class-3-6/article/15046675/first-ford-transits-roll-off-production-line"]]},"17":{"events":[[1953,"The assembly plant opened."],[2021,"The first Silverado after reopening marked the return of two shifts and 1,800 new jobs."],[2023,"GM announced a C$280 million investment."]],"links":[["GM Canada","https://news.gm.ca/content/Pages/news/ca/en/2021/Nov/1110_oshawa-production.html"],["gm.ca · further reading","https://www.gm.ca/en/home/company/canada/oshawa-assembly.html"]]},"18":{"events":[[1986,"Workers began assembling Accords."],[1988,"The plant switched to Civic production."],[1998,"A second assembly plant opened."]],"links":[["Honda Canada","https://www.honda.ca/honda-in-canada/manufacturing/honda-canada-manufacturing"]]},"19":{"events":[[1986,"Hermosillo opened November 14."],[2021,"The Bronco Sport and Maverick shared the plant by its 35th anniversary."]],"links":[["Ford México","https://media.ford.com/content/dam/fordmedia/North%20America/mx/2021/11/Fact%20sheet%20HSAP%202021%20baja.pdf#page=2"]]},"20":{"events":[[1967,"Puebla started assembling the original Beetle."],[2003,"Its last example on July 30 brought worldwide production to 21,529,464."]],"links":[["Volkswagen archives","https://www.volkswagen-newsroom.com/en/beetle-kaefer-16001600i-19702003-19603"]]},"21":{"events":[[1962,"Colmotores started with models including the Austin Gipsy."],[2024,"GM ended Colombian manufacturing while retaining local sales operations."]],"links":[["Reuters","https://www.reuters.com/business/autos-transportation/general-motors-shut-manufacturing-operations-colombia-ecuador-statement-2024-04-26/"]]},"22":{"events":[[1967,"Ford opened the Ontario operation."],[2011,"Production ended September 15 after decades of supplying fleet buyers."]],"links":[["Elgin County Archives","https://www.flickr.com/photos/elgincountyarchives/albums/72157623342132750/"]]},"23":{"events":[[1978,"Volkswagen started building Rabbits."],[1987,"The company announced plans to stop after the following model year."],[1988,"Pennsylvania assembly ended."]],"links":[["US Government Accountability Office","https://www.gao.gov/assets/nsiad-88-111.pdf#page=62"]]},"24":{"events":[[1918,"Construction began on the Samson tractor factory."],[1919,"Tractors reached production by May, decades before SUVs defined the site."]],"links":[["National Park Service","https://npgallery.nps.gov/GetAsset/437ff0f6-051f-4e9b-b2ff-5bcbf87a48d3#page=20"]]},"25":{"events":[[1931,"Ford opened a 500,000-square-foot Model A factory."],[1955,"Assembly ended at Richmond."]],"links":[["National Park Service audio history","https://home.nps.gov/places/ford-assembly-plant.htm"]]},"26":{"events":[[1994,"BMW entered the Mexican market."],[2019,"Local vehicle production at San Luis Potosí began with the 3 Series."]],"links":[["BMW México","https://www.bmwgroup-werke.com/content/grpw/websites/bmwgroup-werke_com/san-luis-potosi/en.html"],["bmwgroup-werke.com · further reading","https://www.bmwgroup-werke.com/content/grpw/websites/bmwgroup_jobs/mx/en/location/location-sanluispotosi.html"]]},"27":{"events":[[1955,"Construction started near the coast to simplify exports."],[1957,"Kombi assembly began before formal inauguration."],[1959,"Volkswagen officially opened Anchieta."]],"links":[["Volkswagen Brasil","https://www.vwnews.com.br/news/48"]]},"28":{"events":[[1976,"Betim began building the Fiat 147."],[1979,"The ethanol-powered 147 debuted in July."],[1987,"Betim stopped building the ethanol 147."]],"links":[["Stellantis archives","https://www.media.stellantis.com/br-pt/fiat/press/fiat-celebra-os-30-anos-do-primeiro-veiculo-100-a-alcool-da-america-latina"]]},"29":{"events":[[1955,"Industrias Kaiser Argentina founded the works."],[1956,"Jeep assembly began."],[1959,"Renault partnered with IKA."]],"links":[["Renault Argentina","https://www.renault.com.ar/fabrica-santa-isabel.html"]]},"30":{"events":[[1996,"The first local Hilux was completed at 11 a.m. on December 9 before regular production."],[1997,"The plant was inaugurated in March with annual output planned at 10,000 vehicles."]],"links":[["Toyota archives","https://global.toyota/en/detail/8143814"],["global.toyota · further reading","https://global.toyota/en/detail/7887493"]]},"31":{"events":[[1961,"Ford inaugurated the Pacheco industrial center."],[2021,"Ford marked six decades with a $580 million plan for the next Ranger."]],"links":[["Ford Argentina","https://www.ford.com.ar/acerca-de-ford/institucional/corporativo/"]]},"32":{"events":[[1935,"Toyota broke ground in December."],[1938,"Production started in November."],[2011,"Forged parts alone accounted for 63,000 tonnes."]],"links":[["Toyota · Honsha chronology","https://www.toyota-global.com/company/history_of_toyota/75years/data/automotive_business/production/production/japan/general_status/honsha.html"]]},"33":{"events":[[1958,"Toyota broke ground in September."],[1959,"Crown production began in August."],[2011,"The plant built 61,000 vehicles."]],"links":[["Toyota · Motomachi chronology","https://www.toyota-global.com/company/history_of_toyota/75years/data/automotive_business/production/production/japan/general_status/motomachi.html"]]},"34":{"events":[[1964,"Groundbreaking took place in October."],[1965,"The first casting shop was ready by August."],[2011,"Engine output reached 1,119,000 units."]],"links":[["Toyota · Kamigo chronology","https://www.toyota-global.com/company/history_of_toyota/75years/data/automotive_business/production/production/japan/general_status/kamigo.html"]]},"35":{"events":[[1966,"Toyota broke ground in March and started Corolla production in September."],[2011,"The factory built 130,000 vehicles."]],"links":[["Toyota · Takaoka chronology","https://www.toyota-global.com/company/history_of_toyota/75years/data/automotive_business/production/production/japan/general_status/takaoka.html"]]},"36":{"events":[[1970,"Celica and Carina production began in November."],[1973,"The Celica liftback joined the line."],[2011,"Annual vehicle output reached 372,000."]],"links":[["Toyota · Tsutsumi chronology","https://www.toyota-global.com/company/history_of_toyota/75years/data/automotive_business/production/production/japan/general_status/tsutsumi.html"]]},"37":{"events":[[1978,"Construction began in February."],[1979,"The January completion ceremony marked the start of Hilux assembly."],[2011,"Output reached 322,000 vehicles."]],"links":[["Toyota · Tahara chronology","https://www.toyota-global.com/company/history_of_toyota/75years/data/automotive_business/production/production/japan/general_status/tahara.html"]]},"38":{"events":[[1958,"Subaru began a 54-year chapter in minicar production."],[2012,"Gunma switched from minicars to rear-wheel-drive sports cars including the BRZ and Toyota 86."]],"links":[["Subaru · site report","https://www.subaru.co.jp/en/csr/report/pdf/2012/sitereport-gunma.pdf#page=1"]]},"39":{"events":[[1935,"Datsun assembly began."],[1956,"A transfer machine automated engine machining operations."],[1997,"Cumulative engine production reached 30 million."]],"links":[["Nissan · plant chronology","https://www2.nissan-global.com/EN/PLANT/YOKOHAMA/"]]},"40":{"events":[[1960,"Suzuka became Honda’s third domestic factory in April."],[1985,"The Integra joined Suzuka’s product history."]],"links":[["Honda manufacturing directory","https://global.honda/en/about/group/manufacturing-facilities/"]]},"41":{"events":[[1966,"Mazda constructed its new Ujina passenger car factory."],[1967,"The company launched the rotary-powered Cosmo Sport."]],"links":[["Mazda annual report","https://www.mazda.com/content/dam/mazda/corporate/mazda-com/en/pdf/investors/library/integrated-report/ir2025e_all_printing.pdf#page=14"]]},"42":{"events":[[1982,"The first plant opened with the Capella, exported as the 626."],[1992,"The second plant began Eunos 500 production in February."],[2006,"Combined output reached seven million vehicles."]],"links":[["Mazda · production milestones","https://newsroom.mazda.com/en/publicity/release/2006/200607/060705.html"]]},"43":{"events":[[1968,"The Ford Cortina marked the start of local assembly."],[1976,"Hyundai launched the Pony under its own name."]],"links":[["Hyundai corporate history","https://www.hyundai.com/content/hyundai/ww/data/csr/data/0000000002/attach/english/Sustainability_Report%28ENG%29_2002-2003.pdf#page=4"]]},"44":{"events":[[1973,"Kia began its manufacturing chapter here."],[2024,"Kia completed a dedicated electric vehicle facility for the EV3 and EV4."]],"links":[["Yonhap News","https://en.yna.co.kr/view/AEN20240927002500320"]]},"45":{"events":[[1997,"Renault dates the factory’s foundation to this year."],[1998,"Vehicle assembly began under Samsung Motors."]],"links":[["Renault Group · Busan","https://www.renaultgroup.com/en/group/locations/busan-plant-rkm/"]]},"46":{"events":[[1953,"FAW was established in Changchun on July 15."],[1956,"The first truck left the line on July 13."]],"links":[["FAW corporate history","https://www.fawtrucks-global.com/EN/COMPANY%20NEWS/534.html"],["Jilin provincial archive · First Jiefang truck","https://www.gojilin.gov.cn/2026/07/14/c_14792.htm"]]},"47":{"events":[[1985,"The joint venture began operations."],[1988,"Santana output reached 35,000 in October as the site added an assembly shop and test laboratory."]],"links":[["Volkswagen annual report","https://www.volkswagen-group.com/de/publikationen/unternehmensberichte/geschaeftsbericht-1988-2306/download?disposition=attachment#page=84"]]},"48":{"events":[[1997,"GM and SAIC established their Shanghai venture."],[1998,"The first Buick emerged from local production."]],"links":[["Automotive History Review","https://autohistory.org/wp-content/uploads/2022/10/AHR036.pdf#page=38"]]},"49":{"events":[[2019,"Groundbreaking in January preceded deliveries later that year."],[2022,"The millionth vehicle arrived in August."],[2023,"Production reached two million in September."],[2024,"A Model Y became the three-millionth vehicle on October 11."]],"links":[["Shanghai municipal government","https://english.shanghai.gov.cn/en-Latest-WhatsNew/20241014/d1de06b6f9c54445aa5beb2b7dd43abf.html"]]},"50":{"events":[[1982,"The Indian venture partnered with Suzuki of Japan."],[1983,"The first Maruti 800 rolled off the line."]],"links":[["Maruti Suzuki · annual report","https://www.msei.in/SX-Content/Listing/Annual-Reports/2024/MARUTI-2024.pdf#page=7"]]},"51":{"events":[[2007,"Plant A started production in February."],[2024,"Manesar had produced more than 9.5 million vehicles by April."]],"links":[["Maruti Suzuki · manufacturing milestones","https://www.marutisuzuki.com/corporate/media/press-releases/2018/july/maruti-suzuki-clocks-20-million-production-a-shining-example-of-make-in-india"]]},"52":{"events":[[1996,"Hyundai began construction near Chennai."],[1998,"The Santro launched Hyundai’s Indian passenger car business."]],"links":[["Hyundai India · chronology","https://org3.hyundai.com/content/dam/hyundai/in/en/data/investor-relations/annual-report-26.pdf#page=6"]]},"53":{"events":[[1941,"Ford moved into its Upper Bukit Timah factory."],[1942,"British forces surrendered here on February 15."],[1947,"Ford regained the site after wartime occupation."],[1980,"The factory closed."],[2006,"The surviving buildings gained national monument status."]],"links":[["National Archives of Singapore","https://corporate.nas.gov.sg/former-ford-factory/overview/"]]},"54":{"events":[[1998,"Ford and Mazda started joint production in Rayong."],[2007,"AutoAlliance marked its millionth vehicle in July."]],"links":[["Mazda · AutoAlliance production","https://newsroom.mazda.com/en/publicity/release/2007/200707/070719.html"]]},"55":{"events":[[2003,"Proton began its Tanjung Malim manufacturing chapter."],[2025,"A move from Shah Alam brought Saga production and the relocation of 1,400 employees."]],"links":[["Proton · manufacturing transition","https://www.proton.com/happenings/2025/october/proton-welcomes-workers-to-tanjong-malim-to-mark-a-new-era-of-automotive-excellence"]]},"56":{"events":[[2017,"Construction began at Hai Phong."],[2019,"The initial factory phase was completed."],[2021,"The first electric vehicles came off the line."]],"links":[["Vingroup investor presentation","https://ircdn.vingroup.net/storage/Uploads/0_Quan%20he%20co%20dong/0_Vingroup_2023/Jan/Vinfast%20Introduction_20230114.pdf#page=5"]]},"57":{"events":[[1973,"BMW acquired full ownership of the operation."],[2018,"Rosslyn switched from 3 Series sedans to X3 production."]],"links":[["BMW South Africa","https://www.bmwgroup.jobs/content/grpw/websites/bmwgroup-werke_com/rosslyn/en.html"]]},"58":{"events":[[1951,"Beetle production began on August 31."],[1955,"The Type 2 joined production."],[1956,"Volkswagen acquired a controlling stake in SAMAD."]],"links":[["Volkswagen Group Africa · 75 years","https://www.vw.co.za/idhub/content/dam/onehub_pkw/importers/za/editorials/our-vw-story/75-years-poster-2.pdf#page=1"]]},"59":{"events":[[1962,"Import restrictions encouraged Toyota to supply vehicle kits for local assembly."],[1963,"The Corona pickup joined the South African range."]],"links":[["Toyota · African assembly history","https://www.toyota-global.com/company/history_of_toyota/75years/text/entering_the_automotive_business/chapter1/section5/item3.html"]]},"60":{"events":[[2012,"The plant opened as an export base for Dacia vehicles."],[2017,"Tangier celebrated one million vehicles in July."]],"links":[["Renault Group · Tangier","https://media.renaultgroup.com/groupe-renault-celebrates-1000000th-vehicle-produced-at-the-tangier-plant/?lang=eng"]]},"61":{"events":[[2019,"The Moroccan plant opened."],[2020,"Annual production capacity reached 200,000 vehicles."],[2025,"Stellantis outlined plans for capacity of 535,000 units, distinct from actual output."]],"links":[["Reuters · expansion report","https://www.reuters.com/world/africa/stellantis-expands-production-capacity-morocco-plant-2025-07-17/"]]},"62":{"events":[[1995,"Altona’s official opening ceremony took place in March."],[2000,"Avalon assembly began in April."],[2006,"Aurion production began in October."],[2009,"Camry Hybrid production started in December."]],"links":[["Toyota · Australian chronology","https://www.toyota-global.com/company/history_of_toyota/75years/data/automotive_business/production/production/overseas/overview/oceania.html"]]},"63":{"events":[[1960,"Body hardware production began."],[1962,"Body and vehicle assembly followed."],[2017,"The final Australian Holden left Elizabeth in October."]],"links":[["GM Authority · plant history","https://gmauthority.com/blog/gm/gm-facilities/gm-australia-facilities/gm-holden-elizabeth-australia-plant/"]]},"64":{"events":[[1964,"Chrysler opened the Tonsley Park operation."],[2008,"Mitsubishi ended local vehicle assembly."]],"links":[["South Australian heritage study","https://cdn.environment.sa.gov.au/environment/docs/Heritage/SA-Heritage-Register/SA-Thematic-History-1960-99-Volume-1-Final-updated-9-May-2025-for-web.pdf#page=78"]]},"65":{"events":[[1960,"Ford began the Broadmeadows chapter with the Falcon."],[2016,"The final Falcon, Falcon Ute and Territory were completed in October."]],"links":[["Victoria parliamentary report","https://www.parliament.vic.gov.au/contentassets/1f52dff1aaef44e697d905a3b8c5c934/inquiry-into-electric-vehicles-report.pdf#page=129"]]},"66":{"events":[[1886,"On January 29, Carl Benz applied for German patent 37435 for a vehicle driven by a gas engine."],[1888,"Bertha Benz turned a family trip into a practical test, stopping for fuel at a pharmacy in Wiesloch."]],"links":[["Mercedes-Benz · Patent 37435","https://group.mercedes-benz.com/company/north-america/mercedes-benz-north-america-chronicle.html"],["Mercedes-Benz · The pharmacy stop","https://group.mercedes-benz.com/technology/specials/140-years-140-places.html"]]},"67":{"events":[[1899,"Rüsselsheim workers completed Opel’s first car in the spring, using Friedrich Lutzmann’s design."],[1924,"Opel introduced assembly-line production for its small green 4 hp car, nicknamed the Tree Frog."],[1931,"By June, the factory had built 119,484 of the little cars."]],"links":[["Opel · Lutzmann","https://www.media.stellantis.com/em-en/opel/press/ruesselsheim-s-first-the-opel-patentmotorwagen-system-lutzmann"],["Opel · First production line","https://www.media.stellantis.com/em-en/opel/press/120-years-of-lcv-production-opel-combo-co-continue-rich-tradition"]]},"68":{"events":[[1922,"BMW established its Munich base. Aircraft engines and motorcycles preceded cars at the works."],[1952,"Three decades after opening, Munich began assembling BMW cars. The 501 was the first model."]],"links":[["BMW · Munich plant profile","https://www.press.bmwgroup.com/global/article/attachment/T0195342EN/285201#page=15"]]},"69":{"events":[[1945,"Series production of civilian Volkswagens began on December 27 under British administration."],[1974,"The Golf took over from the Beetle as the plant’s defining small car."],[2026,"In February the plant passed 49 million vehicles across all its model lines."]],"links":[["Volkswagen · Wolfsburg milestones","https://www.volkswagen-newsroom.com/de/pressemitteilungen/meilenstein-der-volkswagen-produktion-49-millionen-fahrzeuge-aus-dem-werk-wolfsburg-20172"]]},"70":{"events":[[1950,"The first Stuttgart-built 356 marked a shift from small-scale Austrian production to German series manufacture."],[1964,"The factory began series production of the sports car that became the 911."],[2025,"Porsche marked 75 years of sports car production here with the electric Taycan now part of the mix."]],"links":[["Porsche · 75 years at Zuffenhausen","https://newsroom.porsche.com/en_PAP/2025/history/porsche-75-years-zuffenhausen-production-anniversary-39059.html"]]},"71":{"events":[[1979,"The Mercedes G-Class began its long run on an Austrian contractor’s assembly line."],[2023,"In April Magna marked the 500,000th G-Class built in Graz."],[2026,"Magna reported cumulative Graz production above four million vehicles across brands."]],"links":[["Magna · G-Class milestone","https://www.magna.com/docs/default-source/2023-news-press-releases/magna-news-release_mercedes_g_class_final.pdf#page=1"],["Magna · Graz environmental statement","https://www.magna.com/docs/default-source/magna-steyr/environmental/msg-environmental-statement_20262b6708e7270246cab01b14b06f961da1.pdf#page=5"]]},"72":{"events":[[1923,"Fiat opened a five-storey plant where vehicles climbed through the manufacturing process toward a rooftop test track."],[1982,"Production ended, leaving an enormous industrial building for Turin to reinvent."],[2020,"An exhibition brought drawings and photographs of the plant’s construction and conversion back to public view."]],"links":[["Fiat Heritage · Lingotto exhibition","https://www.stellantisheritage.com/en-uk/heritage/news/lingotto-lives-and-relives"]]},"73":{"events":[[1939,"Fiat opened Mirafiori, moving toward a sprawling horizontal layout after Lingotto’s vertical experiment."],[1957,"On July 4, dozens of new Fiat 500s drove from the plant into central Turin to introduce the tiny car to the public."]],"links":[["Fiat Heritage · Launch of the Nuova 500","https://www.stellantisheritage.com/it-it/heritage/storie/fiat-500-n"]]},"74":{"events":[[1943,"Enzo Ferrari moved his business from Modena to Maranello late in the year."],[1947,"The workshop produced the 125 S, the first racing car to carry Ferrari’s own name."],[1997,"Ferrari acquired Maserati from Fiat and built a separate engine facility in Maranello for its new stablemate."]],"links":[["Ferrari · Corporate history","https://cdn.ferrari.com/cms/network/media/pdf/annual_report_2017_eng.pdf#page=31"]]},"75":{"events":[[1912,"Peugeot established the works at Sochaux, initially building commercial vehicles."],[2010,"Annual output reached 360,000 vehicles. In December the factory produced its twenty-millionth vehicle and donated it to the Protestant Federation of France."]],"links":[["L’Argus · The twenty-millionth Peugeot","https://www.largus.fr/actualite-automobile/la-20-millionieme-peugeot-est-sortie-des-chaines-de-sochaux-266367.html"],["French education ministry · Plant case study","https://cache.media.education.gouv.fr/file/capet_interne/30/3/ecogestcomm_267303.pdf#page=21"]]},"76":{"events":[[1919,"Louis Renault bought the island in the Seine, creating room for his expanding works."],[1929,"The first section of the island factory entered service. Its workers reached the site by bridge."],[1992,"The factory closed after generations of workers from many countries had shared its assembly floors."]],"links":[["Renault · Remembering Seguin Island","https://www.renaultgroup.com/en/magazine/our-group-news/seguin-island-a-pavilion-to-tell-the-story-of-renault/"]]},"77":{"events":[[1952,"Flins opened west of Paris as Renault expanded beyond its crowded Billancourt works."],[1956,"The Dauphine joined the line and helped introduce Renault to overseas buyers."],[2020,"Renault announced a new role for Flins, extending vehicle life through repair, refurbishment and parts recovery."]],"links":[["Renault · Remaking Flins","https://www.renaultgroup.com/en/group/refactory/?trk=article-ssr-frontend-pulse_little-text-block"]]},"78":{"events":[[1970,"Renault established the Douai factory four years before its first Renault 5 production."],[1974,"The original Renault 5 began a decade on the Douai line."],[1976,"The larger Renault 14 joined the plant’s output."],[2024,"The Renault 5 returned to Douai as an electric car, half a century after its predecessor."]],"links":[["Renault · Douai production profile","https://www.renaultgroup.com/en/group/locations/douai-plant/"]]},"79":{"events":[[1905,"Herbert Austin secured the site for his new business. Cars followed the next year."],[2005,"The April collapse of MG Rover disrupted a century of ties among the factory, local families and community institutions."],[2016,"The later, smaller MG assembly operation ended, closing a second chapter at Longbridge."]],"links":[["University of Birmingham · Longbridge communities","https://etheses.bham.ac.uk/id/eprint/6383/1/Phillips15ThD_Redacted.pdf#page=10"]]},"80":{"events":[[1913,"Car manufacturing began at Cowley with William Morris’s Oxford."],[1959,"The compact car built here wore a Morris badge while its Longbridge counterpart wore an Austin badge."],[2001,"The new BMW-era MINI entered production in Oxford, reviving the connection between the plant and the small car."]],"links":[["BMW · Fifty years of Mini","https://www.press.bmwgroup.com/global/article/attachment/T0012284EN/29309#page=59"]]},"81":{"events":[[1931,"Dagenham began vehicle production as Ford shifted its British manufacturing base from Manchester to the Thames."],[2002,"Car assembly ended. Engine production kept the site tied to vehicle lines elsewhere in Europe."],[2021,"The works marked 90 years of manufacturing in east London."]],"links":[["Ford · Dagenham at 90","https://www.countygarage.co.uk/news/dagenham-celebrates-90-years"]]},"82":{"events":[[1938,"The decision to build a new aircraft engine factory brought industrial investment to Crewe."],[1946,"The first Bentley Mark VI left the factory in May."],[2021,"After 75 years, Crewe had built nearly 200,000 Bentleys, roughly 97% of the marque’s output to that point."]],"links":[["Rolls-Royce Owners’ Club · Crewe history","https://static1.squarespace.com/static/62b3af1876d3ee2482170d9d/t/62b80f5b620f2d7ada22ce2f/1656229767375/June2022-Rolls-Royce%2BNewsletter_EFile.pdf#page=17"]]},"83":{"events":[[1948,"The original Land Rover introduced the utility vehicle design that would evolve into the Defender."],[2016,"Solihull ended production of the original Defender family in January, nearly 68 years after the first Land Rover."]],"links":[["ITV News · Defender production ends","https://www.itv.com/news/2016-01-26/land-rover-defender-production-to-end-on-friday"]]},"84":{"events":[[1963,"The first Ford Anglia rolled out of the new Merseyside plant."],[2011,"Range Rover Evoque production brought a compact luxury SUV to a site once associated with family saloons."],[2023,"Workers welcomed the Princess Royal for a tour marking 60 years of vehicle manufacturing."]],"links":[["JLR · Halewood at 60","https://media.jlr.com/corporate/news/2023/09/hrh-princess-royal-visits-jlrs-halewood-production-facility-mark-60-years-vehicle"]]},"85":{"events":[[1986,"Workers took roughly 22 hours to build the plant’s first car, a white Bluebird."],[2023,"Nissan reported eleven million vehicles built in Sunderland since the line opened."]],"links":[["Nissan · Sunderland reaches eleven million","https://global.nissannews.com/en/releases/nissan-sunderland-plant-passes-11-million-milestone?origin=channel-2687839b8388dd06702e473cc70027ef"]]},"86":{"events":[[1992,"The first Carina E came off the Burnaston line on December 16."],[1998,"Production expanded to include five-door Corolla hatchbacks."],[2001,"An all-new Corolla became the factory’s millionth car."]],"links":[["Toyota UK · Production milestones","https://media.toyota.co.uk/corolla-makes-history-as-toyotas-five-millionth-uk-built-car/"]]},"87":{"events":[[1949,"The Forest works began by assembling Studebakers, decades before an Audi carried a Brussels production record."],[2018,"The battery-powered Audi e-tron entered series production here."],[2025,"Production ended on February 28. Audi and employee representatives agreed on support for workers affected by the closure."]],"links":[["Audi · Closure and worker agreement","https://www.audi.com/en/press-releases/audi-brussels-social-plan-agreed-16475"]]},"88":{"events":[[1965,"Volvo began production in Ghent, giving the Swedish company an assembly base within the European Economic Community."],[2025,"The electric EX30 entered Belgian production in April, adding a European source for the compact SUV."]],"links":[["Volvo · Building the EX30 in Belgium","https://www.volvocars.com/kh/news/electrification/the-fully-electric-volvo-ex30-is-now-made-in-belgium/"]]},"89":{"events":[[1964,"Volvo opened Torslanda in what it described as Sweden’s largest industrial investment up to that point."],[2014,"Volvo marked the fiftieth anniversary by inaugurating a new body shop on the same calendar date."]],"links":[["Volvo · Torslanda at fifty","https://www.volvocars.com/us/media/press-releases/7B44E0FAB119AB59/"]]},"90":{"events":[[1974,"Volvo organized the new plant around small teams that took responsibility for larger portions of each car’s assembly."],[1994,"The factory closed after two decades, leaving a case study in alternatives to repetitive assembly-line work."]],"links":[["Volvo Group · 1974 factory report","https://www.volvoclub.org.uk/pdf/VolvoGroupOfCompanies1974.pdf#page=25"]]},"91":{"events":[[1905,"Laurin and Klement moved from two wheels to four with the Voiturette A."],[1996,"On September 3, a new hall produced the first modern Octavia."],[2021,"Škoda marked 25 years of the modern Octavia across four generations."]],"links":[["Škoda · The modern Octavia","https://www.skoda-storyboard.com/en/press-releases/a-legend-celebrates-its-25th-anniversary-four-generations-of-the-brands-bestseller-the-skoda-octavia/"]]},"92":{"events":[[2006,"Hyundai dates the start of work on the Czech project to June 25. Investment reached €1.1 billion."],[2008,"Series production began on November 3 with initial capacity of 200,000 vehicles a year and around 2,000 employees."]],"links":[["Hyundai · 2009 sustainability report","https://www.hyundai.com/content/hyundai/ww/data/csr/data/0000000012/attach/english/Sustainability_Report%28ENG%29_2009.pdf#page=46"]]},"93":{"events":[[1991,"Volkswagen entered Bratislava through a partnership with the existing BAZ operation."],[2025,"The factory completed 336,905 vehicles. Its sister component plant in Martin produced about 21.6 million parts."]],"links":[["Volkswagen · Slovakia production data","https://www.volkswagen-newsroom.com/en/volkswagen-slovakia-a-s-3740"]]},"94":{"events":[[2006,"Kia launched European production in December, beginning with the cee’d."],[2026,"Kia reported that Žilina had built more than 5.7 million vehicles over its first twenty years."]],"links":[["Kia · Twenty years in Slovakia","https://worldwide.kia.com/en/newsroom/view/?id=161982"]]},"95":{"events":[[1968,"Dacia began building the Renault-derived 1100 at Mioveni."],[2004,"The Logan launched a new era of low-cost family cars under Renault ownership."],[2022,"A grey Duster built here on April 20 became Dacia’s ten-millionth vehicle across all factories."]],"links":[["Dacia · Ten million vehicles","https://media.dacia.com/10-million-dacias/?lang=eng"]]},"96":{"events":[[1951,"The first Warszawa marked the beginning of passenger car production at the new Polish factory."],[2011,"On February 23, the last Chevrolet Aveo ended almost six decades of car assembly at the site."]],"links":[["Auto Świat · The last day at Żerań","https://www.auto-swiat.pl/wiadomosci/aktualnosci/fso-w-warszawie-11-lat-od-zakonczenia-produkcji-ostatniego-samochodu/ck3e5ds"]]},"97":{"events":[[1975,"The Tychy plant joined the Polish small-car manufacturing network alongside Bielsko-Biała."],[2007,"Production of the revived Fiat 500 began in Poland, four years before the model also entered production in Mexico."]],"links":[["Fiat · Polish production","https://www.media.stellantis.com/em-en/fiat/press/10-million-vehicles-produced-in-the-former-fsm-and-fiat-auto-poland-factories"],["Fiat · The modern 500","https://www.media.stellantis.com/pl-pl/fiat/press/1-000-000-fiat%C3%B3w-500-wyprodukowanych-w-tychach-i-toluca"]]},"98":{"events":[[1966,"The Soviet government approved construction at Tolyatti, and Fiat agreed to help develop the cars and manufacturing system."],[1970,"The first six cars came off the assembly line on April 19."]],"links":[["AvtoVAZ · Historical company disclosure","https://data.cbonds.info/emissions/4907/AVTOVAZ_CLN_English_Oct_05.pdf#page=14"]]},"99":{"events":[[1990,"Volkswagen increased its ownership of SEAT to 99.99%, establishing the corporate setting for the new plant."],[1993,"King Juan Carlos I opened Martorell. Its first production included the second-generation Ibiza."]],"links":[["SEAT · Martorell in the 1990s","https://www.seat.com/company/history/1990"]]},"100":{"events":[[1984,"In March the SEAT plant at Pamplona began making Volkswagen’s Polo."],[1992,"Pamplona became the lead factory for the model."],[2024,"The plant ended its three-decade run as the Polo’s lead production site."]],"links":[["Volkswagen · Fifty years of Polo","https://www.volkswagen-newsroom.com/en/publications/magazines/50-years-of-polo-2886/download#page=17"]]},"101":{"events":[[1991,"Volkswagen and Ford established Autoeuropa to share the costs of entering the large family van market."],[1995,"The first Sharan generation entered production alongside its Ford Galaxy relative at Palmela."]],"links":[["Volkswagen · Ford partnership and Sharan","https://www.volkswagen-newsroom.com/en/sharan-1-19952010-19713"]]}};
 const baseCount=sites.length;sites.push(...parts.map(o=>o.site));
+/* Geographic expansion. Append after the original parts block to preserve bookmarks and passports. */
+const isPartsSite=i=>i>=baseCount&&i<baseCount+parts.length
+const expansionStart=sites.length
+sites.push(...[
+ [
+  "Motor Holdings · Trekka works",
+  "Ōtāhuhu, Auckland",
+  "New Zealand",
+  -36.95,
+  174.846,
+  1966,
+  1972,
+  "Trekka, Škoda",
+  "Trekka, Octavia Super chassis",
+  "A farmer could buy a utility vehicle with a New Zealand body and the mechanical heart of a Czech station wagon. Motor Holdings brought the two together in South Auckland. Škoda dates the last builds to 1972, while Te Ara includes 1973 in the model’s story.",
+  "https://www.trekka.co.nz/history"
+ ],
+ [
+  "General Motors Petone",
+  "Lower Hutt",
+  "New Zealand",
+  -41.225,
+  174.878,
+  1926,
+  1984,
+  "Chevrolet, Pontiac, Buick, Oldsmobile, Vauxhall, Bedford, Holden",
+  "Chevrolet cars, Bedford trucks, Holden cars",
+  "One assembly hall near Wellington handled a succession of American, British and Australian badges. Workers began with Chevrolet, Pontiac and Buick, then added commercial vehicles as well as passenger cars.",
+  "https://teara.govt.nz/en/photograph/25116/car-assembly-line"
+ ],
+ [
+  "Toyota Thames",
+  "Thames",
+  "New Zealand",
+  -37.151,
+  175.548,
+  1968,
+  1998,
+  "Toyota",
+  "Corolla",
+  "New Zealand’s import licensing system made it worthwhile to ship a Corolla in pieces. An additional licence let Consolidated Motor Industries assemble the small car at Thames. The same site later put its finishing skills to work on used cars.",
+  "https://www.toyota.co.nz/about-toyota/toyota-news/2017/june/happy-50th-anniversary-corolla/"
+ ],
+ [
+  "Honda Nelson assembly",
+  "Nelson",
+  "New Zealand",
+  -41.303,
+  173.239,
+  1980,
+  1998,
+  "Honda",
+  "Civic",
+  "The Civic marked the beginning of Honda assembly in Nelson. This record covers the Honda years of an older operation. After assembly stopped, the site continued to prepare and distribute imported cars.",
+  "https://www.honda.co.nz/about-honda/news/taking-the-wheel-in-nelson-launching-new/"
+ ],
+ [
+  "Rodin Cars • Mt Lyford",
+  "Waiau, Canterbury",
+  "New Zealand",
+  -42.614,
+  173.067,
+  2016,
+  null,
+  "Rodin Cars",
+  "FZED, FZERO prototype",
+  "On the South Island, a specialist builder paired a workshop with its own test circuit. The FZED is a single-seat track car. The FZERO shown here is a development prototype, separate from road-car volume production.",
+  "https://www.rodin-cars.com/about-us/"
+ ],
+ [
+  "Zastava • Yugo line",
+  "Kragujevac",
+  "Serbia",
+  44.005,
+  20.909,
+  1980,
+  2008,
+  "Zastava, Yugo",
+  "Yugo, Koral",
+  "A small hatchback made in Yugoslavia became an unlikely American import. Nearly 800,000 Yugos followed the start of series production. This pin tracks the Yugo line, whose final shift made way for a Fiat partnership.",
+  "https://www.investing.com/news/forex-news/serbia-bids-farewell-to-yugo-car-7321"
+ ],
+ [
+  "Kommunar • Zaporozhets line",
+  "Zaporizhzhia",
+  "Ukraine",
+  47.794,
+  35.185,
+  1960,
+  1994,
+  "ZAZ",
+  "Zaporozhets, ZAZ-965, ZAZ-966, ZAZ-968M",
+  "The first ZAZ-965 brought passenger-car production to the Kommunar works in Soviet Ukraine. Adapted versions made the small rear-engined car accessible to drivers with disabilities. This chapter ends with the Zaporozhets family.",
+  "https://en.wikipedia.org/wiki/ZAZ"
+ ],
+ [
+  "Iran National • Paykan line",
+  "Tehran",
+  "Iran",
+  35.718,
+  51.161,
+  1967,
+  2005,
+  "Iran Khodro, Hillman",
+  "Paykan, Hillman Hunter",
+  "The British Hillman Hunter became the Paykan, Persian for arrow. A design introduced in Britain in 1966 stayed in Iranian passenger-car production for almost four decades. The end date belongs to the saloon and leaves later pickup production separate.",
+  "https://www.theguardian.com/world/2005/apr/22/iran.roberttait"
+ ],
+ [
+  "Revoz Novo Mesto",
+  "Novo Mesto",
+  "Slovenia",
+  45.797,
+  15.175,
+  1955,
+  null,
+  "Revoz, Renault",
+  "Renault 5, Clio, Twingo II, Twingo Electric",
+  "A local industrial partnership gradually became a Renault-owned factory. IMV signed its cooperation agreement in 1972. Renault took a controlling stake in 1992 and bought out the remaining shareholders in 2004.",
+  "https://www.renaultgroup.com/en/group/locations/novo-mesto-plant-revoz/"
+ ],
+ [
+  "Tofaş Bursa",
+  "Bursa",
+  "Turkey",
+  40.269,
+  29.053,
+  1971,
+  null,
+  "Tofaş, Fiat",
+  "Murat 124, Egea, Tipo",
+  "An Italian design acquired a Turkish name when the Murat 124 entered production. Tofaş sent its first export cars to Egypt, giving the Bursa plant a trading relationship across the Mediterranean.",
+  "https://www.tofas.com.tr/Hakkimizda/Tarihce"
+ ],
+ [
+  "Oyak Renault Bursa",
+  "Bursa",
+  "Turkey",
+  40.245,
+  28.959,
+  1971,
+  null,
+  "Renault, Oyak Renault",
+  "Renault 12, Renault 9, Renault 11, Clio IV, Clio E-Tech, Duster",
+  "Bursa had two distinct launches in 1971. While Tofaş was building its Murat, Oyak Renault began with the Renault 12. The factory’s later models trace the shift from family saloons to hybrid hatchbacks.",
+  "https://www.renaultgroup.com/en/group/locations/bursa-plant-oyak/"
+ ],
+ [
+  "Rimac • Jankomir",
+  "Zagreb",
+  "Croatia",
+  45.798,
+  15.87,
+  2021,
+  null,
+  "Rimac",
+  "Nevera",
+  "The Zagreb facility paired a hypercar assembly line with battery and component work. The Nevera reached its first production-ready car after 18 development prototypes. Rimac subsequently announced a larger campus for future assembly.",
+  "https://www.rimac-automobili.com/about-us/"
+ ],
+ [
+  "Donkervoort factory",
+  "Lelystad",
+  "Netherlands",
+  52.479,
+  5.504,
+  2000,
+  null,
+  "Donkervoort",
+  "D8 GTO, F22",
+  "Joop Donkervoort started with a hand-built S7. As orders outgrew the Loosdrecht workshop, the company moved to a purpose-built factory along the A6. Low weight remained central to the cars made here.",
+  "https://www.donkervoort.com/en/the-story-of-us/history/"
+ ],
+ [
+  "INEOS • Hambach",
+  "Hambach",
+  "France",
+  49.029,
+  7.042,
+  2022,
+  null,
+  "Ineos Automotive",
+  "Grenadier",
+  "A former smart car factory in eastern France acquired a very different purpose. INEOS adapted the plant to produce a full-size four-wheel-drive vehicle. The dates here cover the Grenadier era.",
+  "https://media.ineosgrenadier.com/en/news-articles/ineos-automotive-begins-production-of-grenadier-4x4.html"
+ ],
+ [
+  "BELGEE assembly",
+  "Barysaw (Borisov)",
+  "Belarus",
+  54.154,
+  28.42,
+  2017,
+  null,
+  "BelGee, Geely",
+  "Atlas, Boyue, X7 Sport",
+  "The first Geely Atlas to leave the new Belarusian assembly plant illustrates how names change across borders. Buyers elsewhere encountered the same SUV family as the Boyue or X7 Sport.",
+  "https://geelysa.com/en/first-atlas-from-belgee-plant-roll-off-assembly-line/"
+ ],
+ [
+  "Khazar • Neftchala",
+  "Neftchala",
+  "Azerbaijan",
+  39.374,
+  49.24,
+  2018,
+  null,
+  "Khazar, Iran Khodro",
+  "Khazar LD, Khazar SD",
+  "A joint Azerbaijani and Iranian project introduced the Khazar badge at the Neftchala industrial zone. Its sales launch offered two versions, the LD and SD. The local badge can hide an international manufacturing partnership.",
+  "https://www.azernews.az/business/133129.html"
+ ],
+ [
+  "Hyundai Trans Kazakhstan",
+  "Almaty",
+  "Kazakhstan",
+  43.306,
+  76.805,
+  2020,
+  null,
+  "Hyundai, Genesis",
+  "Tucson, Mufasa, Sonata, Elantra, Santa Fe, Palisade, Staria, Custin",
+  "Astana Motors established a full-cycle Hyundai plant in Almaty. A mix of saloons, SUVs and passenger vans shared the industrial base. Output rose from 37,205 vehicles in 2022 to 48,857 in 2023.",
+  "https://hyundaiplant.kz/en/about/o_nas"
+ ],
+ [
+  "BYD Uzbekistan Factory",
+  "Jizzakh",
+  "Uzbekistan",
+  40.12,
+  67.84,
+  2024,
+  null,
+  "BYD",
+  "Song Plus DM-i Champion, Chazor Champion",
+  "BYD chose Jizzakh for its first overseas joint venture plant dedicated to new-energy cars. The opening programme paired two plug-in hybrids, a crossover and a saloon, for the Uzbek market.",
+  "https://www.byd.com/us/news-list/BYD-hosts-Presidential-Visit-at-BYD-Uzbekistan.html"
+ ],
+ [
+  "Lucid AMP-2",
+  "King Abdullah Economic City",
+  "Saudi Arabia",
+  22.44,
+  39.14,
+  2023,
+  null,
+  "Lucid",
+  "Air",
+  "Lucid opened its first overseas factory on the Red Sea coast. The launch phase used kits for local assembly of the electric Air. The distinction matters when counting where the car was finished and where its components were made.",
+  "https://ir.lucidmotors.com/news-releases/news-release-details/lucid-group-makes-history-saudi-arabia-it-opens-countrys-first/"
+ ],
+ [
+  "Indus Motor • Port Qasim",
+  "Karachi",
+  "Pakistan",
+  24.81,
+  67.353,
+  1993,
+  null,
+  "Indus Motor, Toyota",
+  "Corolla, Yaris, Hilux, Fortuner",
+  "House of Habib joined Toyota and Toyota Tsusho to build cars at Port Qasim. The plant’s passenger car and commercial vehicle operations developed on separate schedules.",
+  "https://www.toyota-global.com/company/history_of_toyota/75years/data/automotive_business/production/production/overseas/overview/asia.html"
+ ],
+ [
+  "Al-Haj • Proton assembly",
+  "Karachi",
+  "Pakistan",
+  24.946,
+  67.294,
+  2021,
+  null,
+  "Al-Haj Automotive, Proton",
+  "Saga",
+  "Malaysia’s Proton worked with its distributor to establish a new assembly operation in Karachi. The Saga became the first Proton built there, giving the compact saloon a second manufacturing home.",
+  "https://www.proton.com/happenings/2021/october/proton-moving-forward-in-pakistan"
+ ],
+ [
+  "Pragoti Industries",
+  "Barabkunda, Sitakunda",
+  "Bangladesh",
+  22.583,
+  91.682,
+  2011,
+  null,
+  "Pragoti Industries, Mitsubishi",
+  "Pajero Sport CR-45, Pajero V-31",
+  "The state-owned assembler worked with Mitsubishi on a local version of the Pajero Sport. The CR-45 succeeded the V-31. This date tracks the new model programme at an older factory.",
+  "https://www.thedailystar.net/news-detail-202575"
+ ],
+ [
+  "Mahindra Ideal Lanka",
+  "Welipenna",
+  "Sri Lanka",
+  6.46,
+  80.117,
+  2019,
+  null,
+  "Mahindra, Mahindra Ideal Lanka",
+  "KUV100",
+  "The compact KUV100 was the first vehicle to roll out of this partnership between Mahindra and Sri Lanka’s Ideal group. The opening added local assembly to an established import market.",
+  "https://www.mahindra.com/news-room/press-release/en/mahindra-inaugurates-its-1-st-automotive-assembly-plant-in-sri-lanka-expands-global-footprint"
+ ],
+ [
+  "Laxmi Motor Corporation",
+  "Nawalparasi",
+  "Nepal",
+  27.57,
+  83.68,
+  2024,
+  null,
+  "Hyundai, Laxmi Motor Corporation",
+  "Venue S, Venue SX, Venue E",
+  "The Venue gave Nepal a locally assembled Hyundai. S and SX versions entered production first. The E variant followed, widening the range available from the same factory.",
+  "https://laxmihyundai.com/press-releases/made-in-nepal-hyundai-venue-e-launched"
+ ],
+ [
+  "RMA Cambodia • Ford assembly",
+  "Pursat",
+  "Cambodia",
+  12.54,
+  103.92,
+  2022,
+  null,
+  "Ford, RMA Automotive",
+  "Ranger, Everest",
+  "An established Ford distributor added domestic assembly in Pursat province. Its launch paired a pickup with a related SUV, two different bodies that served overlapping local markets.",
+  "https://www.information.gov.kh/articles/78315"
+ ],
+ [
+  "Toyota Santa Rosa",
+  "Santa Rosa, Laguna",
+  "Philippines",
+  14.254,
+  121.069,
+  1997,
+  null,
+  "Toyota",
+  "Vios, Innova",
+  "Toyota added Santa Rosa to its earlier Philippine operations at Bicutan. The Laguna complex became an economic zone, with a compact sedan and a multi-purpose family vehicle among its best-known products.",
+  "https://onlinestore-dev.toyota.com.ph/aboutUs"
+ ],
+ [
+  "Kuozui • Zhongli",
+  "Zhongli, Taoyuan",
+  "Taiwan",
+  24.973,
+  121.229,
+  1986,
+  null,
+  "Kuozui Motors, Toyota",
+  "Corolla, Dyna",
+  "Kuozui’s first production programme was the Dyna truck. Toyota later recorded the Corolla as the product of the Chungli plant, also spelled Zhongli. The company began producing Corollas for Gulf markets in 2009.",
+  "https://www.toyota-global.com/company/history_of_toyota/75years/data/automotive_business/production/production/overseas/overview/asia.html"
+ ],
+ [
+  "Kuozui • Guanyin",
+  "Guanyin, Taoyuan",
+  "Taiwan",
+  25.05,
+  121.118,
+  1995,
+  null,
+  "Kuozui Motors, Toyota",
+  "Vios, Yaris, Innova, Wish",
+  "Toyota’s historical records distinguish the Kuanying plant from nearby Chungli. Its portfolio included the Yaris and Vios alongside larger family vehicles, showing how one assembler split production between two sites.",
+  "https://www.toyota-global.com/company/history_of_toyota/75years/data/automotive_business/production/production/overseas/overview/asia.html"
+ ],
+ [
+  "Thanh Cong • Škoda assembly",
+  "Quảng Ninh",
+  "Vietnam",
+  21.04,
+  106.69,
+  2025,
+  null,
+  "Škoda, Thanh Cong",
+  "Kushaq, Slavia",
+  "A Czech marque partnered with Vietnam’s Thanh Cong Group on a new factory for two cars developed for India. The Kushaq crossover and Slavia saloon brought two body styles to the new line.",
+  "https://www.skoda-storyboard.com/en/press-releases/next-internationalisation-milestone-skoda-auto-and-regional-partner-and-investor-thanh-cong-group-open-plant-to-assemble-skoda-kushaq-and-slavia-in-vietnam/"
+ ],
+ [
+  "Fraser Cars",
+  "Auckland",
+  "New Zealand",
+  -36.76,
+  174.73,
+  1988,
+  null,
+  "Fraser Cars",
+  "Fraser Clubman",
+  "Neil Fraser took a handmade sports car to a show in 1988 and came away with three orders. The Clubman gave Auckland enthusiasts a way to build a lightweight car in the tradition of the Lotus Seven.",
+  "https://www.fraser.co.nz/about-us/"
+ ],
+ [
+  "Almac • Upper Hutt",
+  "Upper Hutt",
+  "New Zealand",
+  -41.13,
+  175.06,
+  1984,
+  null,
+  "Almac",
+  "427 Cobra replica, Sabre",
+  "Upper Hutt became a centre for kit cars through Almac. Its range included a recreation of the Cobra and its own Sabre design. Kit production left part of the job to the owner.",
+  "https://en.wikipedia.org/wiki/Kit_and_replica_cars_of_New_Zealand"
+ ],
+ [
+  "Turnbull Engineering",
+  "Feilding",
+  "New Zealand",
+  -40.225,
+  175.57,
+  1989,
+  2002,
+  "Saker",
+  "Saker SV1",
+  "Bruce Turnbull developed the Saker in Feilding. The first SV1 entered limited production in 1992. The dates cover the original New Zealand operation, before the name continued overseas.",
+  "https://en.wikipedia.org/wiki/Saker_Cars"
+ ],
+ [
+  "UzAuto Motors • Asaka",
+  "Asaka",
+  "Uzbekistan",
+  40.64,
+  72.24,
+  1996,
+  null,
+  "UzAuto Motors, Daewoo, Chevrolet",
+  "Nexia, Matiz, Cobalt, Lacetti, Spark",
+  "The original Uzbek and South Korean joint venture opened a car factory in the Fergana Valley. Ownership changes brought GM into the operation and put Chevrolet badges on familiar Daewoo designs.",
+  "https://en.wikipedia.org/wiki/UzAuto_Motors"
+ ],
+ [
+  "Porsche • Kulim assembly",
+  "Kulim",
+  "Malaysia",
+  5.4,
+  100.57,
+  2022,
+  null,
+  "Porsche, Sime Darby",
+  "Cayenne",
+  "Porsche partnered with Sime Darby to assemble Cayennes in Kedah. Cars for Malaysian customers could now be completed in Malaysia, extending an assembly network previously concentrated in Europe.",
+  "https://pnr-prd2-pub2.newsroom.porsche.com/en/company/annual-sustainability-report-2021/sales-production-and-procurement/production.html"
+ ],
+ [
+  "Toyota de Venezuela",
+  "Cumaná",
+  "Venezuela",
+  10.455,
+  -64.145,
+  1981,
+  null,
+  "Toyota, Daihatsu",
+  "Corolla, Dyna, Terios",
+  "The Cumaná complex opened under the Tocars name. A Corolla programme followed in 1987 and Dyna trucks arrived in 1996. The anniversary vehicle in 2001 carried a different badge, Daihatsu.",
+  "https://www.toyota-global.com/company/history_of_toyota/75years/data/automotive_business/sales/activity/latin_america/"
+ ],
+ [
+  "Nordex • Montevideo",
+  "Montevideo",
+  "Uruguay",
+  -34.815,
+  -56.21,
+  1962,
+  null,
+  "Nordex, Peugeot, Citroën",
+  "Citroën 2CV pickup, Jumpy, Expert",
+  "An independent assembler built utility variants of the 2CV for Uruguay. Decades later the Citroën Jumpy and Peugeot Expert shared the Montevideo assembly operation, linking two badges through a single van project.",
+  "https://de.wikipedia.org/wiki/Nordex_S.A."
+ ],
+ [
+  "Fiat • Tafraoui",
+  "Tafraoui, Oran",
+  "Algeria",
+  35.49,
+  -0.52,
+  2023,
+  null,
+  "Fiat",
+  "500 Hybrid, Doblò",
+  "A small passenger car opened Fiat’s Algerian assembly programme. Within months the workers had a second assignment, adding a practical commercial van to the plant’s output.",
+  "https://www.media.stellantis.com/me-en/corporate/press/stellantis-starts-production-in-its-tafraoui-plant-in-algeria"
+ ],
+ [
+  "SOMACA Casablanca",
+  "Casablanca",
+  "Morocco",
+  33.595,
+  -7.496,
+  1959,
+  null,
+  "SOMACA, Renault",
+  "Renault 4, Renault 12",
+  "SOMACA was a cornerstone of Moroccan assembly before the rise of the newer Tangier complex. Familiar Renault family cars helped establish an operation that later became an important export producer.",
+  "https://www.renaultgroup.com/en/group/locations/casablanca-plant-somaca/"
+ ],
+ [
+  "Arab American Vehicles • Fortuner",
+  "Cairo",
+  "Egypt",
+  30.06,
+  31.43,
+  2012,
+  null,
+  "Arab American Vehicles, Toyota",
+  "Fortuner",
+  "Toyota contracted an Egyptian manufacturer to assemble the Fortuner. This record starts with the Toyota programme. The Egyptian firm itself had been operating for decades.",
+  "https://www.toyota-global.com/company/history_of_toyota/75years/data/automotive_business/production/production/overseas/overview/africa.html"
+ ],
+ [
+  "Associated Vehicle Assemblers",
+  "Miritini, Mombasa",
+  "Kenya",
+  -3.997,
+  39.567,
+  1977,
+  null,
+  "Associated Vehicle Assemblers, Ford, Mercedes-Benz, Peugeot, Toyota",
+  "Land Cruiser, Stout, Ford D Series",
+  "A shared assembly plant near the port let several foreign manufacturers produce vehicles in Kenya. The first programmes ranged from Ford commercial trucks to Toyota’s Stout pickup and Land Cruiser.",
+  "https://ava.co.ke/history"
+ ],
+ [
+  "Volkswagen • Kigali",
+  "Kigali",
+  "Rwanda",
+  -1.96,
+  30.15,
+  2018,
+  null,
+  "Volkswagen",
+  "Polo",
+  "At the Kigali inauguration visitors could see a locally assembled Polo. Volkswagen’s regional plan also included app-based car sharing and ride services, giving the cars a route into everyday use beyond private ownership.",
+  "https://www.paulkagame.rw/inauguration-of-volkswagen-assembly-plant-kigali-27-june-2018/"
+ ],
+ [
+  "Innoson Vehicle Manufacturing",
+  "Nnewi",
+  "Nigeria",
+  6.02,
+  6.91,
+  2010,
+  null,
+  "Innoson",
+  "IVM G80, IVM G40, IVM G20, IVM Granite",
+  "Experience assembling motorcycles helped Innoson move into larger vehicles. Its Nnewi factory brought SUVs, a people carrier and a pickup together under a Nigerian badge.",
+  "https://www.innosonvehicles.com/celebrating-13-years-of-relentless-pursuit-of-perfection/"
+ ],
+ [
+  "Kantanka Automobile",
+  "Gomoa Mpota",
+  "Ghana",
+  5.39,
+  -0.67,
+  2015,
+  null,
+  "Kantanka",
+  "Omama, Onantefo",
+  "Kantanka moved from exhibition vehicles to a commercial batch of 35. Its Ghanaian badge appeared on both the Omama and the Onantefo, giving local customers a domestic name to compare with imported vehicles.",
+  "https://www.graphic.com.gh/news/general-news/kantanka-automobile-plant-inaugurated.html?is_preview=on&template=ghananewsp"
+ ],
+ [
+  "Volkswagen • Accra",
+  "Accra",
+  "Ghana",
+  5.68,
+  -0.18,
+  2020,
+  null,
+  "Volkswagen",
+  "Tiguan, Teramont, Amarok, Caddy, Polo, Passat",
+  "The first Ghanaian Volkswagen programme assembled kits from a mix of passenger and commercial models. This pin follows the Accra programme across its move to a new facility in 2023.",
+  "https://gfza.gov.gh/akufo-addo-unveils-first-vw-vehicles-assembled-in-ghana/"
+ ]
+])
+Object.assign(historyNotes,{
+ "146": {
+  "events": [
+   [
+    1966,
+    "Production began on 2 December. Local designers shaped the body for farmers and tradespeople."
+   ],
+   [
+    1972,
+    "Škoda’s production chronology ends here. Sources also differ on output, from around 2,500 to nearly 3,000."
+   ]
+  ],
+  "links": [
+   [
+    "Škoda production history",
+    "https://www.skoda-storyboard.com/en/press-releases/predecessor-skoda-suv-models-trekka-launched-50-years-ago/"
+   ],
+   [
+    "Te Ara national encyclopedia",
+    "https://teara.govt.nz/en/photograph/22838/trekka"
+   ]
+  ]
+ },
+ "147": {
+  "events": [
+   [
+    1936,
+    "More than 37,000 vehicles had passed through the plant in its first decade."
+   ],
+   [
+    1984,
+    "GM concentrated assembly at Trentham. That plant followed Petone into closure six years later."
+   ]
+  ],
+  "links": [
+   [
+    "Museum photograph and production count",
+    "https://teara.govt.nz/en/photograph/22841/general-motors-assembly-plant-1936"
+   ],
+   [
+    "Te Ara on the industry downturn",
+    "https://teara.govt.nz/en/cars-and-the-motor-industry/print"
+   ]
+  ]
+ },
+ "148": {
+  "events": [
+   [
+    1977,
+    "Toyota New Zealand purchased the assembly plant."
+   ],
+   [
+    1998,
+    "As tariffs disappeared, the operation shifted to refurbishment. Signature Class vehicles passed through bodywork and paint inspection here."
+   ]
+  ],
+  "links": [
+   [
+    "Toyota sustainability report",
+    "https://www.toyota.co.nz/globalassets/sustainability-reports-old/Sustainability-Report-2011.pdf#page=14"
+   ],
+   [
+    "Inside Signature Class",
+    "https://www.toyota.co.nz/about-toyota/toyota-news/2016/august/signature-class-an-important-part-of-toyota-business/"
+   ]
+  ]
+ },
+ "149": {
+  "events": [
+   [
+    1988,
+    "Honda bought the assembly operation and later invested in a paint shop."
+   ],
+   [
+    1995,
+    "Engine assembly joined the vehicle line just three years before the final shutdown on 21 August 1998."
+   ]
+  ],
+  "links": [
+   [
+    "Nelson reporting on the last shift",
+    "https://www.topsouthnow.co.nz/news/69fc17cea811a1fe18162cd3"
+   ]
+  ]
+ },
+ "150": {
+  "events": [
+   [
+    2017,
+    "New pit garages gave engineers more ways to use the test circuit."
+   ],
+   [
+    2023,
+    "Rodin reported the first track outing of the FZERO prototype."
+   ]
+  ],
+  "links": [
+   [
+    "Factory and test track",
+    "https://www.rodin-cars.com/about-us/locations/"
+   ],
+   [
+    "FZERO track debut",
+    "https://www.rodin-cars.com/media-center/fzero-prototype-track-debut/"
+   ],
+   [
+    "Rodin timeline",
+    "https://www.rodin-cars.com/timeline/"
+   ]
+  ]
+ },
+ "151": {
+  "events": [
+   [
+    1978,
+    "The Yugo design predates its series launch."
+   ],
+   [
+    2008,
+    "The last Yugo marked a change of operator at the complex."
+   ]
+  ],
+  "links": [
+   [
+    "Stellantis on the next factory chapter",
+    "https://www.media.stellantis.com/rs-rs/corporate/press/fabrika-u-kragujevcu-obelezila-uspesnu-prekretnicu-vezanu-za-proizvodnju-prvog-elektricnog-automobila-u-prisustvu-predsednika-srbije-a-vucica"
+   ]
+  ]
+ },
+ "152": {
+  "events": [
+   [
+    1966,
+    "The second generation arrived with a larger body."
+   ],
+   [
+    1994,
+    "The long-running 968M brought this family to a close."
+   ]
+  ],
+  "links": [
+   [
+    "Zaporozhets model chronology",
+    "https://en.wikipedia.org/wiki/ZAZ_Zaporozhets"
+   ]
+  ]
+ },
+ "154": {
+  "events": [
+   [
+    1989,
+    "The new Revoz venture introduced the Renault 5."
+   ],
+   [
+    2020,
+    "The electric Twingo joined a line that had built the second-generation Twingo since 2007."
+   ]
+  ],
+  "links": []
+ },
+ "155": {
+  "events": [
+   [
+    1971,
+    "The factory opened in February with capacity for 20,000 vehicles a year."
+   ],
+   [
+    2015,
+    "Production of the Fiat Egea began in September. Export customers also know this family as the Tipo."
+   ]
+  ],
+  "links": [
+   [
+    "Tofaş annual report",
+    "https://ir.tofas.com.tr/en/m-3-2.html"
+   ]
+  ]
+ },
+ "156": {
+  "events": [
+   [
+    1985,
+    "The Renault 9 entered the production mix."
+   ],
+   [
+    2020,
+    "The Clio E-Tech brought hybrid production to the site."
+   ]
+  ],
+  "links": []
+ },
+ "157": {
+  "events": [
+   [
+    2022,
+    "The first full production Nevera emerged from testing and development."
+   ],
+   [
+    2024,
+    "Rimac outlined plans for Nevera and Nevera R assembly at its new campus."
+   ]
+  ],
+  "links": [
+   [
+    "Production milestone",
+    "https://www.rimac-newsroom.com/press-releases/rimac-automobili/first-production-ready-rimac-nevera-takes-to-the-streets"
+   ],
+   [
+    "Campus expansion",
+    "https://www.rimac-newsroom.com/press-releases/rimac-group/rimac-campus-phase-one-is-complete-with-production-already-underway"
+   ]
+  ]
+ },
+ "158": {
+  "events": [
+   [
+    1978,
+    "The first S7 ran more than two decades before the move."
+   ],
+   [
+    2018,
+    "The D8 GTO-40 marked the company’s fortieth anniversary."
+   ]
+  ],
+  "links": [
+   [
+    "Anniversary car",
+    "https://www.donkervoort.com/en/news/donkervoort-celebrates-40-year-jubilee-with-introduction-of-d8-gto-40/"
+   ],
+   [
+    "F22 engineering",
+    "https://www.donkervoort.com/en/news/donkervoort-f22-shaping-the-future-and-carrying-the-legacy/"
+   ]
+  ]
+ },
+ "159": {
+  "events": [
+   [
+    2022,
+    "Series production began in October."
+   ]
+  ],
+  "links": [
+   [
+    "Preparing Hambach for the Grenadier",
+    "https://media.ineosgrenadier.com/en/news-articles/hambach-plant-is-grenadier-ready-as-ineos-automotive-completes-transition-to-fully-operational-oem.html"
+   ]
+  ]
+ },
+ "160": {
+  "events": [
+   [
+    2017,
+    "The first locally assembled Atlas was presented on 17 November."
+   ]
+  ],
+  "links": []
+ },
+ "161": {
+  "events": [
+   [
+    2018,
+    "The two launch variants were announced for domestic sale in June."
+   ]
+  ],
+  "links": [
+   [
+    "Khazar launch coverage",
+    "https://abc.az/en/news/16026"
+   ]
+  ]
+ },
+ "162": {
+  "events": [
+   [
+    2020,
+    "The plant opened in October."
+   ],
+   [
+    2024,
+    "The company added a Genesis line and reported 45,410 vehicles for the year."
+   ]
+  ],
+  "links": [
+   [
+    "Launch announcement",
+    "https://baiterek.gov.kz/en/pr/news/hyundai-launched-production-of-its-cars-in-almaty"
+   ]
+  ]
+ },
+ "163": {
+  "events": [
+   [
+    2024,
+    "The June launch named the Song Plus and Chazor as the first models."
+   ]
+  ],
+  "links": [
+   [
+    "Joint venture background",
+    "https://prod.byd.com/eu/news-list/BYD_Signs_Investment_Agreement_with_Ministry_of_Investment_Industry_and_Trade_of_Uzbekistan"
+   ]
+  ]
+ },
+ "164": {
+  "events": [
+   [
+    2023,
+    "Lucid opened the first phase in September."
+   ]
+  ],
+  "links": [
+   [
+    "Factory expansion",
+    "https://lucidmotors.com/en-sa/stories/amp2-hiring-announcement"
+   ]
+  ]
+ },
+ "165": {
+  "events": [
+   [
+    1993,
+    "Commercial production began in the year of the local Corolla launch."
+   ],
+   [
+    1996,
+    "Hilux production began in January."
+   ]
+  ],
+  "links": [
+   [
+    "Indus model range",
+    "https://toyota-indus.com/corporate/"
+   ],
+   [
+    "Company history",
+    "https://toyota-indus.com/wp-content/uploads/2022/08/Final-Annual-Report-2019.pdf#page=99"
+   ]
+  ]
+ },
+ "166": {
+  "events": [
+   [
+    2021,
+    "Local Saga assembly was marked by a ceremony in October."
+   ]
+  ],
+  "links": []
+ },
+ "167": {
+  "events": [
+   [
+    2011,
+    "Pragoti presented the successor SUV in September."
+   ]
+  ],
+  "links": [
+   [
+    "Assembly location and partnership",
+    "https://today.thefinancialexpress.com.bd/print/pragoti-to-begin-assembling-pajero-sports-in-2011"
+   ]
+  ]
+ },
+ "168": {
+  "events": [
+   [
+    2019,
+    "The first locally assembled KUV100 was presented on 17 August."
+   ]
+  ],
+  "links": []
+ },
+ "169": {
+  "events": [
+   [
+    2024,
+    "The assembly plant was inaugurated on 10 May."
+   ]
+  ],
+  "links": [
+   [
+    "Korean embassy opening record",
+    "https://npl.mofa.go.kr/np-en/brd/m_1716/view.do?seq=759299"
+   ]
+  ]
+ },
+ "170": {
+  "events": [
+   [
+    2022,
+    "The assembly plant opened in June with reported investment of US$21 million."
+   ]
+  ],
+  "links": [
+   [
+    "Local reporting on the model range",
+    "https://www.khmersme.gov.kh/en/news/pursat-ford-assembly-plant-opens/"
+   ]
+  ]
+ },
+ "171": {
+  "events": [
+   [
+    1997,
+    "The plant opened on 15 April."
+   ],
+   [
+    2003,
+    "The industrial complex received economic zone certification."
+   ]
+  ],
+  "links": [
+   [
+    "Toyota Motor Philippines milestones",
+    "https://content.toyota.com.ph/uploads/pages/22/006_22_1635148866547_000.pdf#page=17"
+   ]
+  ]
+ },
+ "172": {
+  "events": [
+   [
+    1984,
+    "Kuozui was established in April."
+   ],
+   [
+    1986,
+    "Vehicle production began in January."
+   ]
+  ],
+  "links": []
+ },
+ "173": {
+  "events": [
+   [
+    1995,
+    "The second plant was completed in March."
+   ],
+   [
+    2006,
+    "Toyota recorded an increase in annual capacity from 40,000 to 65,000 vehicles."
+   ]
+  ],
+  "links": []
+ },
+ "174": {
+  "events": [
+   [
+    2025,
+    "Škoda and its partner opened the factory on 26 March."
+   ]
+  ],
+  "links": []
+ },
+ "175": {
+  "events": [
+   [
+    1988,
+    "The show car turned a personal project into a business."
+   ]
+  ],
+  "links": [
+   [
+    "Clubman specifications and history",
+    "https://en.wikipedia.org/wiki/Fraser_Clubman"
+   ]
+  ]
+ },
+ "177": {
+  "events": [
+   [
+    1989,
+    "Development began in Feilding."
+   ],
+   [
+    1992,
+    "The SV1 reached limited production."
+   ]
+  ],
+  "links": []
+ },
+ "178": {
+  "events": [
+   [
+    1996,
+    "The new assembly plant started work in July."
+   ],
+   [
+    2008,
+    "GM Uzbekistan succeeded the earlier venture."
+   ]
+  ],
+  "links": [
+   [
+    "UzAuto plant and model records",
+    "https://uzautomotors.com/documents/prospectus/prospekt_e.pdf#page=185"
+   ]
+  ]
+ },
+ "180": {
+  "events": [
+   [
+    1992,
+    "Tocars became Toyota de Venezuela."
+   ],
+   [
+    2001,
+    "The first Terios coincided with twenty years of assembly."
+   ]
+  ],
+  "links": []
+ },
+ "181": {
+  "events": [
+   [
+    1965,
+    "Local 2CV van and pickup adaptations entered the record."
+   ],
+   [
+    2017,
+    "Assembly of the two PSA vans began in Montevideo."
+   ]
+  ],
+  "links": [
+   [
+    "Uruguayan government production report",
+    "https://www.gub.uy/ministerio-industria-energia-mineria/comunicacion/noticias/empresa-uruguaya-nordex-comenzo-ensamblar-automoviles-del-grupo-frances-psa"
+   ]
+  ]
+ },
+ "182": {
+  "events": [
+   [
+    2023,
+    "The Fiat 500 launched production in December."
+   ],
+   [
+    2024,
+    "The Doblò line started in June."
+   ]
+  ],
+  "links": [
+   [
+    "Stellantis on the Doblò line",
+    "https://www.media.stellantis.com/me-en/fiat/press/start-of-the-fiat-doblo-production-line-at-tafraoui-plant"
+   ]
+  ]
+ },
+ "184": {
+  "events": [
+   [
+    2011,
+    "The partners signed their agreement in June."
+   ],
+   [
+    2012,
+    "Fortuner production began in April."
+   ]
+  ],
+  "links": [
+   [
+    "Egyptian manufacturer’s Fortuner record",
+    "https://www.aoi.org.eg/en/products/%D8%AA%D9%88%D9%8A%D9%88%D8%AA%D8%A7_%D9%81%D9%88%D8%B1%D8%AA%D8%B4%D9%86%D8%B1__%28_%D8%AF%D9%81%D8%B9_%D8%B1%D8%A8%D8%A7%D8%B9%D9%8A_%29"
+   ]
+  ]
+ },
+ "185": {
+  "events": [
+   [
+    1975,
+    "The assembly business was established at Miritini."
+   ],
+   [
+    1977,
+    "Vehicle production began two years later."
+   ]
+  ],
+  "links": []
+ },
+ "186": {
+  "events": [
+   [
+    2018,
+    "The factory opened on 27 June."
+   ]
+  ],
+  "links": [
+   [
+    "Opening day in Kigali",
+    "https://www.ktpress.rw/2018/06/kagame-launches-volkswagens-first-car-assembly-plant-in-rwanda/"
+   ],
+   [
+    "Volkswagen mobility plans",
+    "https://www.volkswagen-newsroom.com/en/press-releases/new-market-potentials-in-africa-volkswagen-founds-company-for-mobility-solutions-in-rwanda-661"
+   ]
+  ]
+ },
+ "187": {
+  "events": [
+   [
+    2010,
+    "The plant was commissioned in October."
+   ],
+   [
+    2017,
+    "Innoson presented the G80 and G40 SUVs alongside the G20 and Granite at the factory."
+   ]
+  ],
+  "links": [
+   [
+    "Innoson model announcement",
+    "https://www.innosonvehicles.com/press-release-ivm-set-officially-unveil-new-brands-suvs-monday-11th-december-2017/"
+   ]
+  ]
+ },
+ "188": {
+  "events": [
+   [
+    2015,
+    "The first commercial batch was announced in November."
+   ]
+  ],
+  "links": [
+   [
+    "Reporting from the assembly plant",
+    "https://www.graphic.com.gh/news/general-news/kantanka-to-begin-commercial-production-of-vehicles.html"
+   ]
+  ]
+ },
+ "189": {
+  "events": [
+   [
+    2020,
+    "The first locally assembled vehicles were presented in August."
+   ],
+   [
+    2023,
+    "Volkswagen assumed assembly responsibility at a new Accra facility."
+   ]
+  ],
+  "links": [
+   [
+    "Volkswagen on the move",
+    "https://www.vw.co.za/en/volkswagen-experience/newsroom/volkswagen-takes-over-the-responsibility-of-vehicle-assembly-in-.html"
+   ]
+  ]
+ }
+})
+catalog.push(...[
+ [
+  "Rodin Cars",
+  "New Zealand",
+  [
+   [
+    2016,
+    null
+   ]
+  ],
+  "https://www.rodin-cars.com/about-us/"
+ ],
+ [
+  "Almac",
+  "New Zealand",
+  [
+   [
+    1984,
+    null
+   ]
+  ],
+  "https://en.wikipedia.org/wiki/Kit_and_replica_cars_of_New_Zealand"
+ ],
+ [
+  "Fraser Cars",
+  "New Zealand",
+  [
+   [
+    1988,
+    null
+   ]
+  ],
+  "https://www.fraser.co.nz/about-us/"
+ ],
+ [
+  "Saker",
+  "New Zealand",
+  [
+   [
+    1989,
+    2002
+   ]
+  ],
+  "https://en.wikipedia.org/wiki/Saker_Cars"
+ ],
+ [
+  "Revoz",
+  "Slovenia",
+  [
+   [
+    1989,
+    null
+   ]
+  ],
+  "https://www.renaultgroup.com/en/group/locations/novo-mesto-plant-revoz/"
+ ],
+ [
+  "ZAZ",
+  "Ukraine",
+  [
+   [
+    1960,
+    null
+   ]
+  ],
+  "https://en.wikipedia.org/wiki/ZAZ"
+ ],
+ [
+  "Rimac",
+  "Croatia",
+  [
+   [
+    2009,
+    null
+   ]
+  ],
+  "https://www.rimac-newsroom.com/press-releases/rimac-automobili/celebrating-15-years-of-defying-expectations-the-new-rimac-nevera-15th-anniversar"
+ ],
+ [
+  "Donkervoort",
+  "Netherlands",
+  [
+   [
+    1978,
+    null
+   ]
+  ],
+  "https://www.donkervoort.com/en/news/donkervoort-celebrates-40-year-jubilee-with-introduction-of-d8-gto-40/"
+ ],
+ [
+  "BelGee",
+  "Belarus",
+  [
+   [
+    2011,
+    null
+   ]
+  ],
+  "https://en.wikipedia.org/wiki/BelGee"
+ ],
+ [
+  "Khazar",
+  "Azerbaijan",
+  [
+   [
+    2018,
+    null
+   ]
+  ],
+  "https://www.azernews.az/business/133129.html"
+ ],
+ [
+  "UzAuto Motors",
+  "Uzbekistan",
+  [
+   [
+    1992,
+    null
+   ]
+  ],
+  "https://en.wikipedia.org/wiki/UzAuto_Motors"
+ ],
+ [
+  "Indus Motor",
+  "Pakistan",
+  [
+   [
+    1989,
+    null
+   ]
+  ],
+  "https://toyota-indus.com/wp-content/uploads/2022/08/Final-Annual-Report-2019.pdf#page=99"
+ ],
+ [
+  "Pragoti Industries",
+  "Bangladesh",
+  [
+   [
+    1966,
+    null
+   ]
+  ],
+  "https://en.wikipedia.org/wiki/Pragoti"
+ ],
+ [
+  "Mahindra Ideal Lanka",
+  "Sri Lanka",
+  [
+   [
+    2019,
+    null
+   ]
+  ],
+  "https://www.mahindra.com/news-room/press-release/en/mahindra-inaugurates-its-1-st-automotive-assembly-plant-in-sri-lanka-expands-global-footprint"
+ ],
+ [
+  "Laxmi Motor Corporation",
+  "Nepal",
+  [
+   [
+    2024,
+    null
+   ]
+  ],
+  "https://npl.mofa.go.kr/np-en/brd/m_1716/view.do?seq=759299"
+ ],
+ [
+  "Kuozui Motors",
+  "Taiwan",
+  [
+   [
+    1984,
+    null
+   ]
+  ],
+  "https://www.toyota-global.com/company/history_of_toyota/75years/data/automotive_business/production/production/overseas/overview/asia.html"
+ ],
+ [
+  "Yulon",
+  "Taiwan",
+  [
+   [
+    1953,
+    null
+   ]
+  ],
+  "https://en.wikipedia.org/wiki/Yulon"
+ ],
+ [
+  "Luxgen",
+  "Taiwan",
+  [
+   [
+    2009,
+    null
+   ]
+  ],
+  "https://en.wikipedia.org/wiki/Luxgen"
+ ],
+ [
+  "Nordex",
+  "Uruguay",
+  [
+   [
+    1962,
+    null
+   ]
+  ],
+  "https://de.wikipedia.org/wiki/Nordex_S.A."
+ ],
+ [
+  "SOMACA",
+  "Morocco",
+  [
+   [
+    1959,
+    null
+   ]
+  ],
+  "https://www.renaultgroup.com/en/group/locations/casablanca-plant-somaca/"
+ ],
+ [
+  "Arab American Vehicles",
+  "Egypt",
+  [
+   [
+    1977,
+    null
+   ]
+  ],
+  "https://www.toyota-global.com/company/history_of_toyota/75years/data/automotive_business/production/production/overseas/overview/africa.html"
+ ],
+ [
+  "Associated Vehicle Assemblers",
+  "Kenya",
+  [
+   [
+    1975,
+    null
+   ]
+  ],
+  "https://ava.co.ke/history"
+ ],
+ [
+  "Innoson",
+  "Nigeria",
+  [
+   [
+    2007,
+    null
+   ]
+  ],
+  "https://en.wikipedia.org/wiki/Innoson_Vehicle_Manufacturing"
+ ],
+ [
+  "Kantanka",
+  "Ghana",
+  [
+   [
+    2015,
+    null
+   ]
+  ],
+  "https://www.graphic.com.gh/news/general-news/kantanka-automobile-plant-inaugurated.html?is_preview=on&template=ghananewsp"
+ ],
+ [
+  "Kiira Motors",
+  "Uganda",
+  [
+   [
+    2014,
+    null
+   ]
+  ],
+  "https://en.wikipedia.org/wiki/Kiira_Motors_Corporation"
+ ],
+ [
+  "W Motors",
+  "Lebanon",
+  [
+   [
+    2012,
+    null
+   ]
+  ],
+  "https://en.wikipedia.org/wiki/W_Motors_Lykan_HyperSport"
+ ],
+ [
+  "Sarao Motors",
+  "Philippines",
+  [
+   [
+    1953,
+    null
+   ]
+  ],
+  "https://en.wikipedia.org/wiki/Sarao_Motors"
+ ]
+])
+catalog.sort((a,b)=>a[0].localeCompare(b[0],'en'))
+stories.push(...[
+ [
+  "Shared engineering",
+  "A Czech estate car goes farming",
+  1966,
+  91,
+  146,
+  "Auckland’s Motor Holdings needed a practical utility vehicle. Škoda’s Octavia Super supplied the drivetrain and a chassis that could be adapted. New Zealanders built a boxy body for the job. The line joins the home of the Octavia to the workshop that turned its mechanical parts into the Trekka.",
+  "Trekka history",
+  "https://www.trekka.co.nz/history"
+ ],
+ [
+  "International production",
+  "Corollas on both sides of the Pacific",
+  1968,
+  35,
+  148,
+  "Toyota opened Takaoka in Japan in 1966, the year the Corolla appeared. Two years later a licence allowed local assembly at Thames. In New Zealand, import policy helped decide how much work happened after a car crossed the ocean. These are two Corolla production sites, not a documented freight route.",
+  "Toyota New Zealand",
+  "https://www.toyota.co.nz/about-toyota/toyota-news/2017/june/happy-50th-anniversary-corolla/"
+ ],
+ [
+  "Assembly partnership",
+  "A Malaysian saloon takes root in Karachi",
+  2021,
+  55,
+  166,
+  "Tanjung Malim represents Proton’s Malaysian manufacturing base. In Karachi its distributor Al-Haj built a new factory and began assembling the Saga. Proton could reach Pakistani buyers through a partner already selling its cars. The link shows the partnership, not the origin of each kit.",
+  "Proton’s production announcement",
+  "https://www.proton.com/happenings/2021/october/proton-moving-forward-in-pakistan"
+ ]
+])
+trails.push(['Made in New Zealand','From Petone assembly to the South Island test track',[147,146,148,149,176,175,177,150]])
+

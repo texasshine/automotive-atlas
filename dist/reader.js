@@ -74,7 +74,7 @@ function autoList(reset=false){
  let available=[...new Set(shares.map(t=>t.year))].sort((a,b)=>b-a)
  let older=available.find(y=>y<year),later=available.filter(y=>y>year).at(-1)
  let panelText=`<div class="tag">Automakers · ${year}</div><h2>${roster.length} recorded names</h2>
- <p>Slide the year to watch marques enter and leave the directory. Counts mix companies and badges. Years may reflect formation, production or brand use. This is a curated directory.</p>
+ <button class="secondary" onclick="countriesPanel()">Explore countries &amp; models</button><p>Slide the year to watch marques enter and leave the directory. Counts mix companies and badges. Years may reflect formation, production or brand use. This is a curated directory.</p>
  <div class="row"><button class="secondary" onclick="selectAtlasYear(${year-1})" ${year===1880?'disabled':''}>Previous year</button><button class="secondary" onclick="selectAtlasYear(${year+1})" ${year===2026?'disabled':''}>Next year</button></div>
  <button class="secondary" onclick="yearCard()">Share this year</button>
  <div class="entries">${start.length?'<p><b>First recorded</b> '+start.map(a=>escapeHTML(a[0])).join(', ')+'</p>':''}${end.length?'<p><b>Last recorded</b> '+end.map(a=>escapeHTML(a[0])).join(', ')+'</p>':''}</div>
@@ -88,7 +88,7 @@ function autoList(reset=false){
  let query=$('names')?.value
  refreshPane('automakers',panelText);if(query){$('names').value=query;filterNames()}
 }
-function filterNames(){for(let child of $('roster').children)child.hidden=!child.textContent.toLowerCase().includes($('names').value.toLowerCase())}
+function filterNames(){for(let child of $('roster').children)child.hidden=!foldName(child.textContent).includes(foldName($('names').value))}
 function shareChart(t){
  let rows=t.rows.slice().sort((a,b)=>b[1]-a[1])
  return `<p>${escapeHTML(t.market)} · ${escapeHTML(t.metric)}</p><div class="ranking">${rows.map(([m,v])=>'<div><span>'+escapeHTML(m)+'</span><b>'+v+'%</b><div><i style="width:'+100*v/rows[0][1]+'%"></i></div></div>').join('')}</div><p>${ref(t.url,escapeHTML(t.source))}</p>`
@@ -117,9 +117,65 @@ function openBookmark(){
  let h=location.hash.slice(1),[type,s]=h.split('='),n=Number(s)
  if(type==='year'&&Number.isInteger(n)&&n>=1880&&n<=2026){setYear(n);autoList(true)}
  else if(type==='site'&&Number.isInteger(n)&&sites[n])visit(n)
+ else if(type==='country'&&s){try{const index=atlasCountries.findIndex(c=>foldName(c)===foldName(decodeURIComponent(s)));if(index>=0)countryPane(index)}catch{}}
+ else if(h==='countries')countriesPanel()
  else if(h==='connections')connectionsList()
  else if(h==='photos')gallery()
  else if(h==='parts')partsPanel(true)
  else if(h==='brakes')padOrigins()
  else if(h==='impact')industry()
+}
+
+// Country pages group the vehicles built here separately from marques based here.
+const atlasCountries=[...new Set(sites.map(a=>a[2]))].sort((a,b)=>a.localeCompare(b,'en'))
+const foldName=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()
+const countryIds=c=>sites.map((a,i)=>i).filter(i=>sites[i][2]===c).sort((a,b)=>sites[a][5]-sites[b][5])
+function siteResult(i){
+ const a=sites[i],span=a[6]?a[5]+'–'+a[6]:'From '+a[5]
+ return '<button class="item" onclick="visit('+i+')"><b>'+span+'</b>'+escapeHTML(a[0])+'<small>'+escapeHTML(a[1]+' · '+a[2])+'</small><small style="color:var(--mint)">'+escapeHTML(a[7])+'</small><small>'+escapeHTML(a[8])+'</small></button>'
+}
+function countriesPanel(){
+ stop();selected=story=-1
+ show('countries',`<div class="tag">Factory directory · All eras</div><h2>Countries &amp; models</h2>
+ <p>${sites.length-parts.length} vehicle sites and ${parts.length} parts plants across ${atlasCountries.length} countries.</p>
+ <button class="cta" onclick="countryPane(${atlasCountries.indexOf('New Zealand')})">Visit New Zealand</button>
+ <input type="search" id="countrySearch" oninput="matchPlaces()" aria-label="Search countries, makers and models" placeholder="Try Korea, Škoda or Corolla">
+ <h3 id="placeCount">All countries</h3><div id="placeList"></div>`,true)
+ matchPlaces()
+}
+function matchPlaces(){
+ const q=foldName($('countrySearch').value),terms=q.split(/\s+/)
+ const hits=atlasCountries.map((name,i)=>{
+  let ids=countryIds(name),direct=foldName(name).includes(q)
+  let found=direct?ids:ids.filter(j=>{const text=foldName([0,1,2,7,8].map(k=>sites[j][k]).join(' '));return terms.every(t=>text.includes(t))})
+  if(!found.length)return ''
+  let info=direct?ids.length+(ids.length===1?' site':' sites')+' · '+sites[ids[0]][5]+' onward':found.length+' matching '+(found.length===1?'site':'sites')
+  return menuItem(escapeHTML(name)+' ↗',info,'countryPane('+i+')')+(direct?'':found.map(siteResult).join(''))
+ }).filter(Boolean)
+ $('placeCount').textContent=hits.length+(hits.length===1?' country':' countries')
+ $('placeList').innerHTML=hits.join('')||'<p>No matches in the mapped collection. Try a model family or a city.</p>'
+}
+function countryPane(id){
+ const name=atlasCountries[id];if(!name)return
+ stop();selected=story=badgeFilter=-1;originMode=false;active=former=labels=true
+ const ids=countryIds(name),vehicles=ids.filter(i=>!isPartsSite(i)),suppliers=ids.filter(isPartsSite)
+ const local=catalog.filter(a=>a[1]===name)
+ const years=year<sites[ids[0]][5]?sites[ids[0]][5]:year
+ setYear(years)
+ const brandNames=[...new Set(vehicles.flatMap(i=>badges[i]))].sort()
+ show('nation',`<div class="tag">Factory directory · All eras</div><h2>${escapeHTML(name)}</h2>
+ <small>${vehicles.length} vehicle ${vehicles.length===1?'site':'sites'} · ${brandNames.length} recorded names at plants</small>
+ ${name==='New Zealand'?'<p>Follow a Czech family car into an Auckland farm vehicle, then discover what happened at Thames when local assembly ended.</p><button class="cta" onclick="tour('+(trails.length-1)+',0)">Tour all eight sites</button>':''}
+ <div class="row"><button class="secondary" onclick="countriesPanel()">All countries</button><button class="secondary" onclick="shareCountry(${id},this)">Copy country link</button></div>
+ <p>Map year · ${year}. The list covers all eras. Dates follow the documented production chapter and may include pauses. An open date means no end was recorded.</p>
+ ${local.length?'<details><summary>Homegrown names · '+local.length+'</summary><p>Companies and marques recorded here, including those awaiting a factory location.</p>'+local.map(brandLine).join('')+'</details>':''}
+ <h3>Factories &amp; models</h3>${vehicles.map(siteResult).join('')}
+ ${suppliers.length?'<h3>Parts plants</h3>'+suppliers.map(siteResult).join(''):''}`,true)
+ const sum=ids.reduce((v,i)=>v.map((x,k)=>x+points[i][k]),[0,0,0]),mid=sum.map(x=>x/Math.hypot(...sum))
+ const extent=Math.max(...ids.map(i=>Math.acos(clamp(points[i].reduce((v,x,k)=>v+x*mid[k],0),-1,1))))
+ go(Math.atan2(mid[0],mid[2])/rad,Math.asin(mid[1])/rad,clamp(.72/Math.sin(Math.min(extent,PI/2)),1,14))
+}
+async function shareCountry(i,b){
+ const link=location.origin+location.pathname+'#country='+encodeURIComponent(atlasCountries[i])
+ try{await navigator.clipboard.writeText(link);b.textContent='Copied ✓'}catch{window.prompt('Copy country link',link)}
 }

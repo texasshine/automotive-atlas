@@ -4,7 +4,7 @@ document.querySelectorAll('[data-i]').forEach(b=>b.innerHTML=icon(b.dataset.i)+b
 const panel=$('panel'),act=(id,fn)=>$(id).onclick=fn,ref=sourceLink
 let timer,prev='intro'
 function show(mode,html,wide=false){enterPane(mode);hover=-1;openedByDrag=false;quiet();
- if(mode!=='partsStory'&&mode!=='parts'&&!(mode==='factory'&&selected>=baseCount)&&originMode){originMode=false;setYear(year)}
+ if(mode!=='partsStory'&&mode!=='parts'&&!(mode==='factory'&&isPartsSite(selected))&&originMode){originMode=false;setYear(year)}
  if(mode==='intro')tall=false;
  cancelAnimationFrame(motorTick)
  if(kind==='maker'&&mode!=='maker'){badgeFilter=-1;setYear(year)}
@@ -13,20 +13,20 @@ function show(mode,html,wide=false){enterPane(mode);hover=-1;openedByDrag=false;
  kind=mode;panel.hidden=false;panel.className=wide?'wide':mode
  panel.innerHTML=(mode==='intro'?'<button class="close" aria-label="Close panel" onclick="hide()">'+icon('close')+'</button>'+(mode==='intro'?'<img class="hero" alt="Construction of Packard factory building 10 in Detroit" src="images/1.jpg">':''):barHTML())+'<div class="pad">'+html+'</div>'
  backLabel();dragBar();resizeSheet(tall);panel.scrollTop=0;dirty=true
- for(let id of ['globe','industry','connections','archive','parts'])$(id).classList.toggle('on',id===(originMode?'parts':['archive','engine','birth','maker','gallery','automakers'].includes(mode)?'archive':mode==='industry'?mode:['connections','story','owners','crossing'].includes(mode)?'connections':'globe'))
+ for(let id of ['globe','industry','connections','archive','parts'])$(id).classList.toggle('on',id===(originMode?'parts':['archive','countries','nation','engine','birth','maker','gallery','automakers'].includes(mode)?'archive':mode==='industry'?mode:['connections','story','owners','crossing'].includes(mode)?'connections':'globe'))
 }
 function hide(){openedByDrag=false;resizeSheet(false);quiet();if(kind==='birth'){former=links=true;setYear(year)}if(kind==='maker'){badgeFilter=-1;setYear(year)}if(panel.hidden)return;prev=kind;panel.hidden=true;dirty=true}
-const summary=baseCount+' sites · '+parts.length+' parts plants'
+const summary=(sites.length-parts.length)+' sites · '+parts.length+' parts plants'
 function intro(){
  selected=story=-1
- show('intro',`<div class="tag">${icon('book')} Featured collection</div><h1>Last off the line</h1><p>Packard bought Studebaker. So why did the last Packard roll out of a Studebaker factory? Follow 18 marques beyond their final cars.</p><div class="row primary"><button class="cta" onclick="visit(1)">Explore Packard</button><button class="secondary" onclick="randomSite()">Surprise me</button></div><button class="world" onclick="readStory(0)">${icon('network')} How the car went global</button><div class="foot"><span>${summary}</span><button onclick="openArchive()">Archive</button></div>`)
+ show('intro',`<div class="tag">${icon('book')} Featured collection</div><h1>Last off the line</h1><p>Packard bought Studebaker. So why did the last Packard roll out of a Studebaker factory? Follow 18 marques beyond their final cars.</p><div class="row primary"><button class="cta" onclick="visit(1)">Explore Packard</button><button class="secondary" onclick="randomSite()">Surprise me</button></div><button class="world" onclick="countriesPanel()">${icon('earth')} Explore ${atlasCountries.length} countries &amp; models</button><div class="foot"><button onclick="readStory(0)">How the car went global</button><button onclick="openArchive()">Archive</button></div>`)
 
 }
 function home(){stop();active=former=links=labels=true;setYear(2026);intro();go(-36,30,1)}
 function button(i){let a=sites[i];return '<button class="item" onclick="visit('+i+')">'+a[0]+'<small>'+a[1]+', '+a[2]+' · '+a[5]+'–'+(a[6]||'present')+'</small></button>'}
 function storyButton(s){let i=stories.indexOf(s);return '<button class="item routeItem" onclick="readStory('+i+')">'+routeTag(i)+'<strong>'+s[1]+'</strong></button>'}
 function visit(i,inTour=false){
- i=Number(i);if(!inTour)trip=-1;mark(i);originMode=i>=baseCount;setYear(year);
+ i=Number(i);if(!inTour)trip=-1;mark(i);originMode=isPartsSite(i);setYear(year);
  stop();let a=sites[i];selected=i;story=-1;if(year<a[5])setYear(a[5])
  let rel=stories.filter(s=>s.slice(3,5).includes(i)),other=sites.map((b,j)=>[j,Math.hypot(b[3]-a[3],(b[4]-a[4])*cos(a[3]*rad))]).filter(([j,d])=>i!==j&&d<.9).sort((a,b)=>a[1]-b[1]).slice(0,4)
  show('factory',profile(i,rel,other),true)
@@ -71,10 +71,11 @@ function owners(y,move=true){
 }
 function industry(){story=selected=-1;refreshPane('industry',`<div class="tag">Industry · ${year}</div><div class="row tabs"><button class="${impactTab==='people'?'cta':'secondary'}" onclick="impactTab='people';industry()">Human impact</button><button class="${impactTab==='money'?'cta':'secondary'}" onclick="impactTab='money';industry()">Output &amp; sales</button></div><button class="secondary" onclick="autoList(true)">Market share by year</button>${impactTab==='people'?impactHTML(year):marketHTML(year)}<button class="secondary" onclick="owners(2021)">Who owns the badges?</button>`)}
 function browse(){
- stop();show('browse','<div class="tag">Factory directory</div><h2>Explore all eras</h2><button class="secondary" onclick="makers()">Browse manufacturers</button><input type="search" id="query" placeholder="Brand, model, city or factory" aria-label="Search directory"><div class="row"><select id="country" aria-label="Country"><option value="">All countries</option>'+[...new Set(sites.map(a=>a[2]))].sort().map(c=>'<option>'+c+'</option>').join('')+'</select><select id="status" aria-label="Status"><option>All sites</option><option>Active in '+year+'</option><option>Former by '+year+'</option></select></div><br><small id="total"></small><div id="results"></div>',true)
+ stop();show('browse','<div class="tag">Factory directory</div><h2>Explore all eras</h2><button class="secondary" onclick="countriesPanel()">Browse countries</button> <button class="secondary" onclick="makers()">Browse manufacturers</button><input type="search" id="query" placeholder="Brand, model, city or factory" aria-label="Search directory"><div class="row"><select id="country" aria-label="Country"><option value="">All countries</option>'+[...new Set(sites.map(a=>a[2]))].sort().map(c=>'<option>'+c+'</option>').join('')+'</select><select id="status" aria-label="Status"><option>All sites</option><option>Active in '+year+'</option><option>Former by '+year+'</option></select></div><br><small id="total"></small><div id="countryJump"></div><div id="results"></div>',true)
  function filter(){let norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),q=norm($('query').value).trim().split(/\s+/),k=$('status').selectedIndex,c=$('country').value
  let rows=sites.map((a,i)=>i).filter(i=>{let a=sites[i];return (!c||c===a[2])&&(!k||(a[5]<=year&&closed(a)===(k===2)))&&q.every(t=>norm(a.slice(0,10).join(' ')+' '+Object.values(lost[i]||{}).join(' ')).includes(t))}).sort((a,b)=>sites[a][5]-sites[b][5])
- $('total').textContent=rows.length+(rows.length===1?' site':' sites')+' · earliest first';$('results').innerHTML=rows.map(button).join('')||'<p>Try another city, brand or model.</p>'}
+ $('total').textContent=rows.length+(rows.length===1?' site':' sites')+' · earliest first';$('countryJump').innerHTML=c?'<button class="secondary" onclick="countryPane('+atlasCountries.indexOf(c)+')">Explore '+escapeHTML(c)+' on the globe</button>':''
+ $('results').innerHTML=rows.map(siteResult).join('')||'<p>Try another city, brand or model.</p>'}
  $('query').oninput=$('country').onchange=$('status').onchange=filter;filter();$('query').focus()
 }
 function layerMenu(){selected=story=-1;show('layer','<div class="tag">Globe</div><h2>Map layers</h2>'+['Active sites','Former sites','Connections','City labels'].map((t,i)=>'<label><input type="checkbox" '+([active,former,links,labels][i]?'checked':'')+' onchange="toggle('+i+',this.checked)">'+t+'</label>').join('')+'<p>Former sites remain visible after their last recorded production year. Arcs accumulate from each story’s date.</p>')}
