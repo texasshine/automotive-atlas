@@ -1,0 +1,125 @@
+let tall=false,openedByDrag=false,originMode=false,lastBook='',sortMarket='',impactTab='people',readerId=0
+const escapeHTML=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function resizeSheet(full){
+ tall=!!full;panel.classList.toggle('full',tall);panel.style.height='';dirty=true
+ if($('expand')){$('expand').textContent=tall?'Half view':'Full view';$('expand').setAttribute('aria-expanded',tall)}
+}
+function dragBar(){
+ let initial,prior,startX
+ const bar=$('pull')
+ if(!bar)return
+ bar.onpointerdown=e=>{if(e.target.closest('button'))return;startX=e.clientX;initial=e.clientY;prior=panel.offsetHeight;bar.setPointerCapture(e.pointerId);panel.classList.add('moving')}
+ bar.onpointermove=e=>{if(initial==null)return;panel.style.height=clamp(prior+initial-e.clientY,58,innerHeight)+'px'}
+ bar.onpointercancel=()=>{initial=null;panel.classList.remove('moving');resizeSheet(tall)}
+ bar.onpointerup=e=>{if(initial==null)return;let d=e.clientY-initial;initial=null;panel.classList.remove('moving');panel.style.height=''
+ if(e.clientX-startX>max(66,abs(d)*1.8))return paneBackStep()
+ if(d>50&&(!tall||d>innerHeight*.63)){hide();return}resizeSheet(abs(d)<10?!tall:d<0)}
+}
+function barHTML(){return '<div id="pull"><button id="paneBack" onclick="paneBackStep()"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 4l-6 6 6 6"/></svg>Back</button><button id="expand" onclick="resizeSheet(!tall)">Full view</button><span aria-label="Drag reader up or down"></span><button aria-label="Close reader" onclick="hide()">'+icon('close')+'</button></div>'+(['industry','automakers','parts','owners','birth'].includes(kind)?'<div id="readerTime"><b id="sheetY">'+year+'</b><input type="range" aria-label="Reader year" min="1880" max="2026" value="'+year+'" oninput="selectAtlasYear(+this.value)"></div>':'')}
+function slipAway(){
+ if(panel.hidden)return
+ openedByDrag=true;prev=kind;panel.hidden=true;quiet();dirty=true
+}
+function resume(){
+ if(!openedByDrag)return false
+ openedByDrag=false;panel.hidden=false;resizeSheet(false)
+ if(kind==='engine')engine()
+ return true
+}
+function refreshPane(mode,html){
+ const pos=panel.scrollTop,focus=panel.contains(document.activeElement)?document.activeElement.id:''
+ if(kind===mode&&!panel.hidden&&panel.querySelector('.pad')){
+ panel.querySelector('.pad').innerHTML=html;panel.scrollTop=pos
+ if(focus&&$(focus))$(focus).focus({preventScroll:true})
+ }else show(mode,html,true)
+}
+function selectAtlasYear(y){stop();slide(y)}
+function asset(i,expanded=false){
+ let item=photos[i];if(!item)return ''
+ let [title,src,by,lic,url,caption]=item
+ return `<figure><button aria-label="View photograph" onclick="openPhoto(${i})"><img src="images/${i}.jpg" alt="${escapeHTML(caption)}" loading="lazy"></button><figcaption>${escapeHTML(caption)}<details><summary>Credit &amp; source</summary>${ref(src,escapeHTML(title))} · ${escapeHTML(by)} · ${url?ref(url,escapeHTML(lic)):escapeHTML(lic)} · Resized for the atlas.</details></figcaption></figure>`
+}
+function openPhoto(i){
+ const [title,src,by,lic,url,caption]=photos[i],d=$('photoViewer')
+ d.innerHTML=`<button class="close" aria-label="Close image" onclick="$('photoViewer').close()">${icon('close')}</button><img alt="${escapeHTML(caption)}" src="images/${i}.jpg"><p>${escapeHTML(caption)}<br>${escapeHTML(by)} · ${url?ref(url,escapeHTML(lic)):escapeHTML(lic)} · ${ref(src,'Original file')}</p>`
+ d.showModal()
+}
+function gallery(){stop();selected=story=-1;show('gallery','<div class="tag">Photographic archive</div><h2>From the factory floor</h2><p>Open a photograph for the full frame, or visit the site behind it.</p>'+[113,1,72,...Object.keys(photos).map(Number).filter(n=>![113,1,72].includes(n))].filter(i=>photos[i]).map(i=>'<section>'+asset(i)+button(i)+'</section>').join(''),true)}
+function eventsHTML(i){
+ let entry=historyNotes[i]
+ if(!entry)return ''
+ return '<h3>Through the years</h3><div class="chronicle">'+entry.events.map(([y,s])=>'<section><b>'+y+'</b><p class="narrate">'+escapeHTML(s)+'</p></section>').join('')+'</div><div class="refs">'+entry.links.map(([n,u])=>ref(u,escapeHTML(n))).join('')+'</div>'
+}
+function partsPanel(reset=false){
+ if(reset){stop();active=former=true;setYear(2026);go(-34,30,1)}
+ selected=story=-1;originMode=true;setYear(year)
+ const shown=parts.map((r,k)=>k+baseCount).filter(i=>sites[i][5]<=year)
+ refreshPane('parts',`<div class="tag">Independent aftermarket · ${year}</div><h2>Where was it made?</h2><p>Violet pins locate factories with documented replacement parts production. Each record names the product family and explains what the evidence proves.</p><button class="cta" onclick="padOrigins()">Trace a brake pad</button><button class="secondary" onclick="home()">Return to vehicle plants</button>
+ <input id="component" oninput="filterParts()" type="search" placeholder="Filter by part, brand or country" aria-label="Find a component"><small>${shown.length} sites documented by ${year}</small>
+ <div id="suppliers">${shown.map(i=>menuItem(sites[i][7]+' · '+sites[i][1],sites[i][8],'visit('+i+')')).join('')||'<p>Move the timeline forward to see later sites.</p>'}</div>
+ <p>Dates may indicate an opening, acquisition or first documented observation. Specific products may have begun later. Some suppliers also serve vehicle makers. These pins do not establish a supply contract with any car factory.</p>`)
+}
+function filterParts(){for(let b of $('suppliers').children)b.style.display=b.innerText.toLowerCase().includes($('component').value.toLowerCase())||b.textContent.toLowerCase().includes($('component').value.toLowerCase())?'':'none'}
+function originHTML(i){
+ let p=parts[i-baseCount]
+ if(!p)return ''
+ return `<div class="proof"><small>Production evidence</small><p>${escapeHTML(p.evidence)}</p>${ref(p.site[10],'Manufacturing source')} ${p.secondURL?' · '+ref(p.secondURL,'Additional reference'):''}<p>A brand may source from several plants. For a specific box, compare the stamped country of origin and lot code with the manufacturer’s records.</p><button class="secondary" onclick="partsPanel()">All parts factories</button></div>`
+}
+const lifeAt=y=>catalog.filter(a=>a[2].some(([start,end])=>start<=y&&(!end||end>=y)))
+function spans(a){return a[2].map(([s,e])=>s+'–'+(e||'present')).join(' · ')}
+function brandLine(a){let i=makes.findIndex(m=>m.toLowerCase()===a[0].toLowerCase());return '<div class="directoryRow"><div>'+(i>=0?'<button onclick="footprint('+i+')">'+escapeHTML(a[0])+'</button>':'<b>'+escapeHTML(a[0])+'</b>')+'<small>'+escapeHTML(a[1])+' · '+spans(a)+'</small></div>'+ref(a[3],'Source')+'</div>'}
+function autoList(reset=false){
+ if(reset){stop();selected=story=-1}
+ let roster=lifeAt(year),start=roster.filter(a=>a[2].some(r=>r[0]===year)),end=roster.filter(a=>a[2].some(r=>r[1]===year)),choices=shares.filter(t=>t.year===year),item=choices.find(t=>t.market===sortMarket)||choices[0]
+ let available=[...new Set(shares.map(t=>t.year))].sort((a,b)=>b-a)
+ let older=available.find(y=>y<year),later=available.filter(y=>y>year).at(-1)
+ let panelText=`<div class="tag">Automakers · ${year}</div><h2>${roster.length} recorded names</h2>
+ <p>Slide the year to watch marques enter and leave the directory. Counts mix companies and badges. Years may reflect formation, production or brand use. This is a curated directory.</p>
+ <div class="row"><button class="secondary" onclick="selectAtlasYear(${year-1})" ${year===1880?'disabled':''}>Previous year</button><button class="secondary" onclick="selectAtlasYear(${year+1})" ${year===2026?'disabled':''}>Next year</button></div>
+ <button class="secondary" onclick="yearCard()">Share this year</button>
+ <div class="entries">${start.length?'<p><b>First recorded</b> '+start.map(a=>escapeHTML(a[0])).join(', ')+'</p>':''}${end.length?'<p><b>Last recorded</b> '+end.map(a=>escapeHTML(a[0])).join(', ')+'</p>':''}</div>
+ <h3>Market leaders</h3>
+ ${choices.length>1?'<select aria-label="Market" onchange="sortMarket=this.value;autoList()">'+choices.map(c=>'<option '+(c===item?'selected':'')+'>'+escapeHTML(c.market)+'</option>').join('')+'</select>':''}
+ ${item?shareChart(item):'<p>No verified ranking for '+year+'. Select a measured year below. Missing shares are unknown.</p>'}
+ ${!item&&(older||later)?'<button style="margin-bottom:12px" class="cta" onclick="selectAtlasYear('+(older||later)+')">See rankings for '+(older||later)+'</button>':''}
+ <select aria-label="Jump to a measured year" onchange="if(this.value)selectAtlasYear(+this.value)"><option value="">All measured years</option>${available.map(y=>'<option value="'+y+'">'+y+' · '+shares.filter(a=>a.year===y).map(a=>escapeHTML(a.market)).join(' / ')+'</option>').join('')}</select>
+ <h3>Marques in ${year}</h3><p>Alphabetical within the documented sample. Dates may track a company, badge or product. Wikipedia contributors · CC BY-SA 4.0. Dates represent recorded spans and may include production interruptions. Names without share data remain unranked.</p>
+ <input type="search" id="names" aria-label="Filter automakers" placeholder="Filter by name or country" oninput="filterNames()"><div id="roster">${roster.map(brandLine).join('')||'<p>No entries recorded yet.</p>'}</div>`
+ let query=$('names')?.value
+ refreshPane('automakers',panelText);if(query){$('names').value=query;filterNames()}
+}
+function filterNames(){for(let child of $('roster').children)child.hidden=!child.textContent.toLowerCase().includes($('names').value.toLowerCase())}
+function shareChart(t){
+ let rows=t.rows.slice().sort((a,b)=>b[1]-a[1])
+ return `<p>${escapeHTML(t.market)} · ${escapeHTML(t.metric)}</p><div class="ranking">${rows.map(([m,v])=>'<div><span>'+escapeHTML(m)+'</span><b>'+v+'%</b><div><i style="width:'+100*v/rows[0][1]+'%"></i></div></div>').join('')}</div><p>${ref(t.url,escapeHTML(t.source))}</p>`
+}
+async function yearCard(){
+ const y=year,life=lifeAt(y),t=shares.find(s=>s.year===y&&s.market===sortMarket)||shares.find(s=>s.year===y),canvas=document.createElement('canvas')
+ canvas.width=1080;canvas.height=1350;let c=canvas.getContext('2d')
+ c.fillStyle='#071823';c.fillRect(0,0,1080,1350)
+ let photo=new Image();photo.src='coupe.svg';await photo.decode();c.drawImage(photo,0,0,1080,529)
+ const write=(s,y,size,col='#eef7f6')=>{c.font='740 '+size+'px M, sans-serif';c.fillStyle=col;c.fillText(s,65,y,950)}
+ write('THE AUTOMOTIVE ATLAS     /     THE MECHANICAL ARCHIVE',598,27,'#76edd1');write('The world in '+y,712,88)
+ write(life.length+' automaker names in the archive that year',785,36)
+ if(t){write(t.market+' · '+t.metric,872,29,'#ffbf79');t.rows.slice().sort((a,b)=>b[1]-a[1]).slice(0,4).forEach(([m,v],i)=>write((i+1)+'    '+m+'    '+v+'%',956+i*78,47));write('Source · '+t.source,1290,24)}
+ else{write('From the directory',880,34,'#ffbf79');life.slice(0,5).forEach(([name,country],i)=>write(name+' · '+country,948+i*73,41))}
+ let file=new File([await new Promise(r=>canvas.toBlob(r))],'Automotive-Atlas-'+y+'.png',{type:'image/png'})
+ try{if(navigator.canShare?.({files:[file]}))await navigator.share({title:'The world in '+y,files:[file]});else{let link=document.createElement('a');link.href=URL.createObjectURL(file);link.download=file.name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000)}}catch(e){if(e.name!=='AbortError')window.open(canvas.toDataURL())}
+}
+function padOrigins(){
+ stop();originMode=true;active=true;selected=story=-1;setYear(2026)
+ show('partsStory',`<div class="tag">Follow the part · EBC</div><h2>One brake pad, two factories</h2><p>Look at a brake pad from the side. The metal plate and the friction material have separate production histories.</p><svg style="width:100%;height:auto" viewBox="0 0 330 185" role="img" aria-label="Separated steel backing plate and friction material"><g stroke="#869eaa" stroke-dasharray="3 4"><path d="M54 50V120M265 50V120"/></g><path fill="#9faeba" d="M30 36H50L74 19H250L280 36H300V59H270L256 69H67L54 59H30Z"/><path fill="#42586a" d="M30 54H55L67 64H257L270 54H300V60H271L257 71H66L53 60H30Z"/><g fill="#0a1821"><circle cx="40" cy="45" r="5"/><circle cx="290" cy="45" r="5"/></g><path fill="#a17356" d="M57 112L76 93H252L272 112V151H57Z"/><path fill="#dea67a" d="M57 112L76 93H252L272 112V143H57Z"/><path stroke="#442b22" stroke-width="6" d="M165 93V151"/><g font-size="14" fill="#ecf4f8" text-anchor="middle"><text x="165" y="12">Steel backing plate</text><text x="165" y="175">Friction material</text></g></svg>
+ ${[8,9].map(k=>'<h3>'+parts[k].site[1]+'</h3><p>'+parts[k].site[9]+'</p>'+ref(parts[k].site[10],'EBC production notes')+button(baseCount+k)).join('')}
+ <p>These sources identify manufacturing steps. They cannot trace an individual pad without a matching lot or part record.</p><button class="secondary" onclick="partsPanel(true)">All suppliers</button>`,true)
+ go(-1.7,51.9,23)
+}
+function openBookmark(){
+ let h=location.hash.slice(1),[type,s]=h.split('='),n=Number(s)
+ if(type==='year'&&Number.isInteger(n)&&n>=1880&&n<=2026){setYear(n);autoList(true)}
+ else if(type==='site'&&Number.isInteger(n)&&sites[n])visit(n)
+ else if(h==='connections')connectionsList()
+ else if(h==='photos')gallery()
+ else if(h==='parts')partsPanel(true)
+ else if(h==='brakes')padOrigins()
+ else if(h==='impact')industry()
+}

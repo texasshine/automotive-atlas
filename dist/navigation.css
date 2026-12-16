@@ -1,0 +1,21 @@
+#pull #paneBack{gap:2px;color:white;padding-right:10px}
+#paneBack svg{width:18px;height:18px}
+#pull #expand{margin-left:auto;padding:0 7px}
+#pull span{width:36px;left:45%;pointer-events:none}
+@media(max-width:370px){#pull span{left:40%;width:26px}#pull{padding-inline:8px}}
+#panel{touch-action:pan-y pinch-zoom}
+#panel:has(input[type=range]){touch-action:auto}
+#keyBtn{pointer-events:auto;gap:7px;white-space:nowrap;font-size:inherit;color:#f5faff;min-height:34px;margin:-9px 0}
+#keyBtn:before{content:'';width:27px;height:4px;border-radius:5px;background:linear-gradient(90deg,#ffc45e 20%,#51f4d2 20% 40%,#ff87ac 40% 60%,#c6a0ff 60% 80%,#70c5ff 80%)}
+#legend{align-items:center}
+#routeTip{position:fixed;z-index:15;pointer-events:none;background:#081a24f7;border:1px solid #456171;box-shadow:0 6px 25px #0006;border-radius:12px;width:255px;padding:13px;color:#bdd2de;font-size:13px}
+.keys{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.keys button,.routeTag{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;letter-spacing:.1px}
+.keys button{border:1px solid #354a59;color:var(--ink);padding:9px;border-radius:10px}
+.keys button[aria-pressed=true],.keys button:hover{border-color:var(--ink);background:#ffffff10}
+.keys svg,.routeTag svg{height:14px;width:26px}
+.routeItem strong,#routeTip strong{display:block;margin-top:6px;font-size:16px;color:white}
+.routeItem:hover strong{text-decoration:underline}
+.routeTag+small{display:block;margin:6px 0 0;font-size:13px;letter-spacing:0;line-height:1.45;text-transform:none;color:#c1d2db}
+#panel.story h2{margin-top:14px}
+@media(max-width:850px) and (min-height:740px){.intro~#hint:before{content:"Drag to rotate · Pinch to zoom · Tap a line"}}
