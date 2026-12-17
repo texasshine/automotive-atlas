@@ -16,7 +16,7 @@ function enterPane(mode){
  clearRoute()
  if(mode!=='connections')routeFilter=-1
  if(mode==='intro')trail.length=0
- else if(pendingPane&&(mode!==kind||['archive','story','factory','maker','nation','lives','genealogy'].includes(mode))){
+ else if(pendingPane&&(mode!==kind||['archive','story','factory','maker','nation','lives','genealogy','energy'].includes(mode))){
  trail.push(pendingPane)
  if(trail.length>32)trail.shift()
  }

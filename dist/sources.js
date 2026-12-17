@@ -1,7 +1,7 @@
 // Keep navigation native. Some embedded readers ignore requests for a new window.
 function sourceLink(url,label){
  const dest=escapeHTML(url)
- return `<span class="sourcePair"><a href="${dest}" target="_top" rel="noopener noreferrer">${label}</a><button type="button" class="copySource" aria-label="Copy link for ${label}" title="Copy link"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg></button></span>`
+ return `<span class="sourcePair"><a href="${dest}" target="_blank" rel="noopener noreferrer">${label}</a><button type="button" class="copySource" aria-label="Copy link for ${label}" title="Copy link"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg></button></span>`
 }
 const sourceBox=document.createElement('dialog')
 sourceBox.id='sourceBox'
@@ -43,5 +43,6 @@ document.addEventListener('click',async e=>{
  const a=e.target.closest('a[href^="http"]')
  if(!a||sourceBox.contains(a)||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return
  clearSource()
+ if(a.target==="_blank")return
  pendingSource=setTimeout(()=>offerSource(a),1800)
 },true)

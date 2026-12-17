@@ -147,9 +147,10 @@ function draw(){
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H)
  if(gridVisible)drawGrid()
  ctx.beginPath();ctx.arc(X,Y,R,0,PI*2);ctx.lineWidth=1;ctx.strokeStyle='#8ae7fcad';ctx.stroke()
+ if(kind==='energy'){hit=[];segments=[];drawEnergy();return}
  let focus=story<0?[]:stories[story].slice(3,5)
  segments=[]
- if(links&&!originMode&&badgeFilter<0&&(kind!=='genealogy'||story>=0))stories.forEach(([, ,y,a,b],i)=>{if(story>=0?story===i:y<=year&&exists(sites[a])&&exists(sites[b])&&(selected<0||a===selected||b===selected)){if(routeFilter<0||category[i]===routeFilter)line(a,b,i)}})
+ if((kind!=="intro"||hidden)&&links&&!originMode&&badgeFilter<0&&(kind!=='genealogy'||story>=0))stories.forEach(([, ,y,a,b],i)=>{if(story>=0?story===i:y<=year&&exists(sites[a])&&exists(sites[b])&&(selected<0||a===selected||b===selected)){if(routeFilter<0||category[i]===routeFilter)line(a,b,i)}})
  hit=[]
  let priority=[...focus,selected,hover,146,150,0,69,7,5,20,47,33,103,27,25,60,6,81,11,52,55,62,57,43,74,58,28,29,50,46,99,94,21,92,8,87,15,32,63,31]
  let all=[...new Set([...priority,...points.keys()])].filter(i=>i>=0&&(exists(sites[i])||focus.includes(i)||i===selected))
@@ -195,6 +196,6 @@ map.onpointerdown=e=>{clearRoute();map.setPointerCapture(e.pointerId);fly=null;f
 map.onpointermove=e=>{let a=fingers.get(e.pointerId);if(!a){if(e.pointerType==='mouse'){let over=routeHover(e),i=over?-1:target(e);if(hover!==i){hover=i;dirty=true}map.style.cursor=over||i>=0?'pointer':'grab'}return}
  let d=fingers.size===2?distance():0;fingers.set(e.pointerId,e)
  if(d)magnify(distance()/d);else{if(tap&&Math.hypot(e.x-tap.x,e.y-tap.y)>6){tap=null;slipAway()}if(!tap)rotate(e.x-a.x,e.y-a.y)}}
-map.onpointerup=e=>{fingers.delete(e.pointerId);if(tap){rememberPane();let ids=pickRoute(e);if(ids.length){tap=null;chooseRoute(ids);return}let i=target(e);if(i>=0)choosePin(i)}tap=null}
+map.onpointerup=e=>{fingers.delete(e.pointerId);if(tap){rememberPane();let ids=pickRoute(e);if(ids.length){tap=null;chooseRoute(ids);return}let i=target(e);if(i>=0)kind==="energy"?energyTap(i):choosePin(i)}tap=null}
 map.onpointercancel=()=>{fingers.clear();tap=null}
 map.onwheel=e=>{e.preventDefault();magnify(Math.exp(-clamp(e.deltaY,-100,100)*.002))};map.onkeydown=e=>{let v={ArrowLeft:[30,0],ArrowRight:[-30,0],ArrowUp:[0,30],ArrowDown:[0,-30]}[e.key];if(v)rotate(...v)}

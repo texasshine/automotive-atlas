@@ -60,3 +60,10 @@
 #treeView .treeNav select{height:44px}
 .treeNav label{padding:0}
 .directoryRow button.atYear{display:block;color:#ffbf79;font-size:13px;line-height:1.3;padding:8px 0 2px}
+#panel.intro:not([hidden])~#legend,#panel.intro:not([hidden])~#hint,main:has(#power) #legend,main:has(#power) #hint{display:none}
+#panel.intro h1{max-width:94%;line-height:1.13;margin:12px 0 16px}
+#panel.intro .primary{display:flex;gap:10px}
+#panel.intro .primary button{flex:1;min-height:44px;margin:0;padding:8px}
+#power .keys button{min-height:40px}
+#power .tag{padding-top:6px}
+#power strong+small{display:block;margin:6px 0 12px}

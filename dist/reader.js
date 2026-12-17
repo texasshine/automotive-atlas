@@ -15,7 +15,7 @@ function dragBar(){
  if(e.clientX-startX>max(66,abs(d)*1.8))return paneBackStep()
  if(d>50&&(!tall||d>innerHeight*.63)){hide();return}resizeSheet(abs(d)<10?!tall:d<0)}
 }
-function barHTML(){return '<div id="pull"><button id="paneBack" onclick="paneBackStep()"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 4l-6 6 6 6"/></svg>Back</button><button id="expand" onclick="resizeSheet(!tall)">Full view</button><span aria-label="Drag reader up or down"></span><button aria-label="Close reader" onclick="hide()">'+icon('close')+'</button></div>'+(['genealogy','lives','industry','automakers','parts','owners','birth'].includes(kind)?'<div id="readerTime"><b id="sheetY">'+year+'</b><input type="range" aria-label="Reader year" min="1880" max="2026" value="'+year+'" oninput="selectAtlasYear(+this.value)"></div>':'')}
+function barHTML(){return '<div id="pull"><button id="paneBack" onclick="paneBackStep()"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 4l-6 6 6 6"/></svg>Back</button><button id="expand" onclick="resizeSheet(!tall)">Full view</button><span aria-label="Drag reader up or down"></span><button aria-label="Close reader" onclick="hide()">'+icon('close')+'</button></div>'+(['energy','genealogy','lives','industry','automakers','parts','owners','birth'].includes(kind)?'<div id="readerTime"><b id="sheetY">'+year+'</b><input type="range" aria-label="Reader year" min="1880" max="2026" value="'+year+'" oninput="selectAtlasYear(+this.value)"></div>':'')}
 function slipAway(){
  if(panel.hidden)return
  openedByDrag=true;prev=kind;panel.hidden=true;quiet();dirty=true
@@ -66,7 +66,7 @@ function partsPanel(reset=false){
  if(reset){stop();active=former=true;setYear(2026);go(-34,30,1)}
  selected=story=-1;originMode=true;setYear(year)
  const shown=[...partsBySite.keys()].filter(i=>sites[i][5]<=year)
- refreshPane('parts',`<div class="tag">Parts production · ${year}</div><h2>Where was it made?</h2><p>Violet pins locate factories with documented component production. Check each product family for confirmed work and any limits on tracing replacement parts.</p><button class="cta" onclick="padOrigins()">Trace a brake pad</button><button class="secondary" onclick="home()">Return to vehicle plants</button>
+ refreshPane('parts',`<div class="tag">Parts production · ${year}</div><h2>Where was it made?</h2><button class="secondary" onclick="energy()">Batteries &amp; mines · 20 records →</button><p>Violet pins locate factories with documented component production. Check each product family for confirmed work and any limits on tracing replacement parts.</p><button class="cta" onclick="padOrigins()">Trace a brake pad</button><button class="secondary" onclick="home()">Return to vehicle plants</button>
  <input id="component" oninput="filterParts()" type="search" placeholder="Filter by part, brand or country" aria-label="Find a component"><small>${shown.length} sites documented by ${year}</small>
  <div id="suppliers">${shown.map(i=>menuItem(sites[i][7]+' · '+sites[i][1]+', '+sites[i][2],sites[i][8],'visit('+i+')')).join('')||'<p>Move the timeline forward to see later sites.</p>'}</div>
  <p>Dates may indicate an opening, acquisition or first documented observation. Specific products may have begun later. Some suppliers also serve vehicle makers. These pins do not establish a supply contract with any car factory.</p>`)
@@ -136,6 +136,8 @@ function openBookmark(){
  if(type==='year'&&Number.isInteger(n)&&n>=1880&&n<=2026){setYear(n);autoList(true)}
  else if(type==='site'&&Number.isInteger(n)&&sites[n])visit(n)
  else if(type==='country'&&s){try{const index=atlasCountries.findIndex(c=>foldName(c)===foldName(decodeURIComponent(s)));if(index>=0)countryPane(index)}catch{}}
+ else if(h==='batteries')energy()
+ else if(type==='battery'&&Number.isInteger(n)&&powerSites[n])energy(n)
  else if(h==='trees')trees()
  else if(type==='tree')treeBookmark(s)
  else if(h==='work'||(type==='work'&&Number.isInteger(n)&&n>=0&&n<=2))payroll(n||0)
