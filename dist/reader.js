@@ -74,7 +74,7 @@ function brandLine(a){
  const name=escapeHTML(a[0])
  const title=i>=0?`<button onclick="footprint(${i})">${name}</button>`:`<b>${name}</b>`
  const related=familyBooks.map((b,n)=>b.names.some(v=>foldName(v)===foldName(a[0]))?`<button class="atYear" onclick="openTree(${n},${year})">${escapeHTML(b.title)} · Tree ↗</button>`:'').join('')
- return `<div class="directoryRow"><div>${title}<small>${escapeHTML(a[1])} · ${spans(a)}</small>${related}</div>${ref(a[3],'Source')}</div>`
+ return `<div class="directoryRow"><div>${title}<small>${escapeHTML(a[1])} · ${spans(a)}</small>${makerNotes14.has(a)?'<small>Evidence · '+escapeHTML(makerNotes14.get(a))+'</small>':''}${related}</div>${ref(a[3],'Source')}</div>`
 }
 function autoList(reset=false){
  if(reset){stop();selected=story=-1}
@@ -200,4 +200,28 @@ function countryPane(id){
 async function shareCountry(i,b){
  const link=location.origin+location.pathname+'#country='+encodeURIComponent(atlasCountries[i])
  try{await navigator.clipboard.writeText(link);b.textContent='Copied ✓'}catch{window.prompt('Copy country link',link)}
+}
+
+const makerReview14=[["Acura",1986,1986,"1986 US introduction on March 27","https://hondanews.com/en-US/releases/release-487e523ff3f37ed5d3da7a004c34caa9-1986-acura-introduction?downloadUrl=%2Fen-US%2Freleases%2Frelease-487e523ff3f37ed5d3da7a004c34caa9%2Fdownload&la=1"],["BMW",1929,1929,"1929 BMW car debut","https://newsroom.bmwgroup.com/global/80-years-of-bmw-car-production-the-origins-of-efficientdynamics"],["Buick",1903,1904,"1904 Model B offered for sale in Flint","https://www.gm.com/heritage/collection/buick/1905-buick-model-c"],["Cadillac",1902,1902,"1902 Cadillac Automobile Company formed","https://www.gm.com/content/dam/company/no_search/heritage-archive-docs/vehicle-information-kits/cadillac/1934_Cadillac_V16_VVI.pdf#page=125"],["Chevrolet",1911,1911,"1911 incorporation on November 3","https://media.gm.com/content/dam/Media/images/Shared/Banner/Chevrolet/2011/110930_CH_CENT_Newspaper_Schweiz_RZ_low.pdf#page=3"],["Chrysler",1925,1924,"1924 Chrysler Six debut","https://www.stellantis.com/content/dam/stellantis-corporate/news/press-releases/2025/june/06-06-25/en/EN-20250606-Chrysler-Birthday.pdf#page=3"],["Dodge",1914,1914,"1914 first Dodge automobile","https://www.media.stellantis.com/br-pt/ram/press/ram-celebra-nome-que-se-tornou-sinonimo-de-picape"],["Edsel",1958,1957,"1957 public introduction on September 4. Ford announced withdrawal on November 19, 1959. The last model year was 1960","https://findingaids.thehenryford.org/xtf/data/pdf/19_AdvertisementCollection.pdf#page=42"],["Ferrari",1947,1947,"1947 first Ferrari 125 S","https://cdn.ferrari.com/cms/network/media/pdf/cos_ferrari_inizio_celebrazioni_70_anni_eng.pdf#page=1"],["Ford",1903,1903,"1903 first Model A sale","https://www.thehenryford.org/collections/explore/popular-research-topics/ford-motor-co-chronology-1903-2003"],["Genesis",2015,2015,"2015 independent brand launch","https://newsroom.genesis.com/closing-the-loop-with-circular-interior-materials/"],["Honda",1963,1963,"1963 T360 mini truck entered production","https://global.honda/en/RandD/about/history/"],["Hyundai",1967,1968,"1968 Cortina assembly at Ulsan under agreement with Ford. Hyundai dates its founding to 1967","https://www.hyundai.com/worldwide/en/footer/corporate/vehicle-history/1960/cortina"],["Infiniti",1989,1989,"1989 Q45 debut","https://www.infinitiusa.com/infiniti-news/30th-anniversary/infiniti-history-timeline.html"],["Kia",1962,1962,"1962 K-360 three-wheel truck","https://org-worldwide.kia.com/en/brand/our-brand/heritage/vehicles/k-360"],["Lamborghini",1963,1964,"1964 public presentation of the first production model, the 350 GT","https://www.lamborghini.com/en-en/history/milestones"],["Lexus",1989,1989,"1989 LS 400 introduction","https://pressroom.lexus.com/new-lexus-ls-flagship-sedan-to-debut-2017-naias/"],["Lincoln",1917,1920,"1920 debut of Lincoln automobiles","https://www.thehenryford.org/collections/explore/sets/detail/landmark-lincolns"],["Lucid",2021,2021,"2021 first customer deliveries in October","https://ir.lucidmotors.com/static-files/29c93457-2abb-4113-a90d-26d09f4fcaf5#page=11"],["Mazda",1931,1931,"1931 Mazda-GO commercial three-wheeler","https://www.mazda.com/en/about/history/mark/"],["Porsche",1948,1948,"1948 road approval for the first Porsche 356","https://newsroom.porsche.com/christophorus/en/2023/406/dossier-75-years-porsche.html"],["Rivian",2021,2021,"2021 first deliveries","https://www.sec.gov/ixviewer/ix.html?doc=%2FArchives%2Fedgar%2Fdata%2F1874178%2F000187417823000009%2Frivn-20221231.htm"],["Scion",2003,2003,"2003 brand establishment. Toyota announced the transition in 2016","https://pressroom.toyota.com/scion-transition-toyota/"],["Subaru",1958,1958,"1958 launch of the Subaru 360","https://www.subaru.co.jp/press/file/uploads/news-en/en_2016_0808_1.pdf#page=1"],["Suzuki",1955,1955,"1955 Suzulight launch","https://www.globalsuzuki.com/ir/library/annualreport/pdf/2012/2012-1.pdf#page=3"],["Tesla",2008,2008,"2008 Roadster introduction","https://www.sec.gov/Archives/edgar/data/1318605/000119312512407570/d411968d424b5.htm"],["Volvo",1927,1927,"1927 first series-built Volvo on April 14","https://www.volvocars.com/us/media/models/ov4/1927/"]]
+const makerNotes14=new Map()
+const edselMuseum='https://www.thehenryford.org/collections/explore/artifact/441027'
+for(const [name,old,first,note,url] of makerReview14){
+ const a=catalog.find(r=>r[0]===name)
+ if(!a||a[2][0][0]!==old)continue
+ a[2][0][0]=first
+ if(name==='Edsel')a[2][0][1]=1959
+ a[3]=url
+ makerNotes14.set(a,note)
+}
+function makerAudit14(){
+ const rows=makerReview14.map(([name,old,first,note,url])=>`<section><b>${escapeHTML(name)}</b><p>${escapeHTML(note)}.</p>${first!==old?`<small>Previous start ${old}${name==='Edsel'?' · Previous end 1960':''}</small>`:''}${ref(url,'Record · '+name)} ${name==='Edsel'?ref(edselMuseum,'Model year'):''}</section>`).join('')
+ const seen=new Set(),overlaps=[],duplicates=[]
+ for(const [name,country,spans] of catalog){
+ const key=name+'|'+country
+ if(seen.has(key))duplicates.push(name)
+ seen.add(key)
+ const periods=spans.slice().sort((a,b)=>a[0]-b[0])
+ if(periods.some(([y],i)=>i&&y<=(periods[i-1][1]??Infinity)))overlaps.push(name)
+ }
+ return `<details><summary>Automaker review · ${makerNotes14.size} of ${catalog.length}</summary><p>Six start dates changed. Edsel’s final year now follows the withdrawal announcement. Dates describe the event named in each entry. A reviewed start does not establish continuous production.</p><small>Directory checks · ${duplicates.length} repeated name and country pairs · ${overlaps.length} entries with overlapping periods</small><div class="chronicle">${rows}</div></details>`
 }

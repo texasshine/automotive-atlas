@@ -70,7 +70,7 @@ function coverage(){
   const ids=all.filter(test)
   return '<details><summary>'+label+' · '+ids.length+' / '+all.length+'</summary>'+outputBar('Sites covered',100*ids.length/all.length,(100*ids.length/all.length).toFixed(1)+'%', ['var(--mint)','var(--gold)','#93c8ff','#d8a5ff'][n])+ids.map(siteResult).join('')+'</details>'
  }).join('')
- show('coverage',`<div class="tag">The Mechanical Archive · v13</div><h2>Atlas dashboard</h2>${checks13()}${dashboard12()}
+ show('coverage',`<div class="tag">The Mechanical Archive · v14</div><h2>Atlas dashboard</h2>${makerAudit14()}${checks13()}${dashboard12()}
  <p>${all.length} locations in ${atlasCountries.length} countries. These counts measure the collection. A missing pin can mean a gap in our research.</p>
  <button class="cta" onclick="countriesPanel()">Explore by country</button>
  <h3>Explore the collection</h3>${menuItem('Who made it?','Parts search · Technician photos and reports','partsPanel(true)')}<h3>Other layers</h3>${menuItem('Batteries & mines',powerSites.length+' records · '+new Set(powerSites.map(a=>a[5])).size+' countries · separate map layer','energy()')}<h3>Family histories</h3>${menuItem('Family trees',familyBooks.length+' histories · '+familyTotal+' events','trees()')}
@@ -85,3 +85,4 @@ function coverage(){
  ${groups.slice(0,3).map(([label,test])=>{const ids=all.filter(i=>!test(i));return '<details><summary>'+label+' missing · '+ids.length+'</summary>'+ids.map(button).join('')+'</details>'}).join('')}
  <button class="secondary" onclick="about()">Method and sources</button>`,true)
 }
+
