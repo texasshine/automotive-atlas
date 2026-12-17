@@ -231,12 +231,12 @@ function energy(i=-1,f=-1,sliding=false){
  if(a){
  const [t,y,x,d,n,c,o,m,b,url]=a
  const trailKey=f<0&&(i===0||i===1)&&year>=2025?'Bou Azzer → Guemassa · Cobalt concentrate':f<0&&(i===6||i===7)&&year>=2024?'Balama → Vidalia · Graphite':''
- const more=i===0?btn(1,'Follow cobalt to Guemassa'):i===1?`<h3>Who bought cobalt?</h3><p>BMW signed a 2020–2025 agreement with Managem for about a fifth of its fifth-generation battery cell cobalt needs. The contract names a supplier. It leaves the individual receiving plant unconfirmed.</p>${ref(powerRefs[0],'BMW supply agreement')}<br>${ref(powerRefs[3],'Processing history')}`:i===6?btn(7,'Follow graphite to Louisiana'):i===7?btn(6,'Visit the source in Mozambique'):i===12?btn(10,'Explore AGM manufacturing'):''
+ const more=i===20?ref(cellRefs[0],'Tesla · electrode production')+button(6):i===21?ref(cellRefs[1],'Tesla · Robstown location'):i===0?btn(1,'Follow cobalt to Guemassa'):i===1?`<h3>Who bought cobalt?</h3><p>BMW signed a 2020–2025 agreement with Managem for about a fifth of its fifth-generation battery cell cobalt needs. The contract names a supplier. It leaves the individual receiving plant unconfirmed.</p>${ref(powerRefs[0],'BMW supply agreement')}<br>${ref(powerRefs[3],'Processing history')}`:i===6?btn(7,'Follow graphite to Louisiana'):i===7?btn(6,'Visit the source in Mozambique'):i===12?btn(10,'Explore AGM manufacturing'):''
  content=`<div class="tag" style="color:${inks[t]}">${i<2?(i+1)+' of 2 · ':''}${m}</div><h2>${n}</h2><strong>${o}</strong><small>${c} · ${recordLabels[i]} · ${d}</small>${trailKey?'<small style="color:#ffd079">'+trailKey+'</small>':''}<p class="narrate">${b}</p>${more}
  <button class="secondary" onclick="energy()">Explore all battery sites</button>
- <div class="refs">${ref(url,'Operator record')}${i===0?ref(powerRefs[1],'Mine to refinery'):i===10?ref(powerRefs[2],'Production timeline'):i===6?ref(powerRefs[4],'Graphite processing'):''}</div>
+ <div class="refs">${ref(url,'Source record')}${i===0?ref(powerRefs[1],'Mine to refinery'):i===10?ref(powerRefs[2],'Production timeline'):i===6?ref(powerRefs[4],'Graphite processing'):''}</div>
  <button class="secondary" onclick="copyAtlasLink('battery=${i}',this)">Copy link</button>`
- }else content=`<div class="tag">Parts · ${year}</div><h2>Batteries & mines</h2>${filters}
+ }else content=`<div class="tag">Parts · ${year}</div><h2>Batteries & mines</h2>${filters}${rows.includes(20)?btn(20,'Austin · 4680 cells'):''}
  <p>${rows.length} records through ${year}. AGM is a lead-acid design shown separately. Dates mark evidence or milestones. Nearby pins alone do not establish supply.</p>
  ${rows.length?'':'<button class="secondary" onclick="selectAtlasYear(2026)">Show all years</button>'}
  ${rows.map(j=>{const [t,,,d,n,c,o,m]=powerSites[j];return `<button class="item" onclick="energy(${j},${f})"><b style="color:${inks[t]}">${d}</b>${n} · ${c}<small>${o} · ${m} · ${recordLabels[j]}</small></button>`}).join('')}

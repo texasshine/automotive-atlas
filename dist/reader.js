@@ -131,7 +131,7 @@ function openBookmark(){
  else if(h==='trees')trees()
  else if(type==='tree')treeBookmark(s)
  else if(h==='work'||(type==='work'&&Number.isInteger(n)&&n>=0&&n<=2))payroll(n||0)
- else if(h==='coverage')coverage()
+ else if(h==='coverage'||h==='dashboard')coverage()
  else if(type==='story'&&Number.isInteger(n)&&stories[n])readStory(n)
  else if(type==='lives'||h==='lives'){
   const [slug,date]=(s||'twins').split('-'),idx=editions.findIndex(e=>e[0]===slug)
@@ -141,6 +141,7 @@ function openBookmark(){
  else if(h==='connections')connectionsList()
  else if(h==='photos')gallery()
  else if(type==='part'&&['68083202ac','68083202ab','v500'].includes(s.toLowerCase()))traceValve()
+ else if(type==='part'&&s&&/^[a-zA-Z0-9-]{4,32}$/.test(s)){partsPanel(true);$('component').value=s;filterParts();runLookup()}
  else if(h==='parts')partsPanel(true)
  else if(h==='brakes')padOrigins()
  else if(h==='impact')industry()

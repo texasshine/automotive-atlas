@@ -70,13 +70,13 @@ function coverage(){
   const ids=all.filter(test)
   return '<details><summary>'+label+' · '+ids.length+' / '+all.length+'</summary>'+outputBar('Sites covered',100*ids.length/all.length,(100*ids.length/all.length).toFixed(1)+'%', ['var(--mint)','var(--gold)','#93c8ff','#d8a5ff'][n])+ids.map(siteResult).join('')+'</details>'
  }).join('')
- show('coverage',`<div class="tag">The Mechanical Archive · v11</div><h2>Inside the Atlas</h2>
+ show('coverage',`<div class="tag">The Mechanical Archive · v12</div><h2>Atlas dashboard</h2>${dashboard12()}
  <p>${all.length} locations in ${atlasCountries.length} countries. These counts measure the collection. A missing pin can mean a gap in our research.</p>
  <button class="cta" onclick="countriesPanel()">Explore by country</button>
- <h3>New in this edition</h3>${menuItem('Who made it?','Parts search · Technician photos and reports','partsPanel(true)')}<h3>Other layers</h3>${menuItem('Batteries & mines','20 additional records · 11 countries · separate map layer','energy()')}<h3>Family histories</h3>${menuItem('Family trees',familyBooks.length+' histories · '+familyTotal+' events','trees()')}
+ <h3>Explore the collection</h3>${menuItem('Who made it?','Parts search · Technician photos and reports','partsPanel(true)')}<h3>Other layers</h3>${menuItem('Batteries & mines',powerSites.length+' records · '+new Set(powerSites.map(a=>a[5])).size+' countries · separate map layer','energy()')}<h3>Family histories</h3>${menuItem('Family trees',familyBooks.length+' histories · '+familyTotal+' events','trees()')}
  ${menuItem('After the last shift','Jobs, recovery and plant utilisation','payroll()')}
  ${menuItem('Photographic archive',photoCount+' images, including '+newFrames.length+' additions','gallery()')}
- <details><summary>${sites.length-fieldStart} new locations</summary>${all.slice(fieldStart).map(siteResult).join('')}</details>
+ <details><summary>${sites.length-fieldStart} locations from v11</summary>${all.slice(fieldStart).map(siteResult).join('')}</details>
  <h3>What’s documented?</h3><p>Open a category to see the sites. A location can appear in several categories.</p>${rows}
  ${menuItem('Automaker directory',catalog.length.toLocaleString('en-US')+' names across all years','autoList(true)')}
  ${menuItem('Mapped connections',stories.length+' stories','connectionsList()')}

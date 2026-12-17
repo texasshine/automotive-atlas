@@ -183,7 +183,9 @@ function partsPanel(reset=false){
  selected=story=-1;originMode=true;setYear(year)
  const shown=[...partsBySite.keys()].filter(i=>sites[i][5]<=year)
  refreshPane('parts',`<div class="tag">Parts · ${year}</div><h2>Who made it?</h2>
- <input id="component" type="search" aria-label="Find a part or plant" placeholder="Part #, brand, component or country" oninput="filterParts()" value="${escapeHTML(prior)}">
+ <input onkeydown="if(event.key==='Enter'){event.preventDefault();runLookup()}" id="component"  type="search" aria-label="Find a part or plant" placeholder="Part #, brand, component or country" oninput="filterParts()" value="${escapeHTML(prior)}">
+ <button class="cta" onclick="runLookup()">Look up online ↗</button>
+ <small>12 Standard PCV valves + live module lists. Try 57114-TTA-J030.</small><div id="online" aria-live="polite"></div>
  <div id="caseResult">${caseCard()}</div>
  ${contribute(prior)}
  <div id="partTrails"><button class="secondary" onclick="energy()">Batteries &amp; mines →</button><button class="secondary" onclick="padOrigins()">Trace a brake pad →</button></div>
@@ -194,6 +196,7 @@ function partsPanel(reset=false){
  filterParts()
 }
 function filterParts(){
+ $('online').dataset.token='';$('online').textContent=''
  const raw=$('component').value.trim(),q=foldName(raw).split(/\s+/),match=partMatch(raw)
  $('caseResult').hidden=!!raw&&!match
  $('partTrails').hidden=!!raw
