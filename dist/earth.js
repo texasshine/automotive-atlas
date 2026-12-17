@@ -136,7 +136,7 @@ function line(i,j,id){
  if(z<0&&h*h*(1-z*z)<1){start=true;continue}if(start)ctx.moveTo(x,y);else {ctx.lineTo(x,y);segments.push([id,px,py,x-px,y-py])}px=x;py=y;start=false}
  ctx.save();ctx.lineWidth=focus?3.5:2;ctx.strokeStyle=color;ctx.setLineDash(dash);ctx.shadowBlur=focus?9:3;ctx.shadowColor=focus?color:'#001320';ctx.stroke();ctx.restore()
 }
-const closed=a=>a[6]!=null&&a[6]<year,exists=a=>(badgeFilter>=0||originMode===isPartsSite(sites.indexOf(a)))&&(badgeFilter<0||badges[sites.indexOf(a)].includes(makes[badgeFilter]))&&a[5]<=year&&(closed(a)?former:active)
+const closed=a=>a[6]!=null&&a[6]<year,exists=a=>kind==="trace"?(a===sites[fieldStart]||a===sites[fieldStart+1]):(badgeFilter>=0||originMode===isPartsSite(sites.indexOf(a)))&&(badgeFilter<0||badges[sites.indexOf(a)].includes(makes[badgeFilter]))&&a[5]<=year&&(closed(a)?former:active)
 function draw(){
  let compact=mobile&&!short,hidden=$('panel').hidden,space=hidden?0:compact?min(H*.56,$('panel').offsetHeight+8):0
  X=W*(hidden||compact?.5:short?.68:kind==='intro'?.599:.64);Y=(H-space)*.5
@@ -155,7 +155,7 @@ function draw(){
  let priority=[...focus,selected,hover,146,150,0,69,7,5,20,47,33,103,27,25,60,6,81,11,52,55,62,57,43,74,58,28,29,50,46,99,94,21,92,8,87,15,32,63,31]
  let all=[...new Set([...priority,...points.keys()])].filter(i=>i>=0&&(exists(sites[i])||focus.includes(i)||i===selected))
  for(let i of all.reverse()){let [x,y,z]=project(points[i]);if(z<.015||x<0||x>W||y<0||y>H)continue
- let emph=focus.includes(i)||i===selected||hover===i,old=closed(sites[i]),color=isPartsSite(i)?'#df9aff':old?'#ffc17e':'#75ffe0',r=emph?6:mobile?3.4:4
+ let emph=kind==="trace"||focus.includes(i)||i===selected||hover===i,old=closed(sites[i]),color=isPartsSite(i)?'#df9aff':old?'#ffc17e':'#75ffe0',r=emph?6:mobile?3.4:4
  hit.push({x,y,i});ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.shadowColor=color;ctx.shadowBlur=emph?16:8;ctx.fillStyle=old?'#13232c':color;ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle=old?color:'#052c31';ctx.lineWidth=old?1.8:1;ctx.stroke()
  if(emph){ctx.beginPath();ctx.arc(x,y,11,0,7);ctx.strokeStyle=color;ctx.stroke()}}
  let boxes=[]

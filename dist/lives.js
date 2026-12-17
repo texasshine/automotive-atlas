@@ -59,7 +59,7 @@ function factoryLives(i=0,y,move=true){
  }
 }
 async function copyAtlasLink(hash,b){
- const url=location.origin+location.pathname+'?v=10#'+hash
+ const url=location.origin+location.pathname+'?v=11#'+hash
  try{await navigator.clipboard.writeText(url);b.textContent='Copied ✓'}catch{window.prompt('Copy Atlas link',url)}
 }
 function coverage(){
@@ -70,17 +70,17 @@ function coverage(){
   const ids=all.filter(test)
   return '<details><summary>'+label+' · '+ids.length+' / '+all.length+'</summary>'+outputBar('Sites covered',100*ids.length/all.length,(100*ids.length/all.length).toFixed(1)+'%', ['var(--mint)','var(--gold)','#93c8ff','#d8a5ff'][n])+ids.map(siteResult).join('')+'</details>'
  }).join('')
- show('coverage',`<div class="tag">The Mechanical Archive · v10</div><h2>Inside the Atlas</h2>
+ show('coverage',`<div class="tag">The Mechanical Archive · v11</div><h2>Inside the Atlas</h2>
  <p>${all.length} locations in ${atlasCountries.length} countries. These counts measure the collection. A missing pin can mean a gap in our research.</p>
  <button class="cta" onclick="countriesPanel()">Explore by country</button>
- <h3>New in this edition</h3>${menuItem('Batteries & mines','20 additional records · 11 countries · separate map layer','energy()')}<h3>Family histories</h3>${menuItem('Family trees',familyBooks.length+' histories · '+familyTotal+' events','trees()')}
+ <h3>New in this edition</h3>${menuItem('Who made it?','Parts search · Technician photos and reports','partsPanel(true)')}<h3>Other layers</h3>${menuItem('Batteries & mines','20 additional records · 11 countries · separate map layer','energy()')}<h3>Family histories</h3>${menuItem('Family trees',familyBooks.length+' histories · '+familyTotal+' events','trees()')}
  ${menuItem('After the last shift','Jobs, recovery and plant utilisation','payroll()')}
  ${menuItem('Photographic archive',photoCount+' images, including '+newFrames.length+' additions','gallery()')}
- <details><summary>${sites.length-heritageStart} new locations</summary>${all.slice(heritageStart).map(siteResult).join('')}</details>
+ <details><summary>${sites.length-fieldStart} new locations</summary>${all.slice(fieldStart).map(siteResult).join('')}</details>
  <h3>What’s documented?</h3><p>Open a category to see the sites. A location can appear in several categories.</p>${rows}
  ${menuItem('Automaker directory',catalog.length.toLocaleString('en-US')+' names across all years','autoList(true)')}
  ${menuItem('Mapped connections',stories.length+' stories','connectionsList()')}
- <div class="refs">${ref('https://github.com/texasshine/automotive-atlas/blob/main/dist/Atlas-v9-research.md','Read the v9 research notes')}</div>
+ <div class="refs">${ref('https://github.com/texasshine/automotive-atlas/blob/main/dist/Atlas-v11-research.md','Parts research notes')} ${ref('https://github.com/texasshine/automotive-atlas/blob/main/dist/Atlas-v9-research.md','Read the v9 research notes')}</div>
  <h3>Research gaps</h3>
  ${groups.slice(0,3).map(([label,test])=>{const ids=all.filter(i=>!test(i));return '<details><summary>'+label+' missing · '+ids.length+'</summary>'+ids.map(button).join('')+'</details>'}).join('')}
  <button class="secondary" onclick="about()">Method and sources</button>`,true)

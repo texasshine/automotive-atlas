@@ -62,20 +62,10 @@ function eventsHTML(i){
  if(!entry)return ''
  return '<h3>Through the years</h3><div class="chronicle">'+entry.events.map(([y,s])=>'<section><b>'+y+'</b><p class="narrate">'+escapeHTML(s)+'</p></section>').join('')+'</div><div class="refs">'+entry.links.map(([n,u])=>ref(u,escapeHTML(n))).join('')+'</div>'
 }
-function partsPanel(reset=false){
- if(reset){stop();active=former=true;setYear(2026);go(-34,30,1)}
- selected=story=-1;originMode=true;setYear(year)
- const shown=[...partsBySite.keys()].filter(i=>sites[i][5]<=year)
- refreshPane('parts',`<div class="tag">Parts production · ${year}</div><h2>Where was it made?</h2><button class="secondary" onclick="energy()">Batteries &amp; mines · 20 records →</button><p>Violet pins locate factories with documented component production. Check each product family for confirmed work and any limits on tracing replacement parts.</p><button class="cta" onclick="padOrigins()">Trace a brake pad</button><button class="secondary" onclick="home()">Return to vehicle plants</button>
- <input id="component" oninput="filterParts()" type="search" placeholder="Filter by part, brand or country" aria-label="Find a component"><small>${shown.length} sites documented by ${year}</small>
- <div id="suppliers">${shown.map(i=>menuItem(sites[i][7]+' · '+sites[i][1]+', '+sites[i][2],sites[i][8],'visit('+i+')')).join('')||'<p>Move the timeline forward to see later sites.</p>'}</div>
- <p>Dates may indicate an opening, acquisition or first documented observation. Specific products may have begun later. Some suppliers also serve vehicle makers. These pins do not establish a supply contract with any car factory.</p>`)
-}
-function filterParts(){for(let b of $('suppliers').children)b.style.display=b.innerText.toLowerCase().includes($('component').value.toLowerCase())||b.textContent.toLowerCase().includes($('component').value.toLowerCase())?'':'none'}
 function originHTML(i){
  let p=partsBySite.get(i)
  if(!p)return ''
- return `<div class="proof"><small>Production evidence</small><p>${escapeHTML(p.evidence)}</p>${ref(p.site[10],'Manufacturing source')} ${p.secondURL?' · '+ref(p.secondURL,'Additional reference'):''}<p>A brand may source from several plants. For a specific box, compare the stamped country of origin and lot code with the manufacturer’s records.</p><button class="secondary" onclick="partsPanel()">All parts factories</button></div>`
+ return `${i===fieldStart||i===fieldStart+1?caseCard():''}${contribute(sites[i][0])}<div class="proof"><small>Production evidence</small><p>${escapeHTML(p.evidence)}</p>${ref(p.site[10],'Manufacturing source')} ${p.secondURL?' · '+ref(p.secondURL,'Additional reference'):''}<p>A brand may source from several plants. For a specific box, compare the stamped country of origin and lot code with the manufacturer’s records.</p><button class="secondary" onclick="partsPanel()">All parts factories</button></div>`
 }
 const lifeAt=y=>catalog.filter(a=>a[2].some(([start,end])=>start<=y&&(!end||end>=y)))
 function spans(a){return a[2].map(([s,e])=>s+'–'+(e||'present')).join(' · ')}
@@ -150,6 +140,7 @@ function openBookmark(){
  else if(h==='countries')countriesPanel()
  else if(h==='connections')connectionsList()
  else if(h==='photos')gallery()
+ else if(type==='part'&&['68083202ac','68083202ab','v500'].includes(s.toLowerCase()))traceValve()
  else if(h==='parts')partsPanel(true)
  else if(h==='brakes')padOrigins()
  else if(h==='impact')industry()
