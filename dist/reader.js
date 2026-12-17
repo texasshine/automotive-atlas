@@ -15,7 +15,7 @@ function dragBar(){
  if(e.clientX-startX>max(66,abs(d)*1.8))return paneBackStep()
  if(d>50&&(!tall||d>innerHeight*.63)){hide();return}resizeSheet(abs(d)<10?!tall:d<0)}
 }
-function barHTML(){return '<div id="pull"><button id="paneBack" onclick="paneBackStep()"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 4l-6 6 6 6"/></svg>Back</button><button id="expand" onclick="resizeSheet(!tall)">Full view</button><span aria-label="Drag reader up or down"></span><button aria-label="Close reader" onclick="hide()">'+icon('close')+'</button></div>'+(['lives','industry','automakers','parts','owners','birth'].includes(kind)?'<div id="readerTime"><b id="sheetY">'+year+'</b><input type="range" aria-label="Reader year" min="1880" max="2026" value="'+year+'" oninput="selectAtlasYear(+this.value)"></div>':'')}
+function barHTML(){return '<div id="pull"><button id="paneBack" onclick="paneBackStep()"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 4l-6 6 6 6"/></svg>Back</button><button id="expand" onclick="resizeSheet(!tall)">Full view</button><span aria-label="Drag reader up or down"></span><button aria-label="Close reader" onclick="hide()">'+icon('close')+'</button></div>'+(['genealogy','lives','industry','automakers','parts','owners','birth'].includes(kind)?'<div id="readerTime"><b id="sheetY">'+year+'</b><input type="range" aria-label="Reader year" min="1880" max="2026" value="'+year+'" oninput="selectAtlasYear(+this.value)"></div>':'')}
 function slipAway(){
  if(panel.hidden)return
  openedByDrag=true;prev=kind;panel.hidden=true;quiet();dirty=true
@@ -34,17 +34,29 @@ function refreshPane(mode,html){
  }else show(mode,html,true)
 }
 function selectAtlasYear(y){stop();slide(y)}
-function asset(i,expanded=false){
- let item=photos[i];if(!item)return ''
- let [title,src,by,lic,url,caption]=item
- return `<figure><button aria-label="View photograph" onclick="openPhoto(${i})"><img src="images/${i}.jpg" alt="${escapeHTML(caption)}" loading="lazy"></button><figcaption>${escapeHTML(caption)}<details><summary>Credit &amp; source</summary>${ref(src,escapeHTML(title))} · ${escapeHTML(by)} · ${url?ref(url,escapeHTML(lic)):escapeHTML(lic)} · Resized for the atlas.</details></figcaption></figure>`
+function frameNav(i,n,full){
+ const count=photoSets.get(i).length
+ const next=k=>full?`openPhoto(${i},${k})`:`this.closest('figure').outerHTML=asset(${i},${k})`
+ return count<2?'':`<div class="frameNav"><button aria-label="Previous image" ${n?`onclick="${next(n-1)}"`:'disabled'}>‹</button><span>${n+1} / ${count}</span><button aria-label="Next image" ${n<count-1?`onclick="${next(n+1)}"`:'disabled'}>›</button></div>`
 }
-function openPhoto(i){
- const [title,src,by,lic,url,caption]=photos[i],d=$('photoViewer')
- d.innerHTML=`<button class="close" aria-label="Close image" onclick="$('photoViewer').close()">${icon('close')}</button><img alt="${escapeHTML(caption)}" src="images/${i}.jpg"><p>${escapeHTML(caption)}<br>${escapeHTML(by)} · ${url?ref(url,escapeHTML(lic)):escapeHTML(lic)} · ${ref(src,'Original file')}</p>`
- d.showModal()
+function asset(i,n=0){
+ const item=photoSets.get(i)?.[n];if(!item)return ''
+ const [title,src,by,lic,url,caption,path]=item
+ return `<figure><button aria-label="View image · ${escapeHTML(caption)}" onclick="openPhoto(${i},${n})"><img src="${path||'images/'+i+'.jpg'}" alt="${escapeHTML(caption)}" loading="lazy" decoding="async"></button>
+ ${frameNav(i,n,false)}
+ <figcaption>${escapeHTML(caption)}<details><summary>Credit &amp; source</summary>${ref(src,escapeHTML(title))} · ${escapeHTML(by)} · ${url?ref(url,escapeHTML(lic)):escapeHTML(lic)}${path?'':' · Resized for the Atlas.'}</details></figcaption></figure>`
 }
-function gallery(){stop();selected=story=-1;show('gallery','<div class="tag">Photographic archive</div><h2>From the factory floor</h2><p>Open a photograph for the full frame, or visit the site behind it.</p>'+[113,1,72,...Object.keys(photos).map(Number).filter(n=>![113,1,72].includes(n))].filter(i=>photos[i]).map(i=>'<section>'+asset(i)+button(i)+'</section>').join(''),true)}
+function openPhoto(i,n=0){
+ const [title,src,by,lic,url,caption,path]=photoSets.get(i)[n],d=$('photoViewer')
+ d.innerHTML=`<button class="close" aria-label="Close image" onclick="$('photoViewer').close()">×</button><img alt="${escapeHTML(caption)}" src="${path||'images/'+i+'.jpg'}">${frameNav(i,n,true)}<p>${escapeHTML(caption)}<br>${escapeHTML(by)} · ${url?ref(url,escapeHTML(lic)):escapeHTML(lic)} · ${ref(src,'Original file')}</p>`
+ if(!d.open)d.showModal()
+}
+function gallery(){
+ stop();selected=story=-1
+ const ids=new Set([205,79,116,117,121,84,210,113,1,...photoSets.keys()])
+ show('gallery',`<div class="tag">Photographic archive</div><h2>From the factory floor</h2><p>${photoCount} images across ${photoSets.size} sites. Use the arrows to compare views, or tap a picture to open the full frame.</p>`+[...ids].map(i=>'<section>'+asset(i)+button(i)+'</section>').join(''),true)
+}
+
 function eventsHTML(i){
  let entry=historyNotes[i]
  if(!entry)return ''
@@ -67,14 +79,20 @@ function originHTML(i){
 }
 const lifeAt=y=>catalog.filter(a=>a[2].some(([start,end])=>start<=y&&(!end||end>=y)))
 function spans(a){return a[2].map(([s,e])=>s+'–'+(e||'present')).join(' · ')}
-function brandLine(a){let i=makes.findIndex(m=>m.toLowerCase()===a[0].toLowerCase());return '<div class="directoryRow"><div>'+(i>=0?'<button onclick="footprint('+i+')">'+escapeHTML(a[0])+'</button>':'<b>'+escapeHTML(a[0])+'</b>')+'<small>'+escapeHTML(a[1])+' · '+spans(a)+'</small></div>'+ref(a[3],'Source')+'</div>'}
+function brandLine(a){
+ const i=makes.findIndex(m=>m.toLowerCase()===a[0].toLowerCase())
+ const name=escapeHTML(a[0])
+ const title=i>=0?`<button onclick="footprint(${i})">${name}</button>`:`<b>${name}</b>`
+ const related=familyBooks.map((b,n)=>b.names.some(v=>foldName(v)===foldName(a[0]))?`<button class="atYear" onclick="openTree(${n},${year})">${escapeHTML(b.title)} · Tree ↗</button>`:'').join('')
+ return `<div class="directoryRow"><div>${title}<small>${escapeHTML(a[1])} · ${spans(a)}</small>${related}</div>${ref(a[3],'Source')}</div>`
+}
 function autoList(reset=false){
  if(reset){stop();selected=story=-1}
  let roster=lifeAt(year),start=roster.filter(a=>a[2].some(r=>r[0]===year)),end=roster.filter(a=>a[2].some(r=>r[1]===year)),choices=shares.filter(t=>t.year===year),item=choices.find(t=>t.market===sortMarket)||choices[0]
  let available=[...new Set(shares.map(t=>t.year))].sort((a,b)=>b-a)
  let older=available.find(y=>y<year),later=available.filter(y=>y>year).at(-1)
  let panelText=`<div class="tag">Automakers · ${year}</div><h2>${roster.length} recorded names</h2>
- <button class="secondary" onclick="countriesPanel()">Explore countries &amp; models</button><p>Slide the year to watch marques enter and leave the directory. Counts mix companies and badges. Years may reflect formation, production or brand use. This is a curated directory.</p>
+ <button class="secondary" onclick="trees()">Family trees</button> <button class="secondary" onclick="countriesPanel()">Countries &amp; models</button><p>Slide the year to watch marques enter and leave the directory. Counts mix companies and badges. Years may reflect formation, production or brand use. This is a curated directory.</p>
  <div class="row"><button class="secondary" onclick="selectAtlasYear(${year-1})" ${year===1880?'disabled':''}>Previous year</button><button class="secondary" onclick="selectAtlasYear(${year+1})" ${year===2026?'disabled':''}>Next year</button></div>
  <button class="secondary" onclick="yearCard()">Share this year</button>
  <div class="entries">${start.length?'<p><b>First recorded</b> '+start.map(a=>escapeHTML(a[0])).join(', ')+'</p>':''}${end.length?'<p><b>Last recorded</b> '+end.map(a=>escapeHTML(a[0])).join(', ')+'</p>':''}</div>
@@ -118,6 +136,9 @@ function openBookmark(){
  if(type==='year'&&Number.isInteger(n)&&n>=1880&&n<=2026){setYear(n);autoList(true)}
  else if(type==='site'&&Number.isInteger(n)&&sites[n])visit(n)
  else if(type==='country'&&s){try{const index=atlasCountries.findIndex(c=>foldName(c)===foldName(decodeURIComponent(s)));if(index>=0)countryPane(index)}catch{}}
+ else if(h==='trees')trees()
+ else if(type==='tree')treeBookmark(s)
+ else if(h==='work'||(type==='work'&&Number.isInteger(n)&&n>=0&&n<=2))payroll(n||0)
  else if(h==='coverage')coverage()
  else if(type==='story'&&Number.isInteger(n)&&stories[n])readStory(n)
  else if(type==='lives'||h==='lives'){

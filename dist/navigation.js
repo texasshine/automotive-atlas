@@ -16,7 +16,7 @@ function enterPane(mode){
  clearRoute()
  if(mode!=='connections')routeFilter=-1
  if(mode==='intro')trail.length=0
- else if(pendingPane&&(mode!==kind||['archive','story','factory','maker','nation','lives'].includes(mode))){
+ else if(pendingPane&&(mode!==kind||['archive','story','factory','maker','nation','lives','genealogy'].includes(mode))){
  trail.push(pendingPane)
  if(trail.length>32)trail.shift()
  }
@@ -51,20 +51,21 @@ document.addEventListener('touchend',e=>{
 const groups=[
  ['Trade','#ffc45e',[]],['Partnerships','#51f4d2',[9,4]],['Ownership','#ff87ac',[3,3]],
  ['Production','#c6a0ff',[11,3,2,3]],['People & ideas','#70c5ff',[5,3]]]
-const category=[0,1,3,2,3,4,1,1,0,3,3,3,1,2,2,4,4,2,1,4,4,3,4,3,1,...dispatchCategories]
+const category=[0,1,3,2,3,4,1,1,0,3,3,3,1,2,2,4,4,2,1,4,4,3,4,3,1,...dispatchCategories,...lineageRoutes]
 function swatch(g){
  const [name,color,dash]=groups[g]
  return '<svg width="26" height="12" viewBox="0 0 26 12" aria-hidden="true"><path d="M1 9 Q13 -2 25 9" stroke="'+color+'" fill="none" stroke-width="2.5" stroke-dasharray="'+(dash.join(' ')||'none')+'"/></svg>'+name
 }
 function routeTag(i){
  const [type,,y,a,b]=stories[i],g=category[i]
- return '<div class="routeTag" style="color:'+groups[g][1]+'">'+swatch(g)+' · '+y+'</div><small>'+sites[a][1]+' ↔ '+sites[b][1]+' · '+type+'</small>'
+ const locationField=sites[a][1]===sites[b][1]?0:1
+ return '<div class="routeTag" style="color:'+groups[g][1]+'">'+swatch(g)+' · '+y+'</div><small>'+sites[a][locationField]+' ↔ '+sites[b][locationField]+' · '+type+'</small>'
 }
 function connectionsList(filter=-1){
  if(!Number.isInteger(filter))filter=-1
  stop();story=selected=-1;links=true;routeFilter=filter;setYear(2026)
  let rows=stories.filter((s,i)=>filter<0||category[i]===filter)
- show('connections','<div class="tag">Across borders</div><h2>Connections</h2><p>Tap a line for its story. Each color links two places through a shared history. Only trade stories describe exports.</p><div class="keys">'+[-1,0,1,2,3,4].map(g=>'<button aria-pressed="'+(filter===g)+'" style="--ink:'+(g<0?'white':groups[g][1])+'" onclick="connectionsList('+g+')">'+(g<0?'All '+stories.length:swatch(g))+'</button>').join('')+'</div><button class="secondary" onclick="owners(2021)">Who owns the badges?</button>'+rows.map(storyButton).join(''),true)
+ show('connections','<div class="tag">Across borders</div><h2>Connections</h2><p>Tap a line for its story. Each color links two places through a shared history. Only trade stories describe exports.</p><div class="keys">'+[-1,0,1,2,3,4].map(g=>'<button aria-pressed="'+(filter===g)+'" style="--ink:'+(g<0?'white':groups[g][1])+'" onclick="connectionsList('+g+')">'+(g<0?'All '+stories.length:swatch(g))+'</button>').join('')+'</div><button class="secondary" onclick="trees()">Family trees</button> <button class="secondary" onclick="owners(2021)">Who owns the badges?</button>'+rows.map(storyButton).join(''),true)
  if(filter<0)go(-36,30,1)
  else {let [,,,a,b]=rows[0],v=points[a].map((x,k)=>x+points[b][k]);go(Math.atan2(v[0],v[2])/rad,Math.asin(v[1]/Math.hypot(...v))/rad,1)}
 }

@@ -16,12 +16,14 @@ function listen(btn){
 const listenButton=()=>('speechSynthesis'in window?'<button class="secondary" onclick="listen(this)">Listen</button>':'')
 function openArchive(){
  stop();story=selected=trip=-1;show('archive',`<div class="tag">The Mechanical Archive</div><h2>Choose a rabbit hole</h2>
+ ${menuItem('Family trees',familyBooks.length+' histories · '+familyTotal+' turning points','trees()')}
+ ${menuItem('After the last shift','What happened to the jobs?','payroll()')}
  <button class="feature" onclick="vanished()"><img src="coupe.svg" alt=""><span>Last off the line<small>18 marque stories</small></span></button>
  <div class="row"><button class="secondary" onclick="passport()">My passport · ${seen.size}</button><button class="secondary" onclick="randomSite()">Surprise me</button></div>
  ${menuItem('Factory lives','Compare two factories through time.','factoryLives()')}
  ${menuItem('Inside the Atlas','New locations, records and research gaps.','coverage()')}
  ${menuItem('Countries & models',atlasCountries.length+' countries · Visit New Zealand and beyond','countriesPanel()')}
- ${menuItem('Factory photographs','Explore the archive in pictures.','gallery()')}
+ ${menuItem('Factory photographs',photoCount+' images · View the collection.','gallery()')}
  ${menuItem('Automakers by year','Active names and published market shares.','autoList(true)')}
  ${menuItem('Aftermarket origins','Trace components to their production site.','partsPanel(true)')}
  ${menuItem('Manufacturer index','Trace a badge across factories and continents.','makers()')}
@@ -101,6 +103,7 @@ function profile(i,rel,other){
  return `${tripBar()}<div class="tag">${isPartsSite(i)?'Parts · Documented from '+a[5]:b?'Last off the line · '+b.marque:closed(a)?'Former chapter · '+year:i>=expansionStart?'Recorded from '+a[5]:'In production · '+year}</div>
  <h2>${b?b.headline:a[0]}</h2><small>${a[1]} · ${a[2]}</small>
  <button class="secondary" onclick="countryPane(${atlasCountries.indexOf(a[2])})">Explore ${a[2]} ↗</button>
+ ${treeLinks(i)}
  ${asset(i)}<div class="row">${listenButton()}<button class="secondary" onclick="fav(${i},this)" aria-pressed="${saved.has(i)}">${saved.has(i)?'Saved ✓':'Save site'}</button><button class="secondary" onclick="shareCard()">Share</button><button class="secondary" onclick="copyAtlasLink('site=${i}',this)">Copy link</button></div>
  ${info.map(p=>'<p class="narrate">'+p+'</p>').join('')}
  ${editions.map(([slug,title,r],j)=>stories[r].slice(3,5).includes(i)?menuItem(title,'Factory lives · Compare through time','factoryLives('+j+')'):'').join('')}
@@ -121,7 +124,7 @@ const makes=[...new Set(badges.flat())].sort((a,b)=>a.localeCompare(b,'en'))
 let badgeFilter=-1
 function makers(){
  stop();selected=story=-1;setYear(2026)
- show('archive',`<div class="tag">Across all eras</div><h2>Manufacturer index</h2><p>${makes.length} names, including parent companies and individual badges. Pick one to isolate its sites on the globe.</p><input type="search" id="brandQuery" aria-label="Find a manufacturer" placeholder="Find a manufacturer"><div id="matches"></div>`,true)
+ show('archive',`<div class="tag">Across all eras</div><h2>Manufacturer index</h2><button class="secondary" onclick="trees()">Browse family trees</button><p>${makes.length} names, including parent companies and individual badges. Pick one to isolate its sites on the globe.</p><input type="search" id="brandQuery" aria-label="Find a manufacturer" placeholder="Find a manufacturer"><div id="matches"></div>`,true)
  function list(){
  let fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
  $('matches').innerHTML=makes.map((m,i)=>{let n=badges.filter(b=>b.includes(m)).length
@@ -133,7 +136,7 @@ function footprint(idx){
  let name=makes[idx],ids=badges.map((b,i)=>i).filter(i=>badges[i].includes(name)).sort((a,b)=>sites[a][5]-sites[b][5]),partners=[...new Set(ids.flatMap(i=>badges[i]))].filter(b=>b!==name),n=new Set(ids.map(i=>sites[i][2])).size
  let a=sites[ids[0]]
  show('maker',`<div class="tag">Across all eras</div><h2>${name}</h2><small>${ids.length} ${ids.length===1?'site':'sites'} · ${n} ${n===1?'country':'countries'}</small>
- <p>Only sites associated with ${name} appear on the globe. Dates describe each site’s full history, including other owners.</p>
+ ${treeLinks(name,'make')}<p>Only sites associated with ${name} appear on the globe. Dates describe each site’s full history, including other owners.</p>
  <div class="row"><button class="secondary" onclick="makers()">All manufacturers</button><button class="secondary" onclick="home()">Clear map filter</button></div>
  ${partners.length?'<h3>Other names at these sites</h3><div class="pills">'+partners.map(p=>'<button onclick="footprint('+makes.indexOf(p)+')">'+p+'</button>').join('')+'</div>':''}
  <h3>Factories</h3>${ids.map(button).join('')}`,true)
