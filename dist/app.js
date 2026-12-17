@@ -15,7 +15,7 @@ function show(mode,html,wide=false){enterPane(mode);hover=-1;openedByDrag=false;
  kind=mode;panel.hidden=false;panel.className=wide?'wide':mode
  panel.innerHTML=(mode==='intro'?'<button class="close" aria-label="Close panel" onclick="hide()">'+icon('close')+'</button>'+'':barHTML())+'<div class="pad">'+html+'</div>'
  backLabel();dragBar();resizeSheet(tall);panel.scrollTop=0;dirty=true
- for(let id of ['globe','industry','connections','archive','parts'])$(id).classList.toggle('on',id===(originMode||mode==='energy'?'parts':['archive','coverage','lives','countries','nation','engine','birth','maker','gallery','automakers'].includes(mode)?'archive':['work','industry'].includes(mode)?'industry':['trees','genealogy','connections','story','owners','crossing'].includes(mode)?'connections':'globe'))
+ for(let id of ['globe','industry','connections','archive','parts'])$(id).classList.toggle('on',id===(originMode||mode==='energy'?'parts':['archive','states','coverage','lives','countries','nation','engine','birth','maker','gallery','automakers'].includes(mode)?'archive':['work','industry'].includes(mode)?'industry':['trees','genealogy','connections','story','owners','crossing'].includes(mode)?'connections':'globe'))
 }
 function hide(){openedByDrag=false;resizeSheet(false);quiet();if(kind==='birth'){former=links=true;setYear(year)}if(kind==='maker'){badgeFilter=-1;setYear(year)}if(panel.hidden)return;prev=kind;panel.hidden=true;dirty=true}
 const summary=(sites.length-parts.length)+' sites · '+parts.length+' parts plants'
@@ -25,7 +25,7 @@ function intro(){
 
 }
 function home(){stop();active=former=links=labels=true;setYear(2026);intro();go(-36,30,1)}
-function button(i){let a=sites[i];return '<button class="item" onclick="visit('+i+')">'+a[0]+'<small>'+a[1]+', '+a[2]+' · '+a[5]+'–'+(a[6]||'present')+'</small></button>'}
+function button(i){let a=sites[i];return '<button class="item" onclick="visit('+i+')">'+a[0]+'<small>'+a[1]+', '+a[2]+' · '+a[5]+(a[6]?'–'+a[6]:' · no end recorded')+'</small></button>'}
 function storyButton(s){let i=stories.indexOf(s);return '<button class="item routeItem" onclick="readStory('+i+')">'+routeTag(i)+'<strong>'+s[1]+'</strong></button>'}
 function visit(i,inTour=false){
  i=Number(i);if(!inTour)trip=-1;active=former=true;mark(i);originMode=isPartsSite(i);setYear(year);

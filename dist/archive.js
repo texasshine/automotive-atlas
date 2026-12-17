@@ -15,7 +15,7 @@ function listen(btn){
 }
 const listenButton=()=>('speechSynthesis'in window?'<button class="secondary" onclick="listen(this)">Listen</button>':'')
 function openArchive(){
- stop();story=selected=trip=-1;show('archive',`<div class="tag">The Mechanical Archive</div><h2>Choose a rabbit hole</h2><div class="refs"><a href="library.html">Field guide ↗</a></div><button class="secondary" onclick="stateDesk()">US plants by state</button>
+ stop();story=selected=trip=-1;show('archive',`<div class="tag">The Mechanical Archive</div><h2>Choose a rabbit hole</h2><div class="refs"><a href="library.html">Field guide ↗</a></div><button class="secondary" onclick="stateDesk()">US census · 50 states</button>
  ${menuItem('Family trees',familyBooks.length+' histories · '+familyTotal+' turning points','trees()')}
  ${menuItem('After the last shift','What happened to the jobs?','payroll()')}
  <button class="feature" onclick="vanished()"><img src="coupe.svg" alt=""><span>Last off the line<small>18 marque stories</small></span></button>
@@ -107,7 +107,7 @@ function profile(i,rel,other){
  ${asset(i)}<div class="row">${listenButton()}<button class="secondary" onclick="fav(${i},this)" aria-pressed="${saved.has(i)}">${saved.has(i)?'Saved ✓':'Save site'}</button><button class="secondary" onclick="shareCard()">Share</button><button class="secondary" onclick="copyAtlasLink('site=${i}',this)">Copy link</button></div>
  ${info.map(p=>'<p class="narrate">'+p+'</p>').join('')}
  ${editions.map(([slug,title,r],j)=>stories[r].slice(3,5).includes(i)?menuItem(title,'Factory lives · Compare through time','factoryLives('+j+')'):'').join('')}
- ${originHTML(i)}${eventsHTML(i)}
+ ${originHTML(i)}${propertyHTML16(i)}
  ${b?'<button class="cta" onclick="visit('+next+')">Next marque · '+lost[next].marque+'</button><button class="secondary" onclick="vanished()">All marque stories</button><h3>'+a[0]+'</h3><p class="narrate">'+a[9]+'</p>':''}
  <div class="facts"><small>${isPartsSite(i)?"Documented from":"Recorded chapter"}</small><p>${a[5]}${isPartsSite(i)?"":a[6]?"–"+a[6]:i>=expansionStart?" · no end recorded":"–present"}</p><small>Brands through time</small><div class="pills">${badges[i].map(m=>'<button onclick="footprint('+makes.indexOf(m)+')">'+m+'</button>').join('')}</div><small>Selected production</small><p>${a[8]}</p></div>
  ${rel.length?'<h3>Connections</h3>'+rel.map(storyButton).join(''):''}
