@@ -15,13 +15,13 @@ function show(mode,html,wide=false){enterPane(mode);hover=-1;openedByDrag=false;
  kind=mode;panel.hidden=false;panel.className=wide?'wide':mode
  panel.innerHTML=(mode==='intro'?'<button class="close" aria-label="Close panel" onclick="hide()">'+icon('close')+'</button>'+'':barHTML())+'<div class="pad">'+html+'</div>'
  backLabel();dragBar();resizeSheet(tall);panel.scrollTop=0;dirty=true
- for(let id of ['globe','industry','connections','archive','parts'])$(id).classList.toggle('on',id===(originMode||mode==='energy'?'parts':['archive','states','coverage','lives','countries','nation','engine','birth','maker','gallery','automakers'].includes(mode)?'archive':['work','industry'].includes(mode)?'industry':['trees','genealogy','connections','story','owners','crossing'].includes(mode)?'connections':'globe'))
+ for(let id of ['globe','industry','connections','archive','parts'])$(id).classList.toggle('on',id===(originMode||mode==='energy'||mode==='carReport'||mode==='carStart'?'parts':['archive','states','coverage','lives','countries','nation','engine','birth','maker','gallery','automakers'].includes(mode)?'archive':['work','industry'].includes(mode)?'industry':['trees','genealogy','connections','story','owners','crossing'].includes(mode)?'connections':'globe'))
 }
 function hide(){openedByDrag=false;resizeSheet(false);quiet();if(kind==='birth'){former=links=true;setYear(year)}if(kind==='maker'){badgeFilter=-1;setYear(year)}if(panel.hidden)return;prev=kind;panel.hidden=true;dirty=true}
 const summary=(sites.length-parts.length)+' sites · '+parts.length+' parts plants'
 function intro(){
  selected=story=-1
- show('intro',`<div class="tag">Japan → California · 1984</div><h1>Why did GM turn to Toyota?</h1><p>Follow workers from a shuttered California factory to a Toyota plant in Japan.</p><div class="row primary"><button class="cta" onclick="readStory(1)">Follow GM →</button><button class="secondary" onclick="hide()">Explore freely</button></div>`)
+ show('intro',`<div class="tag">Japan → California · 1984</div><h1>Why did GM turn to Toyota?</h1><p>Follow workers from a shuttered California factory to a Toyota plant in Japan.</p><div class="row primary"><button class="cta" onclick="readStory(1)">Follow GM →</button><button class="secondary" onclick="hide()">Explore freely</button></div><button class="cpEntry" onclick="CarAtlas.start()">Where was my car made? →</button>`)
 
 }
 function home(){stop();active=former=links=labels=true;setYear(2026);intro();go(-36,30,1)}

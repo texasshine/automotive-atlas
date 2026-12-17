@@ -164,6 +164,7 @@ function draw(){
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H)
  if(gridVisible)drawGrid()
  ctx.beginPath();ctx.arc(X,Y,R,0,PI*2);ctx.lineWidth=1;ctx.strokeStyle='#8ae7fcad';ctx.stroke()
+ if(kind==='carReport'&&!hidden){hit=[];segments=[];CarAtlas.draw();return}
  if(kind==='energy'){hit=[];segments=[];drawEnergy();return}
  let focus=story<0?[]:stories[story].slice(3,5)
  segments=[]

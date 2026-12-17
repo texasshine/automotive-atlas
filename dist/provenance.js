@@ -182,7 +182,7 @@ function partsPanel(reset=false){
  if(reset){stop();active=former=true;setYear(2026);go(-36,30,1)}
  selected=story=-1;originMode=true;setYear(year)
  const shown=[...partsBySite.keys()].filter(i=>sites[i][5]<=year)
- refreshPane('parts',`<div class="tag">Parts · ${year}</div><h2>Who made it?</h2>
+ refreshPane('parts',`<div class="tag">Parts · ${year}</div><h2>Who made it?</h2><button class="cpEntry" onclick="CarAtlas.start()">Where was my car made? →</button><br>
  <button class="secondary" onclick="bench13()">Browse mechanical parts</button> <button class="secondary" onclick="log13()">Field reports</button>
  <input onkeydown="if(event.key==='Enter'){event.preventDefault();runLookup()}" id="component"  type="search" aria-label="Find a part or plant" placeholder="Part #, brand, component or country" oninput="filterParts()" value="${escapeHTML(prior)}">
  <button class="cta" onclick="runLookup()">Experimental online lookup ↗</button>

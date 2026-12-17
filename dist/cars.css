@@ -1,0 +1,12 @@
+.cp{--blue:#86c8ff}.cpgrid{display:grid;grid-template-columns:1fr 1.5fr;gap:12px}.cp label{display:block;font-size:13px;color:var(--mut);margin-bottom:10px}
+.cp select{display:block;width:100%;background:#10262f;border:1px solid #35545f;border-radius:10px;color:white;min-height:46px;font-size:16px;padding:8px;margin-top:5px}
+#panel .cp h2{font-size:clamp(25px,4vw,36px);margin:10px 0}
+#panel .cpFact{font-size:16px;line-height:1.42;color:#d2e3e7;margin:8px 0 14px}
+#panel .cpRow{display:flex;width:100%;text-align:left;justify-content:space-between;gap:10px;padding:10px 9px;margin:4px 0;background:#ffffff06;border-left:3px solid var(--tone);border-radius:3px 9px 9px 3px;font-size:14px;min-height:51px}
+#panel .cpRow[aria-pressed=true],#panel .cpRow:hover{background:#ffffff12}
+#panel .cpRow small{display:block;color:var(--tone);font-size:11px;margin-top:3px;letter-spacing:.02em}
+.cpRow b{text-align:right;max-width:55%;font-weight:600}.cpMeter{margin:18px 0 7px;display:flex;justify-content:space-between;font-size:14px;gap:8px}.cpMeter b{color:var(--blue)}.cpTrack{height:6px;border-radius:6px;background:#29414e;margin-bottom:6px}.cpTrack i{display:block;background:var(--blue);border-radius:6px;height:100%}
+#panel .cp>small,#cpStatus{font-size:12px;line-height:1.4;color:#adc6cd}#panel .cp .row{margin:12px 0 5px;display:flex;gap:7px}#panel .cp .row button{flex:1;margin:0;font-size:14px;padding:8px 4px;min-height:44px}
+#panel .cp .refs{display:grid;gap:12px}#panel .cp summary{color:#b8d6dd}#panel .cpEntry{color:var(--mint);min-height:38px;margin-top:5px;font-size:14px;font-weight:bold}
+#panel.intro .cpEntry{margin-top:4px}#panel.intro{max-height:48%}
+@media(max-width:700px){#panel.intro .pad{padding-block:10px}#panel.intro h1{margin:5px 0 9px}#panel.intro .cpEntry{min-height:33px}}

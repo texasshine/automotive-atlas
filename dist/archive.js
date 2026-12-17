@@ -15,11 +15,11 @@ function listen(btn){
 }
 const listenButton=()=>('speechSynthesis'in window?'<button class="secondary" onclick="listen(this)">Listen</button>':'')
 function openArchive(){
- stop();story=selected=trip=-1;show('archive',`<div class="tag">The Mechanical Archive</div><h2>Choose a rabbit hole</h2><div class="refs"><a href="library.html">Field guide ↗</a></div><button class="secondary" onclick="stateDesk()">US census · 50 states</button>
+ stop();story=selected=trip=-1;show('archive',`<div class="tag">The Mechanical Archive</div><h2>Choose a rabbit hole</h2><button class="cpEntry" onclick="CarAtlas.start()">Where was my car made? →</button><div class="refs"><a href="library.html">Field guide ↗</a></div><button class="secondary" onclick="stateDesk()">US census · 50 states</button>
  ${menuItem('Family trees',familyBooks.length+' histories · '+familyTotal+' turning points','trees()')}
  ${menuItem('After the last shift','What happened to the jobs?','payroll()')}
  <button class="feature" onclick="vanished()"><img src="coupe.svg" alt=""><span>Last off the line<small>18 marque stories</small></span></button>
- <div class="row"><button class="secondary" onclick="passport()">My passport · ${seen.size}</button><button class="secondary" onclick="randomSite()">Surprise me</button></div>
+ <div class="row"><button class="secondary" onclick="passport()">Visited sites · ${seen.size}</button><button class="secondary" onclick="randomSite()">Surprise me</button></div>
  ${menuItem('Factory lives','Compare two factories through time.','factoryLives()')}
  ${menuItem('Atlas dashboard','New locations, records and research gaps.','coverage()')}
  ${menuItem('Countries & models',atlasCountries.length+' countries · Visit New Zealand and beyond','countriesPanel()')}
@@ -115,7 +115,7 @@ function profile(i,rel,other){
  ${relatives(i)}${near?'<details><summary>Nearby sites</summary>'+near+'</details>':''}
  ${i>=228?`<div class="refs"><a href="site-${i}.html">Factory page ↗</a></div>`:""}<h3>Research desk</h3><p>${ref(a[10],'Site history')} ${b?' · '+ref(b.source,'Marque history'):''} ${i===1?' · '+ref('https://www.detroithistorical.org/learn/online-research/encyclopedia-of-detroit/packard-motor-car-company','Detroit Historical Society'):''}</p>
  <p>${ref('https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search='+q,'Search archival images')} · ${ref('https://www.openstreetmap.org/?mlat='+a[3]+'&mlon='+a[4]+'#map=14/'+a[3]+'/'+a[4],'Approximate location')}</p>
- <button class="secondary" onclick="passport()">My passport · ${seen.size} ${seen.size===1?'visit':'visits'}</button>
+ <button class="secondary" onclick="passport()">Visited sites · ${seen.size} ${seen.size===1?'visit':'visits'}</button>
  <div class="row"><button class="secondary" onclick="randomSite()">Surprise me</button><button class="secondary" onclick="browse()">All sites</button></div>`
 }
 const cleanBrand=b=>({'Ford Canada':'Ford','Volvo Cars':'Volvo','Tucker Corporation':'Tucker','DeLorean Motor Company':'DeLorean','Panhard & Levassor':'Panhard'}[b]||b)

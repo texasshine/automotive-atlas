@@ -123,7 +123,7 @@ function padOrigins(){
 }
 function openBookmark(){
  let h=location.hash.slice(1),[type,s]=h.split('='),n=Number(s)
- if(type==='year'&&Number.isInteger(n)&&n>=1880&&n<=2026){setYear(n);autoList(true)}
+ if(type==='car')CarAtlas.open(s);else if(type==='year'&&Number.isInteger(n)&&n>=1880&&n<=2026){setYear(n);autoList(true)}
  else if(type==='site'&&Number.isInteger(n)&&sites[n])visit(n)
  else if(type==='country'&&s){try{const index=atlasCountries.findIndex(c=>foldName(c)===foldName(decodeURIComponent(s)));if(index>=0)countryPane(index)}catch{}}
  else if(h==='batteries')energy()
