@@ -18,6 +18,8 @@ function openArchive(){
  stop();story=selected=trip=-1;show('archive',`<div class="tag">The Mechanical Archive</div><h2>Choose a rabbit hole</h2>
  <button class="feature" onclick="vanished()"><img src="coupe.svg" alt=""><span>Last off the line<small>18 marque stories</small></span></button>
  <div class="row"><button class="secondary" onclick="passport()">My passport · ${seen.size}</button><button class="secondary" onclick="randomSite()">Surprise me</button></div>
+ ${menuItem('Factory lives','Compare two factories through time.','factoryLives()')}
+ ${menuItem('Inside the Atlas','New locations, records and research gaps.','coverage()')}
  ${menuItem('Countries & models',atlasCountries.length+' countries · Visit New Zealand and beyond','countriesPanel()')}
  ${menuItem('Factory photographs','Explore the archive in pictures.','gallery()')}
  ${menuItem('Automakers by year','Active names and published market shares.','autoList(true)')}
@@ -96,11 +98,12 @@ function profile(i,rel,other){
  let a=sites[i],b=lost[i],near=other.map(([j])=>button(j)).join(''),same=Object.keys(lost).sort((a,b)=>lost[a].marque.localeCompare(lost[b].marque)),next=same[(same.indexOf(String(i))+1)%same.length]
  let info=b?[b.person,b.detail,b.ending]:[a[9]]
  let q=encodeURIComponent(a[0]+' '+a[1])
- return `${tripBar()}<div class="tag">${isPartsSite(i)?'Aftermarket · Documented from '+a[5]:b?'Last off the line · '+b.marque:closed(a)?'Former chapter · '+year:i>=expansionStart?'Recorded from '+a[5]:'In production · '+year}</div>
+ return `${tripBar()}<div class="tag">${isPartsSite(i)?'Parts · Documented from '+a[5]:b?'Last off the line · '+b.marque:closed(a)?'Former chapter · '+year:i>=expansionStart?'Recorded from '+a[5]:'In production · '+year}</div>
  <h2>${b?b.headline:a[0]}</h2><small>${a[1]} · ${a[2]}</small>
  <button class="secondary" onclick="countryPane(${atlasCountries.indexOf(a[2])})">Explore ${a[2]} ↗</button>
- ${asset(i)}<div class="row">${listenButton()}<button class="secondary" onclick="fav(${i},this)" aria-pressed="${saved.has(i)}">${saved.has(i)?'Saved ✓':'Save site'}</button><button class="secondary" onclick="shareCard()">Share</button></div>
+ ${asset(i)}<div class="row">${listenButton()}<button class="secondary" onclick="fav(${i},this)" aria-pressed="${saved.has(i)}">${saved.has(i)?'Saved ✓':'Save site'}</button><button class="secondary" onclick="shareCard()">Share</button><button class="secondary" onclick="copyAtlasLink('site=${i}',this)">Copy link</button></div>
  ${info.map(p=>'<p class="narrate">'+p+'</p>').join('')}
+ ${editions.map(([slug,title,r],j)=>stories[r].slice(3,5).includes(i)?menuItem(title,'Factory lives · Compare through time','factoryLives('+j+')'):'').join('')}
  ${originHTML(i)}${eventsHTML(i)}
  ${b?'<button class="cta" onclick="visit('+next+')">Next marque · '+lost[next].marque+'</button><button class="secondary" onclick="vanished()">All marque stories</button><h3>'+a[0]+'</h3><p class="narrate">'+a[9]+'</p>':''}
  <div class="facts"><small>${isPartsSite(i)?"Documented from":"Recorded chapter"}</small><p>${a[5]}${isPartsSite(i)?"":a[6]?"–"+a[6]:i>=expansionStart?" · no end recorded":"–present"}</p><small>Brands through time</small><div class="pills">${badges[i].map(m=>'<button onclick="footprint('+makes.indexOf(m)+')">'+m+'</button>').join('')}</div><small>Selected production</small><p>${a[8]}</p></div>

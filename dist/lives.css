@@ -1,0 +1,11 @@
+.steps,.duo{display:grid;gap:6px;margin:14px 0;grid-template-columns:repeat(auto-fit,minmax(46px,1fr))}
+.steps button,.duo button{border:1px solid #35505b;min-height:42px;border-radius:9px;font-variant-numeric:tabular-nums;font-size:13px}
+.steps button[aria-pressed=true]{background:var(--mint);color:#062027;border-color:transparent}
+.duo{grid-template-columns:1fr 1fr}
+.duo button{padding:12px;align-items:start;justify-content:start;flex-direction:column;text-align:left;background:#78efd809;color:var(--mint);border-top:2px solid currentColor;gap:5px;font-size:15px}
+.duo button+button{color:var(--gold);background:#ffbd7909}
+.duo span{color:#edf4fb;font-weight:450;font-size:13px;line-height:1.4}
+.measure{margin:15px 0;font-size:14px}
+.measure>div:first-child{display:flex;justify-content:space-between;gap:8px}
+.measure .rail{height:12px;background:#ffffff1c;border-radius:4px;margin:7px 0;overflow:hidden}
+.measure .rail div{height:100%}

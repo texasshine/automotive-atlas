@@ -15,7 +15,7 @@ function dragBar(){
  if(e.clientX-startX>max(66,abs(d)*1.8))return paneBackStep()
  if(d>50&&(!tall||d>innerHeight*.63)){hide();return}resizeSheet(abs(d)<10?!tall:d<0)}
 }
-function barHTML(){return '<div id="pull"><button id="paneBack" onclick="paneBackStep()"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 4l-6 6 6 6"/></svg>Back</button><button id="expand" onclick="resizeSheet(!tall)">Full view</button><span aria-label="Drag reader up or down"></span><button aria-label="Close reader" onclick="hide()">'+icon('close')+'</button></div>'+(['industry','automakers','parts','owners','birth'].includes(kind)?'<div id="readerTime"><b id="sheetY">'+year+'</b><input type="range" aria-label="Reader year" min="1880" max="2026" value="'+year+'" oninput="selectAtlasYear(+this.value)"></div>':'')}
+function barHTML(){return '<div id="pull"><button id="paneBack" onclick="paneBackStep()"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 4l-6 6 6 6"/></svg>Back</button><button id="expand" onclick="resizeSheet(!tall)">Full view</button><span aria-label="Drag reader up or down"></span><button aria-label="Close reader" onclick="hide()">'+icon('close')+'</button></div>'+(['lives','industry','automakers','parts','owners','birth'].includes(kind)?'<div id="readerTime"><b id="sheetY">'+year+'</b><input type="range" aria-label="Reader year" min="1880" max="2026" value="'+year+'" oninput="selectAtlasYear(+this.value)"></div>':'')}
 function slipAway(){
  if(panel.hidden)return
  openedByDrag=true;prev=kind;panel.hidden=true;quiet();dirty=true
@@ -53,15 +53,15 @@ function eventsHTML(i){
 function partsPanel(reset=false){
  if(reset){stop();active=former=true;setYear(2026);go(-34,30,1)}
  selected=story=-1;originMode=true;setYear(year)
- const shown=parts.map((r,k)=>k+baseCount).filter(i=>sites[i][5]<=year)
- refreshPane('parts',`<div class="tag">Independent aftermarket · ${year}</div><h2>Where was it made?</h2><p>Violet pins locate factories with documented replacement parts production. Each record names the product family and explains what the evidence proves.</p><button class="cta" onclick="padOrigins()">Trace a brake pad</button><button class="secondary" onclick="home()">Return to vehicle plants</button>
+ const shown=[...partsBySite.keys()].filter(i=>sites[i][5]<=year)
+ refreshPane('parts',`<div class="tag">Parts production · ${year}</div><h2>Where was it made?</h2><p>Violet pins locate factories with documented component production. Check each product family for confirmed work and any limits on tracing replacement parts.</p><button class="cta" onclick="padOrigins()">Trace a brake pad</button><button class="secondary" onclick="home()">Return to vehicle plants</button>
  <input id="component" oninput="filterParts()" type="search" placeholder="Filter by part, brand or country" aria-label="Find a component"><small>${shown.length} sites documented by ${year}</small>
- <div id="suppliers">${shown.map(i=>menuItem(sites[i][7]+' · '+sites[i][1],sites[i][8],'visit('+i+')')).join('')||'<p>Move the timeline forward to see later sites.</p>'}</div>
+ <div id="suppliers">${shown.map(i=>menuItem(sites[i][7]+' · '+sites[i][1]+', '+sites[i][2],sites[i][8],'visit('+i+')')).join('')||'<p>Move the timeline forward to see later sites.</p>'}</div>
  <p>Dates may indicate an opening, acquisition or first documented observation. Specific products may have begun later. Some suppliers also serve vehicle makers. These pins do not establish a supply contract with any car factory.</p>`)
 }
 function filterParts(){for(let b of $('suppliers').children)b.style.display=b.innerText.toLowerCase().includes($('component').value.toLowerCase())||b.textContent.toLowerCase().includes($('component').value.toLowerCase())?'':'none'}
 function originHTML(i){
- let p=parts[i-baseCount]
+ let p=partsBySite.get(i)
  if(!p)return ''
  return `<div class="proof"><small>Production evidence</small><p>${escapeHTML(p.evidence)}</p>${ref(p.site[10],'Manufacturing source')} ${p.secondURL?' · '+ref(p.secondURL,'Additional reference'):''}<p>A brand may source from several plants. For a specific box, compare the stamped country of origin and lot code with the manufacturer’s records.</p><button class="secondary" onclick="partsPanel()">All parts factories</button></div>`
 }
@@ -109,7 +109,7 @@ async function yearCard(){
 function padOrigins(){
  stop();originMode=true;active=true;selected=story=-1;setYear(2026)
  show('partsStory',`<div class="tag">Follow the part · EBC</div><h2>One brake pad, two factories</h2><p>Look at a brake pad from the side. The metal plate and the friction material have separate production histories.</p><svg style="width:100%;height:auto" viewBox="0 0 330 185" role="img" aria-label="Separated steel backing plate and friction material"><g stroke="#869eaa" stroke-dasharray="3 4"><path d="M54 50V120M265 50V120"/></g><path fill="#9faeba" d="M30 36H50L74 19H250L280 36H300V59H270L256 69H67L54 59H30Z"/><path fill="#42586a" d="M30 54H55L67 64H257L270 54H300V60H271L257 71H66L53 60H30Z"/><g fill="#0a1821"><circle cx="40" cy="45" r="5"/><circle cx="290" cy="45" r="5"/></g><path fill="#a17356" d="M57 112L76 93H252L272 112V151H57Z"/><path fill="#dea67a" d="M57 112L76 93H252L272 112V143H57Z"/><path stroke="#442b22" stroke-width="6" d="M165 93V151"/><g font-size="14" fill="#ecf4f8" text-anchor="middle"><text x="165" y="12">Steel backing plate</text><text x="165" y="175">Friction material</text></g></svg>
- ${[8,9].map(k=>'<h3>'+parts[k].site[1]+'</h3><p>'+parts[k].site[9]+'</p>'+ref(parts[k].site[10],'EBC production notes')+button(baseCount+k)).join('')}
+ ${[8,9].map(k=>'<h3>'+parts[k].site[1]+'</h3><p>'+parts[k].site[9]+'</p>'+ref(parts[k].site[10],'EBC production notes')+button(sites.indexOf(parts[k].site))).join('')}
  <p>These sources identify manufacturing steps. They cannot trace an individual pad without a matching lot or part record.</p><button class="secondary" onclick="partsPanel(true)">All suppliers</button>`,true)
  go(-1.7,51.9,23)
 }
@@ -118,6 +118,12 @@ function openBookmark(){
  if(type==='year'&&Number.isInteger(n)&&n>=1880&&n<=2026){setYear(n);autoList(true)}
  else if(type==='site'&&Number.isInteger(n)&&sites[n])visit(n)
  else if(type==='country'&&s){try{const index=atlasCountries.findIndex(c=>foldName(c)===foldName(decodeURIComponent(s)));if(index>=0)countryPane(index)}catch{}}
+ else if(h==='coverage')coverage()
+ else if(type==='story'&&Number.isInteger(n)&&stories[n])readStory(n)
+ else if(type==='lives'||h==='lives'){
+  const [slug,date]=(s||'twins').split('-'),idx=editions.findIndex(e=>e[0]===slug)
+  if(idx>=0)factoryLives(idx,Number.isInteger(+date)&&+date>=1880&&+date<=2026?+date:undefined)
+ }
  else if(h==='countries')countriesPanel()
  else if(h==='connections')connectionsList()
  else if(h==='photos')gallery()
@@ -138,7 +144,7 @@ function countriesPanel(){
  stop();selected=story=-1
  show('countries',`<div class="tag">Factory directory · All eras</div><h2>Countries &amp; models</h2>
  <p>${sites.length-parts.length} vehicle sites and ${parts.length} parts plants across ${atlasCountries.length} countries.</p>
- <button class="cta" onclick="countryPane(${atlasCountries.indexOf('New Zealand')})">Visit New Zealand</button>
+ <button class="cta" onclick="countryPane(${atlasCountries.indexOf('New Zealand')})">Visit New Zealand</button> <button class="secondary" onclick="coverage()">New locations</button>
  <input type="search" id="countrySearch" oninput="matchPlaces()" aria-label="Search countries, makers and models" placeholder="Try Korea, Škoda or Corolla">
  <h3 id="placeCount">All countries</h3><div id="placeList"></div>`,true)
  matchPlaces()
@@ -159,17 +165,18 @@ function countryPane(id){
  const name=atlasCountries[id];if(!name)return
  stop();selected=story=badgeFilter=-1;originMode=false;active=former=labels=true
  const ids=countryIds(name),vehicles=ids.filter(i=>!isPartsSite(i)),suppliers=ids.filter(isPartsSite)
+ originMode=!vehicles.length
  const local=catalog.filter(a=>a[1]===name)
  const years=year<sites[ids[0]][5]?sites[ids[0]][5]:year
  setYear(years)
  const brandNames=[...new Set(vehicles.flatMap(i=>badges[i]))].sort()
  show('nation',`<div class="tag">Factory directory · All eras</div><h2>${escapeHTML(name)}</h2>
- <small>${vehicles.length} vehicle ${vehicles.length===1?'site':'sites'} · ${brandNames.length} recorded names at plants</small>
- ${name==='New Zealand'?'<p>Follow a Czech family car into an Auckland farm vehicle, then discover what happened at Thames when local assembly ended.</p><button class="cta" onclick="tour('+(trails.length-1)+',0)">Tour all eight sites</button>':''}
+ <small>${vehicles.length} vehicle ${vehicles.length===1?'site':'sites'} · ${suppliers.length} parts ${suppliers.length===1?'plant':'plants'}${brandNames.length?' · '+brandNames.length+' names':''}</small>
+ ${name==='New Zealand'?'<p>Follow a Czech family car into an Auckland farm vehicle, then discover what happened at Thames when local assembly ended.</p><button class="cta" onclick="tour('+(nzTour)+',0)">Tour all eight sites</button>':''}
  <div class="row"><button class="secondary" onclick="countriesPanel()">All countries</button><button class="secondary" onclick="shareCountry(${id},this)">Copy country link</button></div>
  <p>Map year · ${year}. The list covers all eras. Dates follow the documented production chapter and may include pauses. An open date means no end was recorded.</p>
  ${local.length?'<details><summary>Homegrown names · '+local.length+'</summary><p>Companies and marques recorded here, including those awaiting a factory location.</p>'+local.map(brandLine).join('')+'</details>':''}
- <h3>Factories &amp; models</h3>${vehicles.map(siteResult).join('')}
+ ${vehicles.length?'<h3>Factories &amp; models</h3>'+vehicles.map(siteResult).join(''):''}
  ${suppliers.length?'<h3>Parts plants</h3>'+suppliers.map(siteResult).join(''):''}`,true)
  const sum=ids.reduce((v,i)=>v.map((x,k)=>x+points[i][k]),[0,0,0]),mid=sum.map(x=>x/Math.hypot(...sum))
  const extent=Math.max(...ids.map(i=>Math.acos(clamp(points[i].reduce((v,x,k)=>v+x*mid[k],0),-1,1))))
