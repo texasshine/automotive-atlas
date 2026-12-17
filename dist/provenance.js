@@ -156,7 +156,7 @@ function contribute(label=''){
  <a class="secondary" target="_blank" rel="noopener noreferrer" href="${escapeHTML(reportURL(label))}">Open GitHub draft ↗</a></details>`
 }
 function reportURL(label){
- return issueBase+'?'+new URLSearchParams({title:'Parts report · '+(label||'New observation'),body:`Part or site: ${label}\nCountry marked on box:\nMarks on part:\nObservation or correction:\nSource or photo (attach here):\n\nPlease exclude private information. Only attach photos you have permission to make public.`})
+ return issueBase+'?'+new URLSearchParams({title:'Parts report · '+(label||'New observation'),body:`Part or site: ${label}\nObservation date and country of purchase:\nBrand and revision:\nCountry marked on box:\nMarks on part and lot code:\nWhat remains uncertain:\nObservation or correction:\nSource or photo (attach here):\n\nPlease exclude private information. Only attach photos you have permission to make public.`})
 }
 function prepReport(input){input.closest('details').querySelector('a').href=reportURL(input.value.trim())}
 const partMatch=q=>{const t=foldName(q).replace(/[^a-z0-9]/g,'');return !!t&&['68083202ac','68083202ab','v500','mop68083202ac','mopar68083202ac','68083202ac001','smp','pcv','standardmotorproducts','mopar','pentastar','pcvvalve','standardv500','smpv500'].some(k=>k.includes(t))}
@@ -183,8 +183,9 @@ function partsPanel(reset=false){
  selected=story=-1;originMode=true;setYear(year)
  const shown=[...partsBySite.keys()].filter(i=>sites[i][5]<=year)
  refreshPane('parts',`<div class="tag">Parts · ${year}</div><h2>Who made it?</h2>
+ <button class="secondary" onclick="bench13()">Browse mechanical parts</button> <button class="secondary" onclick="log13()">Field reports</button>
  <input onkeydown="if(event.key==='Enter'){event.preventDefault();runLookup()}" id="component"  type="search" aria-label="Find a part or plant" placeholder="Part #, brand, component or country" oninput="filterParts()" value="${escapeHTML(prior)}">
- <button class="cta" onclick="runLookup()">Look up online ↗</button>
+ <button class="cta" onclick="runLookup()">Experimental online lookup ↗</button>
  <small>12 Standard PCV valves + live module lists. Try 57114-TTA-J030.</small><div id="online" aria-live="polite"></div>
  <div id="caseResult">${caseCard()}</div>
  ${contribute(prior)}
