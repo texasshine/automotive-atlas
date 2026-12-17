@@ -59,7 +59,7 @@ function factoryLives(i=0,y,move=true){
  }
 }
 async function copyAtlasLink(hash,b){
- const url=location.origin+location.pathname+'?v=11#'+hash
+ const url=/^story=/.test(hash)||(/^site=/.test(hash)&&Number(hash.slice(5))>=228)?new URL(hash.replace('=','-')+'.html',location.href).href:location.origin+location.pathname+'?v=15#'+hash
  try{await navigator.clipboard.writeText(url);b.textContent='Copied ✓'}catch{window.prompt('Copy Atlas link',url)}
 }
 function coverage(){
@@ -70,13 +70,13 @@ function coverage(){
   const ids=all.filter(test)
   return '<details><summary>'+label+' · '+ids.length+' / '+all.length+'</summary>'+outputBar('Sites covered',100*ids.length/all.length,(100*ids.length/all.length).toFixed(1)+'%', ['var(--mint)','var(--gold)','#93c8ff','#d8a5ff'][n])+ids.map(siteResult).join('')+'</details>'
  }).join('')
- show('coverage',`<div class="tag">The Mechanical Archive · v14</div><h2>Atlas dashboard</h2>${makerAudit14()}${checks13()}${dashboard12()}
+ show('coverage',`<div class="tag">The Mechanical Archive · v15</div><h2>Atlas dashboard</h2>${menuItem('US manufacturing','Browse by state · All years','stateDesk()')}<div class="refs"><a href="library.html">Field guide · Read and share ↗</a></div>${makerAudit14()}${checks13()}${dashboard12()}
  <p>${all.length} locations in ${atlasCountries.length} countries. These counts measure the collection. A missing pin can mean a gap in our research.</p>
  <button class="cta" onclick="countriesPanel()">Explore by country</button>
  <h3>Explore the collection</h3>${menuItem('Who made it?','Parts search · Technician photos and reports','partsPanel(true)')}<h3>Other layers</h3>${menuItem('Batteries & mines',powerSites.length+' records · '+new Set(powerSites.map(a=>a[5])).size+' countries · separate map layer','energy()')}<h3>Family histories</h3>${menuItem('Family trees',familyBooks.length+' histories · '+familyTotal+' events','trees()')}
  ${menuItem('After the last shift','Jobs, recovery and plant utilisation','payroll()')}
  ${menuItem('Photographic archive',photoCount+' images, including '+newFrames.length+' additions','gallery()')}
- <details><summary>${sites.length-fieldStart} locations from v11</summary>${all.slice(fieldStart).map(siteResult).join('')}</details>
+ <details><summary>${228-fieldStart} locations from v11</summary>${all.slice(fieldStart,228).map(siteResult).join('')}</details>
  <h3>What’s documented?</h3><p>Open a category to see the sites. A location can appear in several categories.</p>${rows}
  ${menuItem('Automaker directory',catalog.length.toLocaleString('en-US')+' names across all years','autoList(true)')}
  ${menuItem('Mapped connections',stories.length+' stories','connectionsList()')}

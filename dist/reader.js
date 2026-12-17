@@ -137,7 +137,7 @@ function openBookmark(){
   const [slug,date]=(s||'twins').split('-'),idx=editions.findIndex(e=>e[0]===slug)
   if(idx>=0)factoryLives(idx,Number.isInteger(+date)&&+date>=1880&&+date<=2026?+date:undefined)
  }
- else if(h==='countries')countriesPanel()
+ else if(h==='usa')stateDesk();else if(h==='countries')countriesPanel()
  else if(h==='connections')connectionsList()
  else if(h==='photos')gallery()
  else if(type==='part'&&['68083202ac','68083202ab','v500'].includes(s.toLowerCase()))traceValve()
