@@ -95,50 +95,18 @@ const cars=data.split('\n').map(row=>{
  const [y,make,m,p,...origins]=row.split(' '),model=m.replaceAll('_',' '),name='20'+y+' '+make+' '+model
  return {y,make,model,name,p:+p,id:name.toLowerCase().replaceAll(' ','-').replace('+','-plus'),parts:origins.map(x=>x.split(','))}
 })
-const evidence={
- Tundra:['Interior · possible','Avanzar, San Antonio','Avanzar supplies Toyota Texas. The exact interior fitted to this truck is unconfirmed.','seat',15],
- Corvette:['C7 Z06 frame','Bowling Green, Kentucky','GM documented a shared aluminum frame program for the production Z06 and C7.R race car.','vette',253],
- Z4:['Assembly partner','Magna Steyr, Graz','The BMW Z4 and Toyota GR Supra shared an Austrian assembly plant.','gr',71]
-}
-const notes={
- '2024-ford-f-150':'Ford lists Mexico for the 3.5 L and the US for the 2.7 and 5.0 L engines.',
- '2024-ford-bronco':'The 2.3 L engine points to Mexico. Ford lists the US for the 2.7 and 3.0 L.',
- '2024-ford-bronco-sport':'Ford lists Spain for the 2.0 L engine and Mexico for the 1.5 L.',
- '2024-ford-maverick':'The 2.5 L engine comes from Mexico and the 2.0 L from the US.',
- '2024-kia-telluride':'A Korean engine meets a US transmission on an American assembly line.',
- '2024-mazda-cx-50':'The transmission comes from Japan whichever engine origin applies.',
- '2024-toyota-gr86':'Look at the manufacturer column. Subaru filed both the GR86 and BRZ.',
- '2024-subaru-brz':'Subaru also filed the Toyota GR86. Compare their three origins.',
- '2024-nissan-rogue':'The US assembly row lists a Mexican transmission. The Japan row lists a Japanese one.',
- '2024-acura-mdx-awd':'The standard AWD model lists a Mexican transmission. The Type S switches to a US transmission and a Japanese engine.',
- '2018-toyota-tacoma':'Thailand appears among the transmission sources alongside Japan and the US.'
-}
 const find=id=>cars.find(c=>c.id===id)
-function extra(c){return c.model==='GR Supra'?evidence.Z4:c.model==='Corvette'&&c.y!=='18'?null:evidence[c.model]}
+const tone=['#72ebc3','#86c8ff','#ffc276']
+function owner(c){
+ return ({Toyota:'Toyota Motor Corporation',Lexus:'Toyota Motor Corporation',BMW:'BMW AG',Ford:'Ford Motor Company',Lincoln:'Ford Motor Company',Chevrolet:'General Motors',GMC:'General Motors',Cadillac:'General Motors',Acura:'Honda Motor Co.',Honda:'Honda Motor Co.',Mazda:'Mazda Motor Corporation',Nissan:'Nissan Motor Co.',Subaru:'Subaru Corporation',Kia:'Hyundai Motor Group',Hyundai:'Hyundai Motor Group'})[c.make]
+}
+function reach(c){const n=new Set(c.parts.flat()).size;return n+' '+(n===1?'country':'countries')+(c.parts.some(a=>a.length>1)?' possible':'')}
 function pair(c){
  const twins={'GR Supra':'Z4',Z4:'GR Supra',GR86:'BRZ',BRZ:'GR86','MDX AWD':'MDX AWD Type S','MDX AWD Type S':'MDX AWD',Bronco:'Bronco Sport','Bronco Sport':'Bronco'}
  return cars.find(d=>d.model===twins[c.model]&&d.y===c.y)||cars.find(d=>c!==d&&c.model===d.model&&c.make===d.make)||cars[(cars.indexOf(c)+1)%cars.length]
 }
 const titles=['Final assembly','Engine','Transmission']
 const list=arr=>arr.map(k=>places[k][0]).join(' or ')
-function storyFor(c){
- const d=pair(c)
- if(notes[c.id])return notes[c.id]
- if(c.model==='Tundra')return 'Both years came out of San Antonio. Japan appears as a transmission option in 2018 and drops off the 2024 list.'
- if(extra(c))return extra(c)[2]
- if(d.model===c.model&&d.make===c.make){
- const first=c.y<d.y?c:d,last=first===c?d:c
- const i=first.parts.findIndex((a,i)=>list(a)!==list(last.parts[i]))
- if(i>=0)return titles[i]+' · '+first.name.slice(0,4)+' listed '+list(first.parts[i])+'. '+last.name.slice(0,4)+' listed '+list(last.parts[i])+'.'
- return 'Same three origin listings in both years. US/Canadian parts content '+(first.p===last.p?'held at '+first.p+'%.':'went from '+first.p+'% to '+last.p+'%.')
- }
- const [a,b,t]=c.parts
- if(a.length>1)return 'Final assembly varies by build. The original window label can narrow it down.'
- if(b.length>1||t.length>1)return 'More than one source is listed. Check the original window label for your configuration.'
- return a[0]===b[0]&&a[0]===t[0]?'All three point to '+list(a)+'. Smaller components can come from elsewhere.':'Assembly · '+list(a)+'. '+(b[0]!==a[0]?'Engine · '+list(b):'Transmission · '+list(t))+'.'
-}
-
-const tone=['#72ebc3','#86c8ff','#ffc276']
 const options=(values,v)=>[...new Set(values)].sort().map(x=>'<option '+(v===x?'selected':'')+'>'+x+'</option>').join('')
 function choose(step){
  const subset=cars.filter(c=>'20'+c.y===$('cy').value)
@@ -150,7 +118,7 @@ function start(id){
  stop()
  const c=find(id)||cars[0]
  show('carStart',`<div class="tag">Automotive Passport · US editions</div><h2>Where was your car made?</h2>
- <p>Trace the engine, transmission and final assembly. Try a different year to see what changed.</p>
+ <p>Choose a year, make and model.</p>
  <div class="cp"><div class="cpgrid">
  <label>Year<select id="cy" onchange="CarAtlas.choose(1)">${options(['2018','2024'],'20'+c.y)}</select></label>
  <label>Make<select id="cm" onchange="CarAtlas.choose(2)"><option>${c.make}</option></select></label></div>
@@ -159,32 +127,28 @@ function start(id){
  <small>${cars.length} selected US-market reports · 2018 and 2024</small>
  <h3>Try a pair</h3>${menuItem('Supra or Z4?','Two badges, one Austrian factory', "CarAtlas.open('2024-toyota-gr-supra')")}
  ${menuItem('Six years in San Antonio','Compare the Tundra in 2018 and 2024',"CarAtlas.open('2018-toyota-tundra')")}
- ${menuItem('Corvette and C7.R','A frame shared with a race car',"CarAtlas.open('2018-chevrolet-corvette')")}</div>`,true)
+ ${menuItem('Corvette and C7.R','Compare transmission origins',"CarAtlas.open('2018-chevrolet-corvette')")}</div>`,true)
  choose(1)
 }
 function submit(){const c=cars.find(c=>'20'+c.y===$('cy').value&&c.make===$('cm').value&&c.model===$('cv').value);if(c)open(c.id)}
 const label=(name,value,level,action='')=>`<button class="cpRow" style="--tone:${tone[level]}" ${action?'onclick="'+action+'"':'disabled'}><span>${name}<small>${['Confirmed','Model record','Possible'][level]}</small></span><b>${value}${action?' ↗':''}</b></button>`
 function report(c){
- const d=pair(c),e=extra(c),tex=c.model.startsWith('Tundra')
+ const d=pair(c),tex=c.model.startsWith('Tundra')
  const first=tex?'San Antonio, TX':null
- const rows=c.parts.map((a,i)=>label(titles[i],i===0&&first?first:list(a),i===0&&first?0:a.length>1?2:1,"CarAtlas.focus("+i+")")).join('')
+ const rows=[1,2,0].map(i=>{const a=c.parts[i];return label(titles[i],i===0&&first?first:list(a),i===0&&first?0:a.length>1?2:1,"CarAtlas.focus("+i+")")}).join('')
  return `<section class="cp" data-car="${c.id}" data-focus="0">
  <div class="tag">Automotive Passport · US market</div><h2>${c.name}</h2>
- <p class="cpFact">${storyFor(c)}</p>
  ${rows}
- ${e?label(e[0],e[1],e[3]==='seat'?2:1,'visit('+e[4]+')'):''}
- <div class="cpMeter"><span>US &amp; Canadian parts content</span><b>${c.p}%</b></div>
- <div class="cpTrack"><i style="width:${c.p}%"></i></div>
- <small>Model line average by value. Sources can vary by build.</small>
+ <div class="cpMeter"><span>Parent company</span><b>${owner(c)}</b></div>
+ <div class="cpMeter"><span>Global reach</span><b>${reach(c)}</b></div>
  <div class="row"><button class="cta" onclick="CarAtlas.share()">Share passport</button><button class="secondary" onclick="CarAtlas.start('${c.id}')">Try another</button></div>
  <button class="cpEntry" onclick="CarAtlas.save()">Save passport image ↓</button><div id="cpStatus" role="status"></div>
- ${menuItem((d.model===c.model?'Compare · ':'Next · ')+d.name,d.p+'% US/Canadian parts · '+list(d.parts[0])+' assembly',"CarAtlas.open('"+d.id+"')")}
+ ${menuItem((d.model===c.model?'Compare · ':'Next · ')+d.name,'Open passport →',"CarAtlas.open('"+d.id+"')")}
  <details><summary>Sources &amp; evidence</summary>
  <p>Green confirms the factory for this model year. Blue identifies a reported country or documented model program. Amber means an option or possible supplier. Check the original window label for a specific build.</p>
- <p>Tap a system to turn the globe. Country markers are approximate. Tap again to cycle through alternatives. Percentages exclude final assembly labor and may be rounded.</p>
- ${e&&e[3]==='seat'?'<p>'+e[2]+'</p>':''}
+ <p>Tap a system to turn the globe. Country markers are approximate. Tap again to cycle through alternatives. Global reach counts distinct countries listed across these three systems, including alternatives. Parent refers to the brand group. A single vehicle may use fewer countries.</p>
  <div class="refs">${ref(refs[c.y],'NHTSA · 20'+c.y)} ${d.y!==c.y?ref(refs[d.y],'NHTSA · 20'+d.y):''} ${ref(refs.law,'How to read the label')}
- ${tex?ref(refs[c.y==='18'?'old':'met'],'Toyota Texas'):''} ${e?ref(refs[e[3]],{seat:'Adient',gr:'Magna Steyr',vette:'GM Racing'}[e[3]]):''}</div></details></section>`
+ ${tex?ref(refs[c.y==='18'?'old':'met'],'Toyota Texas'):''}</div></details></section>`
 }
 function open(id){
  const c=find(id);if(!c)return start()
@@ -201,7 +165,7 @@ function focus(i,initial=false){
  const k=a[j],tex=i===0&&c.model.startsWith('Tundra')
  const pt=tex?[-98.54,29.25]:places[k].slice(1)
  el.dataset.point=pt.join(',');el.dataset.place=tex?'San Antonio':places[k][0]
- el.querySelectorAll('.cpRow').forEach((b,n)=>{if(n<3)b.setAttribute('aria-pressed',String(i===n))})
+ el.querySelectorAll('.cpRow').forEach((b,n)=>{if(n<3)b.setAttribute('aria-pressed',String(i===[1,2,0][n]))})
  if(!initial&&mobile&&tall)resizeSheet(false)
  go(...pt,1.05);dirty=true
 }
@@ -238,9 +202,9 @@ function save(){
  print(titles[i].toUpperCase()+(a.length>1?'  ·  POSSIBLE SOURCES':''),110,y,26,col)
  print(tx?'San Antonio, Texas':list(a),110,y+72,52)
  })
- print(c.p+'% US & Canadian parts content',75,908,44,tone[1])
- g.fillStyle='#314653';g.fillRect(75,944,1050,12);g.fillStyle=tone[1];g.fillRect(75,944,10.5*c.p,12)
- print('NHTSA  ·  US market  ·  Model line average  ·  Individual builds vary',75,1013,26,'#b6cdd2')
+ print('Parent company    /    '+owner(c),75,893,40,tone[1])
+ print('Global reach    /    '+reach(c),75,971,40,tone[1])
+ print('NHTSA · US market · Listed origins include build alternatives',75,1030,26,'#b6cdd2')
  print('Where was yours made?',75,1130,38,tone[0],455)
  print('texasshine.github.io/automotive-atlas',585,1130,28,'#e7f1fa',540)
  const preview=document.createElement('dialog'),image=new Image(),link=document.createElement('a')
@@ -260,11 +224,11 @@ function save(){
 
 async function share(){
  const c=find(current().dataset.car),s=$('cpStatus')
- const url=location.origin+location.pathname+'?v=16.2#car='+c.id
- const title=c.name+' · Automotive Passport',text=c.name+' · '+storyFor(c)
+ const url=location.origin+location.pathname+'?v=16.3#car='+c.id
+ const title=c.name+' · Automotive Passport',text=c.name+' · '+owner(c)+' · '+reach(c)
  if(navigator.share)try{await navigator.share({title,text,url});return}catch(err){if(err.name==='AbortError')return}
  try{await navigator.clipboard.writeText(url);s.textContent='Passport link copied'}catch{const field=document.createElement('input');field.readOnly=true;field.value=url;field.setAttribute('aria-label','Passport link');s.replaceChildren(field);field.select()}
 }
-return {start,choose,submit,open,share,save,draw,focus}
+return {models:name=>cars.filter(c=>c.make===name),start,choose,submit,open,share,save,draw,focus}
 })()
 

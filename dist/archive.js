@@ -136,7 +136,7 @@ function footprint(idx){
  let name=makes[idx],ids=badges.map((b,i)=>i).filter(i=>badges[i].includes(name)).sort((a,b)=>sites[a][5]-sites[b][5]),partners=[...new Set(ids.flatMap(i=>badges[i]))].filter(b=>b!==name),n=new Set(ids.map(i=>sites[i][2])).size
  let a=sites[ids[0]]
  show('maker',`<div class="tag">Across all eras</div><h2>${name}</h2><small>${ids.length} ${ids.length===1?'site':'sites'} · ${n} ${n===1?'country':'countries'}</small>
- ${treeLinks(name,'make')}<p>Only sites associated with ${name} appear on the globe. Dates describe each site’s full history, including other owners.</p>
+ ${vehicleBooks.entry(name)}${treeLinks(name,'make')}<p>Only sites associated with ${name} appear on the globe. Dates describe each site’s full history, including other owners.</p>
  <div class="row"><button class="secondary" onclick="makers()">All manufacturers</button><button class="secondary" onclick="home()">Clear map filter</button></div>
  ${partners.length?'<h3>Other names at these sites</h3><div class="pills">'+partners.map(p=>'<button onclick="footprint('+makes.indexOf(p)+')">'+p+'</button>').join('')+'</div>':''}
  <h3>Factories</h3>${ids.map(button).join('')}`,true)
