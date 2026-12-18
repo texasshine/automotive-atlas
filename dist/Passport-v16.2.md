@@ -92,7 +92,7 @@ Vehicle | Assembly | Engine | Transmission | US/Canada %
 [2018 Toyota Highlander Hybrid](https://texasshine.github.io/automotive-atlas/?v=16.2#car=2018-toyota-highlander-hybrid) | United States | Japan | Japan | 40
 [2024 Toyota Land Cruiser](https://texasshine.github.io/automotive-atlas/?v=16.2#car=2024-toyota-land-cruiser) | Japan | Japan | Japan | 0
 [2024 Toyota Prius](https://texasshine.github.io/automotive-atlas/?v=16.2#car=2024-toyota-prius) | Japan | Japan | Japan | 0
-[2024 Toyota Sequoia Hybrid](https://texasshine.github.io/automotive-atlas/?v=16.2#car=2024-toyota-sequoia-hybrid) | United States | United States | Japan | 50
+[2024 Toyota Sequoia Hybrid](https://texasshine.github.io/automotive-atlas/?v=16.3.1#car=2024-toyota-sequoia-hybrid) | United States | United States | United States | 50
 [2018 Toyota Sequoia](https://texasshine.github.io/automotive-atlas/?v=16.2#car=2018-toyota-sequoia) | United States | United States | United States | 60
 [2024 Toyota Sienna](https://texasshine.github.io/automotive-atlas/?v=16.2#car=2024-toyota-sienna) | United States | United States | Japan | 60
 [2018 Toyota Sienna](https://texasshine.github.io/automotive-atlas/?v=16.2#car=2018-toyota-sienna) | United States | United States | Japan | 60
@@ -101,3 +101,13 @@ Vehicle | Assembly | Engine | Transmission | US/Canada %
 [2018 Lexus RC F](https://texasshine.github.io/automotive-atlas/?v=16.2#car=2018-lexus-rc-f) | Japan | Japan | Japan | 0
 [2024 Lexus TX 500h](https://texasshine.github.io/automotive-atlas/?v=16.2#car=2024-lexus-tx-500h) | United States | Japan | Japan | 50
 [2024 Lexus NX 450h+](https://texasshine.github.io/automotive-atlas/?v=16.2#car=2024-lexus-nx-450h-plus) | Japan | Japan | Japan | 0
+
+## Verification notes · v16.3.1
+
+The [revised 2024 filing, page 5](https://www.nhtsa.gov/sites/nhtsa.gov/files/2025-02/MY2024-AALA-Alphabetical-2.4.25.pdf#page=5) supersedes the early snapshot for Sequoia Hybrid transmission origin. Japan changed to United States.
+
+### US manufacturing leads for map review
+
+- [Mercedes-Benz Woodstock](https://mbusi.com/about/contact-info/) is a battery plant separate from vehicle assembly in Vance. [Annual report, p. 43](https://group.mercedes-benz.com/documents/investors/reports/annual-report/mercedes-benz/mercedes-benz-annual-report-2022-incl-combined-management-report-mbg-ag.pdf#page=43) dates opening to March 15, 2022.
+- [TI Lehi](https://www.ti.com/about-ti/behind-chip/articles/tis-latest-300-millimeter-wafer-fab-in-lehi-utah-begins-production.html) began its TI production chapter in 2022.
+- [TI Sherman SM1](https://www.ti.com/en-us/about-ti/newsroom/news-releases/2025/texas-instruments-begins-production-at-its-newest-300mm-semiconductor-manufacturing-facility-in-sherman-texas) began production in December 2025. Keep separate from SFAB. Neither semiconductor site is attributed to a particular vehicle.

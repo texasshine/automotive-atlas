@@ -82,7 +82,7 @@ const data=`24 Toyota Tundra 55 US US US
 18 Toyota Highlander_Hybrid 40 US J J
 24 Toyota Land_Cruiser 0 J J J
 24 Toyota Prius 0 J J J
-24 Toyota Sequoia_Hybrid 50 US US J
+24 Toyota Sequoia_Hybrid 50 US US US
 18 Toyota Sequoia 60 US US US
 24 Toyota Sienna 60 US US J
 18 Toyota Sienna 60 US US J
@@ -147,7 +147,7 @@ function report(c){
  <details><summary>Sources &amp; evidence</summary>
  <p>Green confirms the factory for this model year. Blue identifies a reported country or documented model program. Amber means an option or possible supplier. Check the original window label for a specific build.</p>
  <p>Tap a system to turn the globe. Country markers are approximate. Tap again to cycle through alternatives. Global reach counts distinct countries listed across these three systems, including alternatives. Parent refers to the brand group. A single vehicle may use fewer countries.</p>
- <div class="refs">${ref(refs[c.y],'NHTSA · 20'+c.y)} ${d.y!==c.y?ref(refs[d.y],'NHTSA · 20'+d.y):''} ${ref(refs.law,'How to read the label')}
+ <div class="refs">${ref(c.id==="2024-toyota-sequoia-hybrid"?"https://www.nhtsa.gov/sites/nhtsa.gov/files/2025-02/MY2024-AALA-Alphabetical-2.4.25.pdf#page=5":refs[c.y],'NHTSA · 20'+c.y)} ${d.y!==c.y?ref(refs[d.y],'NHTSA · 20'+d.y):''} ${ref(refs.law,'How to read the label')}
  ${tex?ref(refs[c.y==='18'?'old':'met'],'Toyota Texas'):''}</div></details></section>`
 }
 function open(id){
@@ -224,7 +224,7 @@ function save(){
 
 async function share(){
  const c=find(current().dataset.car),s=$('cpStatus')
- const url=location.origin+location.pathname+'?v=16.3#car='+c.id
+ const url=location.origin+location.pathname+'?v=16.3.1#car='+c.id
  const title=c.name+' · Automotive Passport',text=c.name+' · '+owner(c)+' · '+reach(c)
  if(navigator.share)try{await navigator.share({title,text,url});return}catch(err){if(err.name==='AbortError')return}
  try{await navigator.clipboard.writeText(url);s.textContent='Passport link copied'}catch{const field=document.createElement('input');field.readOnly=true;field.value=url;field.setAttribute('aria-label','Passport link');s.replaceChildren(field);field.select()}
