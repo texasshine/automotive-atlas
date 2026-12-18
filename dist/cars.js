@@ -243,7 +243,19 @@ function save(){
  print('NHTSA  ·  US market  ·  Model line average  ·  Individual builds vary',75,1013,26,'#b6cdd2')
  print('Where was yours made?',75,1130,38,tone[0],455)
  print('texasshine.github.io/automotive-atlas',585,1130,28,'#e7f1fa',540)
- const link=document.createElement('a');link.href=card.toDataURL('image/png');link.download=c.id+'.png';link.click()
+ const preview=document.createElement('dialog'),image=new Image(),link=document.createElement('a')
+ preview.setAttribute('aria-label','Passport image')
+ image.alt=c.name+' passport';image.src=card.toDataURL('image/png')
+ image.style.cssText='max-width:min(84vw,62dvh,600px);width:100%;height:auto'
+ link.href=image.src;link.download=c.id+'.png';link.textContent='Download PNG ↓'
+ link.style.cssText='color:#7bf3d9;display:inline-block;padding:14px 0'
+ const done=document.createElement('button')
+ done.textContent='Close';done.style.cssText='float:right;padding:14px'
+ done.onclick=()=>preview.close()
+ const help=document.createElement('p');help.textContent='On a phone, touch and hold the image to save it.'
+ help.style.cssText='max-width:76vw;font-size:14px;margin:12px 0 0;color:#b9d1d5'
+ preview.append(image,help,link,done);document.body.appendChild(preview)
+ preview.onclose=()=>preview.remove();preview.showModal()
 }
 
 async function share(){
